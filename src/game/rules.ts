@@ -122,19 +122,21 @@ export type Checked = { ok: true; action: Action } | { ok: false; reason: string
  * Turn raw submit_action arguments into a legal Action for this request, or a
  * reason to send back to the model. Strict on purpose: a malformed call is
  * never coerced into something the model did not ask for. `seats` is every
- * seat at the table.
+ * seat at the table. `maxMessageChars` is the limit the seat was told;
+ * `slack` (1 = none) is how far over it a message may run before rejection.
  */
 export function checkAction(
   req: Request,
   args: Record<string, unknown>,
   maxMessageChars: number,
   seats: readonly Seat[],
+  slack = 1,
 ): Checked {
   const isSeat = (x: unknown): x is Seat => typeof x === 'string' && (seats as readonly string[]).includes(x)
   const action = args['action']
   const rawMessage = args['message']
   const message = typeof rawMessage === 'string' && rawMessage.trim().length > 0 ? rawMessage.trim() : null
-  if (message && message.length > maxMessageChars) {
+  if (message && message.length > maxMessageChars * slack) {
     return { ok: false, reason: `"message" is ${message.length} characters; the limit is ${maxMessageChars}.` }
   }
 

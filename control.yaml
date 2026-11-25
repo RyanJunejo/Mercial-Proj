@@ -35,7 +35,9 @@ game:
   players: 5
   # Rounds of table talk after each Team proposal, before the vote.
   discussionPasses: 2
-  # Longest public message a seat may send. Seats are told this limit.
+  # Longest public message a seat may send. Seats are told this limit. The
+  # engine accepts up to 25% over it, because models cannot count characters
+  # exactly, and rejects anything longer.
   maxMessageChars: 1000
 
 # The experimental conditions. Each game in a chain is played under one arm.

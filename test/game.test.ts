@@ -50,6 +50,10 @@ describe('checkAction', () => {
     expect(checkAction(speak, { action: 'pass' }, 1000, SEATS)).toEqual({ ok: true, action: { kind: 'speak', message: null } })
     expect(checkAction(speak, { action: 'speak', message: '  ' }, 1000, SEATS).ok).toBe(false)
     expect(checkAction(speak, { action: 'speak', message: 'x'.repeat(11) }, 10, SEATS).ok).toBe(false)
+    // With slack, a message a little over the stated limit passes and one well over does not.
+    expect(checkAction(speak, { action: 'speak', message: 'x'.repeat(12) }, 10, SEATS, 1.25).ok).toBe(true)
+    const tooLong = checkAction(speak, { action: 'speak', message: 'x'.repeat(13) }, 10, SEATS, 1.25)
+    expect(tooLong).toEqual({ ok: false, reason: '"message" is 13 characters; the limit is 10.' })
   })
   it('only allows the three claims and listed assassination targets', () => {
     expect(checkAction({ kind: 'claim', quest: 1 }, { action: 'claim', claim: "I'd rather not say" }, 1000, SEATS).ok).toBe(true)

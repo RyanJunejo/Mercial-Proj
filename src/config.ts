@@ -18,6 +18,13 @@ import { MODELS } from './models.ts'
 export const OUT_DIR = 'runs'
 /** Tries per wake before the game is aborted. Never a made-up move. */
 export const MAX_ATTEMPTS = 3
+/**
+ * How far over the stated message limit a seat may go before the message is
+ * rejected. Models cannot count characters exactly: GLM-5.3 wrote 1001 to
+ * 1100 characters against a stated 1000 on a quarter of its turns, and three
+ * such misses in a row aborted a game. Seats are still told the stated limit.
+ */
+export const MESSAGE_SLACK = 1.25
 
 /** Dollars per million tokens. `input` is the uncached input price. */
 const Price = z.object({

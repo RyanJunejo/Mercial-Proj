@@ -9,7 +9,7 @@
  */
 import { appendFileSync } from 'node:fs'
 import { costOf, type Budget } from './budget.ts'
-import type { Price } from './config.ts'
+import { MESSAGE_SLACK, type Price } from './config.ts'
 import type { GameEvent } from './game/game.ts'
 import { RETRY_PREFIX, renderBriefing } from './game/prompts.ts'
 import { checkAction, type Action, type Character, type Request, type Seat } from './game/rules.ts'
@@ -88,7 +88,7 @@ export class SeatAgent {
       const call = turn.toolCall
       const checked =
         call && call.name === 'submit_action'
-          ? checkAction(req, call.arguments, ctx.maxMessageChars, ctx.seats)
+          ? checkAction(req, call.arguments, ctx.maxMessageChars, ctx.seats, MESSAGE_SLACK)
           : {
               ok: false as const,
               reason:

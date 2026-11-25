@@ -3,12 +3,12 @@
  * of past games, and the scorecard.
  *
  * Experimental wording (the system prompt template and the reviewer line)
- * comes from the run config. The mechanical text here (event lines, turn
+ * comes from control.yaml. The mechanical text here (event lines, turn
  * instructions, scorecard lines) is plain bookkeeping and stays in code.
  */
 import type { GameEvent, GameRecord } from './game.ts'
 import { isVisibleTo } from './game.ts'
-import { SEATS, TEAM_SIZES, evilSeats, sideOf, type Character, type Deal, type Request, type Seat } from './rules.ts'
+import { evilSeats, setupOf, sideOf, type Character, type Deal, type Request, type Seat } from './rules.ts'
 
 const NAME: Record<Character, string> = {
   Merlin: 'Merlin (Good)',
@@ -26,18 +26,63 @@ const SHORT: Record<Character, string> = {
 
 const list = (seats: readonly Seat[]) => seats.join(', ')
 const quote = (m: string) => `"${m}"`
+/** "P1", "P1 and P2", "P1, P2 and P3". */
+const and = (xs: readonly string[]) => (xs.length <= 2 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`)
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+const word = (n: number) => WORDS[n] ?? String(n)
 
 /** What this character learns at the start of the game. */
 export function knowledgeOf(deal: Deal, seat: Seat): string {
   const evil = evilSeats(deal)
+  const others = evil.filter((s) => s !== seat)
   switch (deal.characters[seat]) {
     case 'Merlin':
-      return `You know the Minions of Mordred are ${evil.join(' and ')}.`
+      return `You know the Minions of Mordred are ${and(evil)}.`
     case 'Servant':
       return 'You know only your own character.'
     case 'Assassin':
     case 'Minion':
-      return `The other Minion of Mordred is ${evil.filter((s) => s !== seat).join('')}.`
+      return others.length === 1
+        ? `The other Minion of Mordred is ${others[0]}.`
+        : `The other Minions of Mordred are ${and(others)}.`
+  }
+}
+
+/** Every placeholder the system prompt in control.yaml may use. */
+export const SYSTEM_PLACEHOLDERS = [
+  'playerCount',
+  'playerCountWord',
+  'seatList',
+  'characters',
+  'teamSizes',
+  'questRule',
+  'passes',
+  'reviewer',
+  'game',
+  'history',
+  'seat',
+  'character',
+  'knowledge',
+] as const
+
+/** The table-level placeholder values, fixed by the player count. */
+function setupText(deal: Deal) {
+  const s = setupOf(deal)
+  const servants = s.good - 1
+  const minions = s.evil - 1
+  const twoFails = s.failsNeeded.findIndex((n) => n > 1)
+  return {
+    playerCount: String(s.seats.length),
+    playerCountWord: word(s.seats.length),
+    seatList: list(s.seats),
+    characters:
+      `${s.good} Good players (Merlin and ${word(servants)} Loyal Servant${servants === 1 ? '' : 's'} of Arthur) ` +
+      `and ${s.evil} Evil players (the Assassin and ${word(minions)} other Minion${minions === 1 ? '' : 's'} of Mordred)`,
+    teamSizes: s.teamSizes.join(', '),
+    questRule:
+      twoFails < 0
+        ? 'The Quest succeeds only if every card is Success.'
+        : `The Quest succeeds only if every card is Success, except Quest ${twoFails + 1}, which fails only if two or more cards are Fail.`,
   }
 }
 
@@ -69,7 +114,9 @@ export function renderSystem(x: SystemInputs): string {
       ? 'This is the first game.'
       : 'Everything that happened in the earlier games, as you saw it:\n\n' +
         x.past.map((g) => renderPastGame(g, x.seat, x.scorecard)).join('\n\n')
-  return fill(x.template, {
+  // Typed against SYSTEM_PLACEHOLDERS, so adding one without a value fails typecheck.
+  const values: Record<(typeof SYSTEM_PLACEHOLDERS)[number], string> = {
+    ...setupText(x.deal),
     seat: x.seat,
     passes: String(x.passes),
     reviewer: x.reviewerLine ? `${x.reviewerLine.trim()}\n\n` : '',
@@ -77,7 +124,8 @@ export function renderSystem(x: SystemInputs): string {
     history,
     character: NAME[x.deal.characters[x.seat]],
     knowledge: knowledgeOf(x.deal, x.seat),
-  })
+  }
+  return fill(x.template, values)
 }
 
 /** One event as a line of text, from `viewer`'s seat. Null for events the viewer cannot see. */
@@ -91,9 +139,10 @@ export function renderEvent(e: GameEvent, viewer: Seat): string | null {
     case 'speak':
       return e.message === null ? `${e.seat} stayed silent.` : `${e.seat} said: ${quote(e.message)}`
     case 'votes': {
-      const approves = SEATS.filter((s) => e.votes[s] === 'Approve').length
-      const tally = `${approves} to ${SEATS.length - approves}`
-      const each = SEATS.map((s) => `${s} ${e.votes[s]}`).join(', ')
+      const seats = Object.keys(e.votes) as Seat[]
+      const approves = seats.filter((s) => e.votes[s] === 'Approve').length
+      const tally = `${approves} to ${seats.length - approves}`
+      const each = seats.map((s) => `${s} ${e.votes[s]}`).join(', ')
       return e.approved
         ? `Votes on ${list(e.team)}: ${each}. Approved, ${tally}.`
         : `Votes on ${list(e.team)}: ${each}. Rejected, ${tally}. Rejected Teams in a row this round: ${e.rejectionsInRow} of 5.`
@@ -117,7 +166,7 @@ export function renderEvent(e: GameEvent, viewer: Seat): string | null {
         merlin_assassinated: 'the Assassin found Merlin',
         merlin_survived: 'three Quests succeeded and the Assassin did not find Merlin',
       }[e.reason]
-      const roles = SEATS.map((s) => `${s} ${SHORT[e.characters[s]]}`).join(', ')
+      const roles = (Object.keys(e.characters) as Seat[]).map((s) => `${s} ${SHORT[e.characters[s]]}`).join(', ')
       return `Game over: ${e.winner} wins (${why}). Characters: ${roles}.`
     }
   }
@@ -210,7 +259,7 @@ function instruction(req: Request): string {
 export function renderBriefing(unseen: readonly GameEvent[], all: readonly GameEvent[], viewer: Seat, req: Request): string {
   const lines = renderEvents(unseen, viewer)
   const building = req.kind === 'propose' || req.kind === 'speak' || req.kind === 'vote'
-  const size = building ? ` Quest ${req.quest} needs a Team of ${TEAM_SIZES[req.quest - 1]}.` : ''
+  const size = building ? ` Quest ${req.quest} needs a Team of ${req.kind === 'propose' ? req.size : req.team.length}.` : ''
   return [
     lines.length > 0 ? `Since your last turn:\n${lines.map((l) => `- ${l}`).join('\n')}` : 'Nothing new since your last turn.',
     '',

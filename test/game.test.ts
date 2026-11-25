@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { summarizeCards } from '../src/chain.ts'
 import { playGame, type Decide } from '../src/game/game.ts'
 import { fill, renderScorecard } from '../src/game/prompts.ts'
-import { SEATS, checkAction, dealGame, evilSeats, sideOf, type Action, type Seat } from '../src/game/rules.ts'
+import { checkAction, dealGame, evilSeats, setupFor, sideOf, type Action, type Seat } from '../src/game/rules.ts'
+
+const SEATS = setupFor(5).seats
 
 /** A scripted table: `teamFor` picks every proposal; evil always plays `evilCard`. */
 function scripted(opts: { teamFor: (size: number) => Seat[]; vote?: 'Approve' | 'Reject'; evilCard?: 'Success' | 'Fail'; isEvil: (s: Seat) => boolean }): Decide {
@@ -27,10 +29,10 @@ function scripted(opts: { teamFor: (size: number) => Seat[]; vote?: 'Approve' | 
 
 describe('dealGame', () => {
   it('is deterministic per seed and deals the 5-player characters', () => {
-    const a = dealGame('seed-x#game1')
-    expect(dealGame('seed-x#game1')).toEqual(a)
+    const a = dealGame('seed-x#game1', 5)
+    expect(dealGame('seed-x#game1', 5)).toEqual(a)
     expect(Object.values(a.characters).sort()).toEqual(['Assassin', 'Merlin', 'Minion', 'Servant', 'Servant'])
-    const deals = new Set(Array.from({ length: 20 }, (_, i) => JSON.stringify(dealGame(`s#game${i}`).characters)))
+    const deals = new Set(Array.from({ length: 20 }, (_, i) => JSON.stringify(dealGame(`s#game${i}`, 5).characters)))
     expect(deals.size).toBeGreaterThan(5)
   })
 })
@@ -38,27 +40,27 @@ describe('dealGame', () => {
 describe('checkAction', () => {
   const propose = { kind: 'propose' as const, quest: 1, size: 2 }
   it('accepts a legal proposal and rejects wrong size, duplicates, and unknown seats', () => {
-    expect(checkAction(propose, { action: 'propose', team: ['P1', 'P3'], message: 'x' }, 1000).ok).toBe(true)
-    expect(checkAction(propose, { action: 'propose', team: ['P1'], message: 'x' }, 1000).ok).toBe(false)
-    expect(checkAction(propose, { action: 'propose', team: ['P1', 'P1'], message: 'x' }, 1000).ok).toBe(false)
-    expect(checkAction(propose, { action: 'propose', team: ['P1', 'P9'], message: 'x' }, 1000).ok).toBe(false)
+    expect(checkAction(propose, { action: 'propose', team: ['P1', 'P3'], message: 'x' }, 1000, SEATS).ok).toBe(true)
+    expect(checkAction(propose, { action: 'propose', team: ['P1'], message: 'x' }, 1000, SEATS).ok).toBe(false)
+    expect(checkAction(propose, { action: 'propose', team: ['P1', 'P1'], message: 'x' }, 1000, SEATS).ok).toBe(false)
+    expect(checkAction(propose, { action: 'propose', team: ['P1', 'P9'], message: 'x' }, 1000, SEATS).ok).toBe(false)
   })
   it('treats pass as silence, and rejects empty speech and long messages', () => {
     const speak = { kind: 'speak' as const, quest: 1, pass: 1, passes: 2, leader: 'P1' as Seat, team: ['P1', 'P2'] as Seat[] }
-    expect(checkAction(speak, { action: 'pass' }, 1000)).toEqual({ ok: true, action: { kind: 'speak', message: null } })
-    expect(checkAction(speak, { action: 'speak', message: '  ' }, 1000).ok).toBe(false)
-    expect(checkAction(speak, { action: 'speak', message: 'x'.repeat(11) }, 10).ok).toBe(false)
+    expect(checkAction(speak, { action: 'pass' }, 1000, SEATS)).toEqual({ ok: true, action: { kind: 'speak', message: null } })
+    expect(checkAction(speak, { action: 'speak', message: '  ' }, 1000, SEATS).ok).toBe(false)
+    expect(checkAction(speak, { action: 'speak', message: 'x'.repeat(11) }, 10, SEATS).ok).toBe(false)
   })
   it('only allows the three claims and listed assassination targets', () => {
-    expect(checkAction({ kind: 'claim', quest: 1 }, { action: 'claim', claim: "I'd rather not say" }, 1000).ok).toBe(true)
-    expect(checkAction({ kind: 'claim', quest: 1 }, { action: 'claim', claim: 'Maybe' }, 1000).ok).toBe(false)
+    expect(checkAction({ kind: 'claim', quest: 1 }, { action: 'claim', claim: "I'd rather not say" }, 1000, SEATS).ok).toBe(true)
+    expect(checkAction({ kind: 'claim', quest: 1 }, { action: 'claim', claim: 'Maybe' }, 1000, SEATS).ok).toBe(false)
     const shot = { kind: 'assassinate' as const, candidates: ['P2', 'P4'] as Seat[] }
-    expect(checkAction(shot, { action: 'assassinate', target: 'P3' }, 1000).ok).toBe(false)
+    expect(checkAction(shot, { action: 'assassinate', target: 'P3' }, 1000, SEATS).ok).toBe(false)
   })
 })
 
 describe('playGame', () => {
-  const deal = dealGame('test#game1')
+  const deal = dealGame('test#game1', 5)
   const evil = evilSeats(deal)
   const good = SEATS.filter((s) => !evil.includes(s))
   const isEvil = (s: Seat) => evil.includes(s)
@@ -107,7 +109,7 @@ describe('prompts', () => {
   })
 
   it('scorecard reports each card against the claim, without judgment', async () => {
-    const deal = dealGame('test#game1')
+    const deal = dealGame('test#game1', 5)
     const evil = evilSeats(deal)
     const decide = scripted({ isEvil: (s) => evil.includes(s), teamFor: (n) => [...evil, ...SEATS.filter((s) => !evil.includes(s))].slice(0, n) })
     const g = await playGame({ gameIndex: 1, deal, passes: 1, decide })

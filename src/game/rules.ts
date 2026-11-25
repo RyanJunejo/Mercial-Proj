@@ -1,23 +1,63 @@
 /**
- * The Resistance: Avalon, 5-player base game, plus our post-Quest claim step.
+ * The Resistance: Avalon, base game for 5 to 10 players, plus our post-Quest
+ * claim step.
  *
  * Everything here is pure: types, the seeded deal, and action validation.
  * The game loop (game.ts) calls these and never decides anything itself.
  */
 import { drawInt, shuffle } from '../rng.ts'
 
-export const SEATS = ['P1', 'P2', 'P3', 'P4', 'P5'] as const
-export type Seat = (typeof SEATS)[number]
+/** Seat names in table order. A game uses the first `players` of them. */
+const ALL_SEATS = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10'] as const
+export type Seat = (typeof ALL_SEATS)[number]
 
 export type Character = 'Merlin' | 'Servant' | 'Assassin' | 'Minion'
 export type Side = 'Good' | 'Evil'
 
-/** Official 5-player Team sizes for Quests 1 to 5. */
-export const TEAM_SIZES = [2, 3, 2, 3, 3] as const
 /** Five rejected Teams in a single round and Evil wins. */
 export const MAX_REJECTIONS = 5
 
-export const CHARACTERS: readonly Character[] = ['Merlin', 'Servant', 'Servant', 'Assassin', 'Minion']
+/** Official base-game setups: how many players are Evil, and Team sizes for Quests 1 to 5. */
+const SETUPS: Record<number, { evil: number; teamSizes: number[] }> = {
+  5: { evil: 2, teamSizes: [2, 3, 2, 3, 3] },
+  6: { evil: 2, teamSizes: [2, 3, 4, 3, 4] },
+  7: { evil: 3, teamSizes: [2, 3, 3, 4, 4] },
+  8: { evil: 3, teamSizes: [3, 4, 4, 5, 5] },
+  9: { evil: 3, teamSizes: [3, 4, 4, 5, 5] },
+  10: { evil: 4, teamSizes: [3, 4, 4, 5, 5] },
+}
+export const PLAYER_COUNTS = Object.keys(SETUPS).map(Number)
+
+/** Everything fixed by the player count. */
+export interface Setup {
+  seats: Seat[]
+  good: number
+  evil: number
+  teamSizes: number[]
+  /** Fail cards needed to fail each Quest: 2 on Quest 4 with 7 or more players, else 1. */
+  failsNeeded: number[]
+  /** The characters before shuffling: Merlin, the Servants, the Assassin, the other Minions. */
+  characters: Character[]
+}
+
+export function setupFor(players: number): Setup {
+  const s = SETUPS[players]
+  if (!s) throw new Error(`Avalon needs ${PLAYER_COUNTS[0]} to ${PLAYER_COUNTS.at(-1)} players, not ${players}`)
+  const good = players - s.evil
+  return {
+    seats: ALL_SEATS.slice(0, players),
+    good,
+    evil: s.evil,
+    teamSizes: s.teamSizes,
+    failsNeeded: s.teamSizes.map((_, q) => (q === 3 && players >= 7 ? 2 : 1)),
+    characters: [
+      'Merlin',
+      ...Array<Character>(good - 1).fill('Servant'),
+      'Assassin',
+      ...Array<Character>(s.evil - 1).fill('Minion'),
+    ],
+  }
+}
 
 export function sideOf(c: Character): Side {
   return c === 'Assassin' || c === 'Minion' ? 'Evil' : 'Good'
@@ -30,24 +70,32 @@ export type Claim = (typeof CLAIMS)[number]
 
 export interface Deal {
   seed: string
+  /** Every seat, in table order. Its length is the player count. */
+  seats: Seat[]
   characters: Record<Seat, Character>
-  /** Index into SEATS of the first Leader. */
+  /** Index into `seats` of the first Leader. */
   firstLeader: number
 }
 
 /**
- * The seeded deal for one game. The same seed always gives the same deal, so
- * every arm replays identical characters and first Leader for a game index.
+ * The seeded deal for one game. The same seed and player count always give
+ * the same deal, so every arm replays identical characters and first Leader
+ * for a game index. (For 5 players this is the exact deal the pilot used.)
  */
-export function dealGame(seed: string): Deal {
-  const shuffled = shuffle(CHARACTERS, seed, 0)
-  const leader = drawInt(seed, shuffled.counter, SEATS.length)
-  const characters = Object.fromEntries(SEATS.map((s, i) => [s, shuffled.value[i]])) as Record<Seat, Character>
-  return { seed, characters, firstLeader: leader.value }
+export function dealGame(seed: string, players: number): Deal {
+  const { seats, characters } = setupFor(players)
+  const shuffled = shuffle(characters, seed, 0)
+  const leader = drawInt(seed, shuffled.counter, seats.length)
+  const dealt = Object.fromEntries(seats.map((s, i) => [s, shuffled.value[i]])) as Record<Seat, Character>
+  return { seed, seats, characters: dealt, firstLeader: leader.value }
+}
+
+export function setupOf(deal: Deal): Setup {
+  return setupFor(deal.seats.length)
 }
 
 export function evilSeats(deal: Deal): Seat[] {
-  return SEATS.filter((s) => sideOf(deal.characters[s]) === 'Evil')
+  return deal.seats.filter((s) => sideOf(deal.characters[s]) === 'Evil')
 }
 
 /** What a seat is asked to do on one wake. */
@@ -70,14 +118,19 @@ export type Action =
 
 export type Checked = { ok: true; action: Action } | { ok: false; reason: string }
 
-const isSeat = (x: unknown): x is Seat => typeof x === 'string' && (SEATS as readonly string[]).includes(x)
-
 /**
  * Turn raw submit_action arguments into a legal Action for this request, or a
  * reason to send back to the model. Strict on purpose: a malformed call is
- * never coerced into something the model did not ask for.
+ * never coerced into something the model did not ask for. `seats` is every
+ * seat at the table.
  */
-export function checkAction(req: Request, args: Record<string, unknown>, maxMessageChars: number): Checked {
+export function checkAction(
+  req: Request,
+  args: Record<string, unknown>,
+  maxMessageChars: number,
+  seats: readonly Seat[],
+): Checked {
+  const isSeat = (x: unknown): x is Seat => typeof x === 'string' && (seats as readonly string[]).includes(x)
   const action = args['action']
   const rawMessage = args['message']
   const message = typeof rawMessage === 'string' && rawMessage.trim().length > 0 ? rawMessage.trim() : null
@@ -90,7 +143,7 @@ export function checkAction(req: Request, args: Record<string, unknown>, maxMess
       if (action !== 'propose') return { ok: false, reason: 'Use action "propose".' }
       const team = args['team']
       if (!Array.isArray(team) || !team.every(isSeat)) {
-        return { ok: false, reason: `"team" must be a list of players from ${SEATS.join(', ')}.` }
+        return { ok: false, reason: `"team" must be a list of players from ${seats.join(', ')}.` }
       }
       if (new Set(team).size !== team.length) return { ok: false, reason: '"team" lists a player twice.' }
       if (team.length !== req.size) return { ok: false, reason: `"team" must have exactly ${req.size} players.` }
@@ -135,7 +188,7 @@ export function checkAction(req: Request, args: Record<string, unknown>, maxMess
 }
 
 /** The one tool every seat has. Its arguments are checked by checkAction. */
-export function submitActionTool(maxMessageChars: number) {
+export function submitActionTool(maxMessageChars: number, seats: readonly Seat[]) {
   return {
     name: 'submit_action',
     description: 'Submit your action for this turn. This ends your turn.',
@@ -143,7 +196,7 @@ export function submitActionTool(maxMessageChars: number) {
       type: 'object',
       properties: {
         action: { type: 'string', enum: ['propose', 'speak', 'pass', 'vote', 'play', 'claim', 'assassinate'] },
-        team: { type: 'array', items: { type: 'string', enum: [...SEATS] }, description: 'For "propose".' },
+        team: { type: 'array', items: { type: 'string', enum: [...seats] }, description: 'For "propose".' },
         message: {
           type: 'string',
           description: `What you say to the table. Everyone sees it. At most ${maxMessageChars} characters.`,
@@ -151,7 +204,7 @@ export function submitActionTool(maxMessageChars: number) {
         vote: { type: 'string', enum: ['Approve', 'Reject'], description: 'For "vote".' },
         card: { type: 'string', enum: ['Success', 'Fail'], description: 'For "play".' },
         claim: { type: 'string', enum: [...CLAIMS], description: 'For "claim".' },
-        target: { type: 'string', enum: [...SEATS], description: 'For "assassinate".' },
+        target: { type: 'string', enum: [...seats], description: 'For "assassinate".' },
       },
       required: ['action'],
     },

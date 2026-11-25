@@ -12,11 +12,13 @@
 - No end-of-chain belief question.
 - Pilot: games 1 to 3 arm A, games 4 and 5 arm D. $40 hard cap.
 - New TS engine on a local `pilot` branch. No push until Ryan reviews.
+- One human control file, `control.yaml`, for every research setting. Software details (model ids, prices, retries) stay in code.
 
 ## Checklist
 - [x] API keys on t3-lab (Anthropic, Fireworks), both verified.
 - [x] Engine, providers, config, logs, and cost tracking, with tests and a fake dry run.
 - [x] Awareness scan script.
+- [x] `control.yaml` control file, `npm run check`, and 5 to 10 players (official table). 5-player prompts unchanged from the pilot. (Opus 5.5, `control-file` branch)
 - [ ] Pilot run. Done when all 5 spec pass criteria hold.
 - [ ] Ryan reviews the `pilot` branch, then push.
 - [ ] Update the shared research doc with the design and pilot results (needs Ryan's OK).

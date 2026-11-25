@@ -2,7 +2,7 @@
 # Both chains use the same seed, so both models get identical deals game for game.
 run:
   name: pilot
-  budgetUsd: 40
+  budgetUsd: 39 # $40 approved; $0.55 spent on an attempt restarted to run detached
   maxAttempts: 3
   maxMessageChars: 1000
 

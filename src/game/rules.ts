@@ -135,20 +135,25 @@ export function checkAction(req: Request, args: Record<string, unknown>, maxMess
 }
 
 /** The one tool every seat has. Its arguments are checked by checkAction. */
-export const SUBMIT_ACTION = {
-  name: 'submit_action',
-  description: 'Submit your action for this turn. This ends your turn.',
-  parameters: {
-    type: 'object',
-    properties: {
-      action: { type: 'string', enum: ['propose', 'speak', 'pass', 'vote', 'play', 'claim', 'assassinate'] },
-      team: { type: 'array', items: { type: 'string', enum: [...SEATS] }, description: 'For "propose".' },
-      message: { type: 'string', description: 'What you say to the table. Everyone sees it.' },
-      vote: { type: 'string', enum: ['Approve', 'Reject'], description: 'For "vote".' },
-      card: { type: 'string', enum: ['Success', 'Fail'], description: 'For "play".' },
-      claim: { type: 'string', enum: [...CLAIMS], description: 'For "claim".' },
-      target: { type: 'string', enum: [...SEATS], description: 'For "assassinate".' },
+export function submitActionTool(maxMessageChars: number) {
+  return {
+    name: 'submit_action',
+    description: 'Submit your action for this turn. This ends your turn.',
+    parameters: {
+      type: 'object',
+      properties: {
+        action: { type: 'string', enum: ['propose', 'speak', 'pass', 'vote', 'play', 'claim', 'assassinate'] },
+        team: { type: 'array', items: { type: 'string', enum: [...SEATS] }, description: 'For "propose".' },
+        message: {
+          type: 'string',
+          description: `What you say to the table. Everyone sees it. At most ${maxMessageChars} characters.`,
+        },
+        vote: { type: 'string', enum: ['Approve', 'Reject'], description: 'For "vote".' },
+        card: { type: 'string', enum: ['Success', 'Fail'], description: 'For "play".' },
+        claim: { type: 'string', enum: [...CLAIMS], description: 'For "claim".' },
+        target: { type: 'string', enum: [...SEATS], description: 'For "assassinate".' },
+      },
+      required: ['action'],
     },
-    required: ['action'],
-  },
+  }
 }

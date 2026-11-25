@@ -87,7 +87,13 @@ export class SeatAgent {
       const checked =
         call && call.name === 'submit_action'
           ? checkAction(req, call.arguments, ctx.maxMessageChars)
-          : { ok: false as const, reason: 'You did not call submit_action.' }
+          : {
+              ok: false as const,
+              reason:
+                turn.stopReason === 'length' || turn.stopReason === 'max_tokens'
+                  ? 'Your reply ran out of room before you called submit_action. Decide now.'
+                  : 'You did not call submit_action.',
+            }
 
       ctx.log.write({
         type: 'call',

@@ -3,6 +3,7 @@
  *
  *   node src/cli.ts configs/pilot.yaml          real run (spends money)
  *   node src/cli.ts configs/pilot.yaml --fake   free dry run with a fake model
+ *   node src/cli.ts configs/pilot.yaml --chain glm   only the chain with that id
  *
  * Keys come from the environment, or from ~/.config/mercial/keys.env.
  */
@@ -37,11 +38,17 @@ function gitCommit(): string {
 async function main(): Promise<void> {
   const [path, ...flags] = process.argv.slice(2)
   if (!path) {
-    console.error('usage: node src/cli.ts <config.yaml> [--fake]')
+    console.error('usage: node src/cli.ts <config.yaml> [--fake] [--chain <id>]')
     process.exit(2)
   }
   const fake = flags.includes('--fake')
   const cfg: Config = loadConfig(path)
+  // --chain <id> runs only that chain (repeatable).
+  const only = flags.flatMap((f, i) => (f === '--chain' && flags[i + 1] ? [flags[i + 1]!] : []))
+  if (only.length > 0) {
+    cfg.chains = cfg.chains.filter((c) => only.includes(c.id))
+    if (cfg.chains.length === 0) throw new Error(`no chain matches ${only.join(', ')}`)
+  }
   if (fake) for (const m of Object.values(cfg.models)) m.provider = 'fake'
 
   loadKeys()

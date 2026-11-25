@@ -2,7 +2,7 @@
 # Both chains use the same seed, so both models get identical deals game for game.
 run:
   name: pilot
-  budgetUsd: 39 # $40 approved; $0.55 spent on an attempt restarted to run detached
+  budgetUsd: 35 # $40 approved; about $4.60 already spent (restarted attempt, Sonnet chain, aborted GLM game)
   maxAttempts: 3
   maxMessageChars: 1000
 
@@ -19,7 +19,8 @@ models:
   glm-5p3:
     provider: fireworks
     wireId: accounts/fireworks/models/glm-5p3
-    maxTokens: 16000
+    # 32k: GLM's raw reasoning sometimes ran past 16k before it acted.
+    maxTokens: 32000
     # fireworks.ai/models/fireworks/glm-5p3, checked 2026-11-25. Caching is automatic, no write charge.
     price: { input: 1.40, output: 4.40, cacheRead: 0.26, cacheWrite: 0 }
 

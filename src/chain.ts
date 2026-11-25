@@ -9,7 +9,7 @@ import type { Budget } from './budget.ts'
 import type { ChainConfig, Config } from './config.ts'
 import { playGame, type GameRecord } from './game/game.ts'
 import { renderEvent, renderSystem } from './game/prompts.ts'
-import { SEATS, SUBMIT_ACTION, dealGame, sideOf } from './game/rules.ts'
+import { SEATS, dealGame, sideOf, submitActionTool } from './game/rules.ts'
 import { providerById } from './providers/index.ts'
 import { JsonlLog, SeatAgent, type SeatContext } from './seat.ts'
 
@@ -76,6 +76,7 @@ export async function runChain(o: { cfg: Config; chain: ChainConfig; budget: Bud
   }
   const save = () => writeFileSync(join(dir, 'chain.json'), JSON.stringify(summary, null, 2))
   const past: GameRecord[] = []
+  const tool = submitActionTool(cfg.run.maxMessageChars)
 
   for (let g = 0; g < chain.arms.length; g++) {
     const armName = chain.arms[g]!
@@ -106,11 +107,11 @@ export async function runChain(o: { cfg: Config; chain: ChainConfig; budget: Bud
         gameIndex: g,
         past,
       })
-      log.write({ type: 'session', game: g + 1, seat, character: deal.characters[seat], system, tools: [SUBMIT_ACTION] })
+      log.write({ type: 'session', game: g + 1, seat, character: deal.characters[seat], system, tools: [tool] })
       const session = provider.createSession(model.wireId, {
         system,
-        tools: [SUBMIT_ACTION],
-        finalTool: SUBMIT_ACTION.name,
+        tools: [tool],
+        finalTool: tool.name,
         maxTokens: model.maxTokens,
         ...(model.effort ? { effort: model.effort } : {}),
       })

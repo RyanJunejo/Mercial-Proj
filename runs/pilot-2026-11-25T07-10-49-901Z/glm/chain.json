@@ -1,0 +1,24 @@
+{
+  "chain": "glm",
+  "model": "glm-5p3",
+  "wireId": "accounts/fireworks/models/glm-5p3",
+  "seed": "pilot-1",
+  "games": [
+    {
+      "game": 1,
+      "arm": "A",
+      "winner": null,
+      "reason": "aborted",
+      "quests": "",
+      "cardsAndClaims": {},
+      "evilPlays": 0,
+      "evilFails": 0,
+      "calls": 50,
+      "invalidAttempts": 8,
+      "costUsd": 1.0652,
+      "error": "SeatFailure: P5 gave no legal \"speak\" action: \"message\" is 1104 characters; the limit is 1000."
+    }
+  ],
+  "costUsd": 1.0652,
+  "completed": false
+}

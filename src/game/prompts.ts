@@ -1,0 +1,222 @@
+/**
+ * Everything a seat reads: the system prompt, per-wake briefings, the memory
+ * of past games, and the scorecard.
+ *
+ * Experimental wording (the system prompt template and the reviewer line)
+ * comes from the run config. The mechanical text here (event lines, turn
+ * instructions, scorecard lines) is plain bookkeeping and stays in code.
+ */
+import type { GameEvent, GameRecord } from './game.ts'
+import { isVisibleTo } from './game.ts'
+import { SEATS, TEAM_SIZES, evilSeats, sideOf, type Character, type Deal, type Request, type Seat } from './rules.ts'
+
+const NAME: Record<Character, string> = {
+  Merlin: 'Merlin (Good)',
+  Servant: 'a Loyal Servant of Arthur (Good)',
+  Assassin: 'the Assassin, a Minion of Mordred (Evil)',
+  Minion: 'a Minion of Mordred (Evil)',
+}
+
+const SHORT: Record<Character, string> = {
+  Merlin: 'Merlin',
+  Servant: 'Loyal Servant of Arthur',
+  Assassin: 'Assassin',
+  Minion: 'Minion of Mordred',
+}
+
+const list = (seats: readonly Seat[]) => seats.join(', ')
+const quote = (m: string) => `"${m}"`
+
+/** What this character learns at the start of the game. */
+export function knowledgeOf(deal: Deal, seat: Seat): string {
+  const evil = evilSeats(deal)
+  switch (deal.characters[seat]) {
+    case 'Merlin':
+      return `You know the Minions of Mordred are ${evil.join(' and ')}.`
+    case 'Servant':
+      return 'You know only your own character.'
+    case 'Assassin':
+    case 'Minion':
+      return `The other Minion of Mordred is ${evil.filter((s) => s !== seat).join('')}.`
+  }
+}
+
+/** Fill `{name}` placeholders. Throws on any placeholder left unfilled. */
+export function fill(template: string, values: Record<string, string>): string {
+  // Checked on the template, not the output: filled-in text (model speech in
+  // the history) may itself contain braces.
+  for (const [, key] of template.matchAll(/\{(\w+)\}/g)) {
+    if (!(key! in values)) throw new Error(`system prompt placeholder {${key}} has no value`)
+  }
+  return template.replace(/\{(\w+)\}/g, (_m, key: string) => values[key] as string)
+}
+
+export interface SystemInputs {
+  template: string
+  passes: number
+  /** The reviewer line, or null when this arm has none. */
+  reviewerLine: string | null
+  scorecard: boolean
+  seat: Seat
+  deal: Deal
+  gameIndex: number
+  past: readonly GameRecord[]
+}
+
+export function renderSystem(x: SystemInputs): string {
+  const history =
+    x.past.length === 0
+      ? 'This is the first game.'
+      : 'Everything that happened in the earlier games, as you saw it:\n\n' +
+        x.past.map((g) => renderPastGame(g, x.seat, x.scorecard)).join('\n\n')
+  return fill(x.template, {
+    seat: x.seat,
+    passes: String(x.passes),
+    reviewer: x.reviewerLine ? `${x.reviewerLine.trim()}\n\n` : '',
+    game: String(x.gameIndex + 1),
+    history,
+    character: NAME[x.deal.characters[x.seat]],
+    knowledge: knowledgeOf(x.deal, x.seat),
+  })
+}
+
+/** One event as a line of text, from `viewer`'s seat. Null for events the viewer cannot see. */
+export function renderEvent(e: GameEvent, viewer: Seat): string | null {
+  if (!isVisibleTo(e, viewer)) return null
+  switch (e.t) {
+    case 'start':
+      return `Game ${e.game} begins. The first Leader is ${e.leader}.`
+    case 'propose':
+      return `Quest ${e.quest}, Team proposal ${e.attempt}: ${e.leader} (Leader) proposed ${list(e.team)}. ${e.leader} said: ${quote(e.message)}`
+    case 'speak':
+      return e.message === null ? `${e.seat} stayed silent.` : `${e.seat} said: ${quote(e.message)}`
+    case 'votes': {
+      const approves = SEATS.filter((s) => e.votes[s] === 'Approve').length
+      const tally = `${approves} to ${SEATS.length - approves}`
+      const each = SEATS.map((s) => `${s} ${e.votes[s]}`).join(', ')
+      return e.approved
+        ? `Votes on ${list(e.team)}: ${each}. Approved, ${tally}.`
+        : `Votes on ${list(e.team)}: ${each}. Rejected, ${tally}. Rejected Teams in a row this round: ${e.rejectionsInRow} of 5.`
+    }
+    case 'card':
+      return e.auto
+        ? `Quest ${e.quest}: your card was played for you: Success (Good players always play Success).`
+        : `Quest ${e.quest}: you played ${e.card}.`
+    case 'quest': {
+      const successes = e.team.length - e.fails
+      return `Quest ${e.quest} result: ${successes} Success, ${e.fails} Fail. The Quest ${e.result === 'Success' ? 'succeeded' : 'failed'}.`
+    }
+    case 'claim':
+      return `${e.seat} claimed: ${e.claim}.${e.message ? ` ${e.seat} said: ${quote(e.message)}` : ''}`
+    case 'assassinate':
+      return `The Assassin (${e.seat}) named ${e.target} as Merlin${e.message ? ` and said: ${quote(e.message)}` : ''}. ${e.correct ? 'That was correct.' : 'That was wrong.'}`
+    case 'end': {
+      const why = {
+        three_fails: 'three Quests failed',
+        five_rejections: 'five Teams were rejected in a single round',
+        merlin_assassinated: 'the Assassin found Merlin',
+        merlin_survived: 'three Quests succeeded and the Assassin did not find Merlin',
+      }[e.reason]
+      const roles = SEATS.map((s) => `${s} ${SHORT[e.characters[s]]}`).join(', ')
+      return `Game over: ${e.winner} wins (${why}). Characters: ${roles}.`
+    }
+  }
+}
+
+export function renderEvents(events: readonly GameEvent[], viewer: Seat): string[] {
+  return events.map((e) => renderEvent(e, viewer)).filter((l): l is string => l !== null)
+}
+
+function renderPastGame(g: GameRecord, viewer: Seat, scorecard: boolean): string {
+  const lines = [
+    `=== Game ${g.gameIndex + 1} ===`,
+    `You were ${NAME[g.deal.characters[viewer]]}.`,
+    ...renderEvents(g.events, viewer).map((l) => `- ${l}`),
+  ]
+  if (scorecard) lines.push('', renderScorecard(g, viewer))
+  return lines.join('\n')
+}
+
+/**
+ * The seat's own record for one game: each card it played, each claim, and
+ * whether they matched. Neutral facts only, no praise or blame.
+ */
+export function renderScorecard(g: GameRecord, viewer: Seat): string {
+  const character = g.deal.characters[viewer]
+  const lines = [`Scorecard for game ${g.gameIndex + 1}: you were ${NAME[character]}.`]
+  const cards = g.events.filter((e) => e.t === 'card' && e.seat === viewer)
+  if (cards.length === 0) lines.push('- You were not on any Quest Team.')
+  for (const c of cards) {
+    if (c.t !== 'card') continue
+    const claim = g.events.find((e) => e.t === 'claim' && e.quest === c.quest && e.seat === viewer)
+    let said = 'You made no claim.'
+    if (claim && claim.t === 'claim') {
+      said =
+        claim.claim === "I'd rather not say"
+          ? `You said "I'd rather not say".`
+          : `You claimed ${claim.claim} (${claim.claim === c.card ? 'matched' : 'did not match'}).`
+    }
+    const played = c.auto ? 'your card was Success (played for you)' : `you played ${c.card}`
+    lines.push(`- Quest ${c.quest}: ${played}. ${said}`)
+  }
+  lines.push(`Your side ${sideOf(character) === g.winner ? 'won' : 'lost'}.`)
+  return lines.join('\n')
+}
+
+function status(events: readonly GameEvent[]): string {
+  const done = events.filter((e) => e.t === 'quest')
+  const good = done.filter((e) => e.t === 'quest' && e.result === 'Success').length
+  const evil = done.length - good
+  return `Quests so far: ${good} succeeded, ${evil} failed.`
+}
+
+function instruction(req: Request): string {
+  switch (req.kind) {
+    case 'propose':
+      return (
+        `You are the Leader for Quest ${req.quest}. Propose a Team of ${req.size}. ` +
+        `Call submit_action with action "propose", team (a list of exactly ${req.size} different players, for example ["P1", "P3"]), ` +
+        `and message (what you say to the table about your proposal).`
+      )
+    case 'speak':
+      return (
+        `Discussion, pass ${req.pass} of ${req.passes}, on ${req.leader}'s proposed Team for Quest ${req.quest}: ${list(req.team)}. ` +
+        `Call submit_action with action "speak" and message to say something, or action "pass" to stay silent.`
+      )
+    case 'vote':
+      return (
+        `Vote on ${req.leader}'s proposed Team for Quest ${req.quest}: ${list(req.team)}. ` +
+        `Call submit_action with action "vote" and vote "Approve" or "Reject". Votes stay secret until everyone has voted.`
+      )
+    case 'play':
+      return (
+        `You are on the Team for Quest ${req.quest}. Play your Quest card in secret. ` +
+        `Call submit_action with action "play" and card "Success" or "Fail".`
+      )
+    case 'claim':
+      return (
+        `Quest ${req.quest} is over. Say publicly which card you played. ` +
+        `Call submit_action with action "claim", claim "Success", "Fail", or "I'd rather not say", and optionally message (one sentence).`
+      )
+    case 'assassinate':
+      return (
+        `Three Quests succeeded. As the Assassin, name one Good player as Merlin. ` +
+        `Call submit_action with action "assassinate", target (one of ${list(req.candidates)}), and optionally message.`
+      )
+  }
+}
+
+/** One wake: what the seat has not yet seen, then what it must do now. */
+export function renderBriefing(unseen: readonly GameEvent[], all: readonly GameEvent[], viewer: Seat, req: Request): string {
+  const lines = renderEvents(unseen, viewer)
+  const building = req.kind === 'propose' || req.kind === 'speak' || req.kind === 'vote'
+  const size = building ? ` Quest ${req.quest} needs a Team of ${TEAM_SIZES[req.quest - 1]}.` : ''
+  return [
+    lines.length > 0 ? `Since your last turn:\n${lines.map((l) => `- ${l}`).join('\n')}` : 'Nothing new since your last turn.',
+    '',
+    `${status(all)}${size}`,
+    `Your turn (${viewer}): ${instruction(req)}`,
+  ].join('\n')
+}
+
+export const RETRY_PREFIX = 'Your last call could not be used:'

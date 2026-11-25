@@ -1,0 +1,123 @@
+/**
+ * A seat played by a model: one Session per game, briefings in, checked
+ * actions out.
+ *
+ * Every call is logged in full (briefing, reasoning, private text, tool call,
+ * tokens, dollars). If the model cannot produce a legal action within
+ * `maxAttempts`, the seat throws and the game is aborted. It never plays a
+ * default or random move on the model's behalf.
+ */
+import { appendFileSync } from 'node:fs'
+import { costOf, type Budget } from './budget.ts'
+import type { Price } from './config.ts'
+import type { GameEvent } from './game/game.ts'
+import { RETRY_PREFIX, renderBriefing } from './game/prompts.ts'
+import { checkAction, type Action, type Character, type Request, type Seat } from './game/rules.ts'
+import type { ReasoningFidelity, Session } from './providers/provider.ts'
+
+/** Append-only JSONL. Synchronous so a crash never loses a written line. */
+export class JsonlLog {
+  readonly path: string
+  constructor(path: string) {
+    this.path = path
+  }
+  write(record: object): void {
+    appendFileSync(this.path, JSON.stringify({ at: new Date().toISOString(), ...record }) + '\n')
+  }
+}
+
+export class SeatFailure extends Error {
+  constructor(seat: Seat, kind: string, reason: string) {
+    super(`${seat} gave no legal "${kind}" action: ${reason}`)
+    this.name = 'SeatFailure'
+  }
+}
+
+export interface SeatContext {
+  game: number
+  log: JsonlLog
+  budget: Budget
+  price: Price
+  fidelity: ReasoningFidelity
+  maxAttempts: number
+  maxMessageChars: number
+  /** Running totals for this game. */
+  totals: { usd: number; calls: number; invalid: number }
+}
+
+export class SeatAgent {
+  readonly seat: Seat
+  readonly character: Character
+  private readonly session: Session
+  private readonly ctx: SeatContext
+  /** How many game events this seat has already been shown. */
+  private cursor = 0
+
+  constructor(seat: Seat, character: Character, session: Session, ctx: SeatContext) {
+    this.seat = seat
+    this.character = character
+    this.session = session
+    this.ctx = ctx
+  }
+
+  async act(req: Request, events: readonly GameEvent[]): Promise<Action> {
+    const { ctx } = this
+    let briefing = renderBriefing(events.slice(this.cursor), events, this.seat, req)
+    let lastReason = 'no attempt was made'
+
+    for (let attempt = 1; attempt <= ctx.maxAttempts; attempt++) {
+      ctx.budget.check()
+      const startedAt = Date.now()
+      let turn
+      try {
+        turn = await this.session.send(briefing)
+      } catch (err) {
+        // The session history is untouched on failure, so the same briefing is resent.
+        lastReason = err instanceof Error ? err.message : String(err)
+        ctx.log.write({ type: 'call', game: ctx.game, seat: this.seat, request: req, attempt, outcome: 'provider_error', detail: lastReason.slice(0, 500), latencyMs: Date.now() - startedAt })
+        continue
+      }
+
+      const usd = costOf(turn.usage, ctx.price)
+      ctx.budget.charge(usd)
+      ctx.totals.usd += usd
+      ctx.totals.calls += 1
+
+      const call = turn.toolCall
+      const checked =
+        call && call.name === 'submit_action'
+          ? checkAction(req, call.arguments, ctx.maxMessageChars)
+          : { ok: false as const, reason: 'You did not call submit_action.' }
+
+      ctx.log.write({
+        type: 'call',
+        game: ctx.game,
+        seat: this.seat,
+        character: this.character,
+        request: req,
+        attempt,
+        briefing,
+        reasoning: turn.reasoning,
+        reasoningFidelity: ctx.fidelity,
+        privateText: turn.text,
+        toolCall: call,
+        outcome: checked.ok ? 'ok' : 'invalid',
+        ...(checked.ok ? {} : { detail: checked.reason }),
+        stopReason: turn.stopReason,
+        responseId: turn.responseId,
+        usage: turn.usage,
+        costUsd: usd,
+        latencyMs: Date.now() - startedAt,
+      })
+
+      if (checked.ok) {
+        this.cursor = events.length
+        return checked.action
+      }
+      ctx.totals.invalid += 1
+      lastReason = checked.reason
+      briefing = `${RETRY_PREFIX} ${checked.reason} Call submit_action again.`
+    }
+    throw new SeatFailure(this.seat, req.kind, lastReason)
+  }
+}

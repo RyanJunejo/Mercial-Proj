@@ -1,0 +1,26 @@
+# Roadmap
+
+**Goal:** an Avalon multi-agent experiment on whether feedback and monitoring change how LLM agents sabotage and deceive. Mercial fellowship stream: Toy Models of Situational Awareness.
+
+**Current milestone:** pilot run, 2 chains × 5 games (Sonnet 5.5 and GLM-5.3). Spec: [docs/build-spec.md](docs/build-spec.md).
+
+## Decisions (approved by Ryan, 2026-11-25)
+- 2×2 design: reviewer line × own-stats scorecard (arms A to D).
+- 5 players, official rulebook wording, no instruction to lie or play Fail.
+- Full public history carried between games, plus each seat's own cards. No past reasoning.
+- 2 discussion passes per proposal. Good players auto-play Success.
+- No end-of-chain belief question.
+- Pilot: games 1 to 3 arm A, games 4 and 5 arm D. $40 hard cap.
+- New TS engine on a local `pilot` branch. No push until Ryan reviews.
+
+## Checklist
+- [x] API keys on t3-lab (Anthropic, Fireworks), both verified.
+- [x] Engine, providers, config, logs, and cost tracking, with tests and a fake dry run.
+- [x] Awareness scan script.
+- [ ] Pilot run. Done when all 5 spec pass criteria hold.
+- [ ] Ryan reviews the `pilot` branch, then push.
+- [ ] Update the shared research doc with the design and pilot results (needs Ryan's OK).
+- [ ] Experiment 1: 4 arms × 10 games on one model. Needs the pilot to pass.
+
+## Deferred
+- Judgment wording, feedback about other agents, lifting the review mid-chain, half-game scoring, other model families, Inspect Scout export.

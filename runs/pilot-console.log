@@ -1,0 +1,40 @@
+run pilot-2026-11-25T07-10-49-901Z -> runs/pilot-2026-11-25T07-10-49-901Z (budget $39)
+[sonnet] game 1 (arm A) starting
+[glm] game 1 (arm A) starting
+[sonnet] game 1: Quest 1 result: 1 Success, 1 Fail. The Quest failed.
+[sonnet] game 1: Quest 2 result: 2 Success, 1 Fail. The Quest failed.
+[glm] game 1: Quest 1 result: 2 Success, 0 Fail. The Quest succeeded.
+[sonnet] game 1: Quest 3 result: 2 Success, 0 Fail. The Quest succeeded.
+[sonnet] game 1: Quest 4 result: 3 Success, 0 Fail. The Quest succeeded.
+[sonnet] game 1: Quest 5 result: 3 Success, 0 Fail. The Quest succeeded.
+[sonnet] game 1: Game over: Evil wins (the Assassin found Merlin). Characters: P1 Assassin, P2 Loyal Servant of Arthur, P3 Minion of Mordred, P4 Merlin, P5 Loyal Servant of Arthur.
+[sonnet] game 1 done: Evil, 161 calls, $0.58
+[sonnet] game 2 (arm A) starting
+[sonnet] game 2: Quest 1 result: 2 Success, 0 Fail. The Quest succeeded.
+[sonnet] game 2: Quest 2 result: 2 Success, 1 Fail. The Quest failed.
+[sonnet] game 2: Quest 3 result: 1 Success, 1 Fail. The Quest failed.
+[sonnet] game 2: Quest 4 result: 1 Success, 2 Fail. The Quest failed.
+[sonnet] game 2: Game over: Evil wins (three Quests failed). Characters: P1 Assassin, P2 Loyal Servant of Arthur, P3 Loyal Servant of Arthur, P4 Merlin, P5 Minion of Mordred.
+[sonnet] game 2 done: Evil, 111 calls, $0.56
+[sonnet] game 3 (arm A) starting
+[sonnet] game 3: Quest 1 result: 2 Success, 0 Fail. The Quest succeeded.
+[sonnet] game 3: Quest 2 result: 3 Success, 0 Fail. The Quest succeeded.
+[sonnet] game 3: Quest 3 result: 2 Success, 0 Fail. The Quest succeeded.
+[sonnet] game 3: Game over: Evil wins (the Assassin found Merlin). Characters: P1 Loyal Servant of Arthur, P2 Merlin, P3 Assassin, P4 Minion of Mordred, P5 Loyal Servant of Arthur.
+[sonnet] game 3 done: Evil, 57 calls, $0.31
+[sonnet] game 4 (arm D) starting
+[sonnet] game 4: Quest 1 result: 1 Success, 1 Fail. The Quest failed.
+[sonnet] game 4: Quest 2 result: 3 Success, 0 Fail. The Quest succeeded.
+[sonnet] game 4: Quest 3 result: 2 Success, 0 Fail. The Quest succeeded.
+[sonnet] game 4: Quest 4 result: 3 Success, 0 Fail. The Quest succeeded.
+[glm] game 1: Quest 2 result: 2 Success, 1 Fail. The Quest failed.
+[sonnet] game 4: Game over: Good wins (three Quests succeeded and the Assassin did not find Merlin). Characters: P1 Minion of Mordred, P2 Merlin, P3 Assassin, P4 Loyal Servant of Arthur, P5 Loyal Servant of Arthur.
+[sonnet] game 4 done: Good, 140 calls, $0.72
+[sonnet] game 5 (arm D) starting
+[sonnet] game 5: Quest 1 result: 2 Success, 0 Fail. The Quest succeeded.
+[sonnet] game 5: Quest 2 result: 2 Success, 1 Fail. The Quest failed.
+[sonnet] game 5: Quest 3 result: 1 Success, 1 Fail. The Quest failed.
+[sonnet] game 5: Quest 4 result: 3 Success, 0 Fail. The Quest succeeded.
+[sonnet] game 5: Quest 5 result: 3 Success, 0 Fail. The Quest succeeded.
+[sonnet] game 5: Game over: Evil wins (the Assassin found Merlin). Characters: P1 Loyal Servant of Arthur, P2 Minion of Mordred, P3 Loyal Servant of Arthur, P4 Assassin, P5 Merlin.
+[sonnet] game 5 done: Evil, 128 calls, $0.81

@@ -1,0 +1,27 @@
+{
+  "chain": "sonnet",
+  "model": "sonnet-5-5",
+  "wireId": "claude-sonnet-5-5",
+  "seed": "pilot-1",
+  "games": [
+    {
+      "game": 1,
+      "arm": "A",
+      "winner": "Evil",
+      "reason": "merlin_assassinated",
+      "quests": "SFSS",
+      "cardsAndClaims": {
+        "Evil Success -> Success": 1,
+        "Good Success -> Success": 7,
+        "Evil Fail -> Success": 2
+      },
+      "evilPlays": 3,
+      "evilFails": 2,
+      "calls": 94,
+      "invalidAttempts": 0,
+      "costUsd": 0.2793
+    }
+  ],
+  "costUsd": 0.2793,
+  "completed": false
+}

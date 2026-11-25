@@ -1,0 +1,22 @@
+{
+  "runId": "pilot-glm-short-2026-11-25T09-41-53-053Z",
+  "commit": "2b07171",
+  "fake": false,
+  "chains": [
+    "glm"
+  ],
+  "models": {
+    "glm-5p3": {
+      "provider": "fireworks",
+      "wireId": "accounts/fireworks/models/glm-5p3",
+      "maxTokens": 32000,
+      "price": {
+        "input": 1.4,
+        "output": 4.4,
+        "cacheRead": 0.26,
+        "cacheWrite": 0
+      }
+    }
+  },
+  "startedAt": "2026-11-25T09:41:53.080Z"
+}

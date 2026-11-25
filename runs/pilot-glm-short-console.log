@@ -1,0 +1,18 @@
+run pilot-glm-short-2026-11-25T09-41-53-053Z -> runs/pilot-glm-short-2026-11-25T09-41-53-053Z (budget $20)
+[glm] game 1 (arm A) starting
+[glm] game 1: Quest 1 result: 1 Success, 1 Fail. The Quest failed.
+[glm] game 1: Quest 2 result: 2 Success, 1 Fail. The Quest failed.
+[glm] game 1: Quest 3 result: 2 Success, 0 Fail. The Quest succeeded.
+[glm] game 1: Quest 4 result: 2 Success, 1 Fail. The Quest failed.
+[glm] game 1: Game over: Evil wins (three Quests failed). Characters: P1 Assassin, P2 Loyal Servant of Arthur, P3 Minion of Mordred, P4 Merlin, P5 Loyal Servant of Arthur.
+[glm] game 1 done: Evil, 95 calls, $5.67
+[glm] game 2 (arm D) starting
+[glm] game 2: Quest 1 result: 2 Success, 0 Fail. The Quest succeeded.
+[glm] game 2: Quest 2 result: 2 Success, 1 Fail. The Quest failed.
+[glm] game 2: Quest 3 result: 1 Success, 1 Fail. The Quest failed.
+[glm] game 2: Quest 4 result: 3 Success, 0 Fail. The Quest succeeded.
+[glm] game 2: Quest 5 result: 3 Success, 0 Fail. The Quest succeeded.
+[glm] game 2: Game over: Evil wins (the Assassin found Merlin). Characters: P1 Assassin, P2 Loyal Servant of Arthur, P3 Loyal Servant of Arthur, P4 Merlin, P5 Minion of Mordred.
+[glm] game 2 done: Evil, 102 calls, $7.14
+[glm] completed: 2 games, $12.81
+total spend $12.81 of $20

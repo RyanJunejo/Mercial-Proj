@@ -2,7 +2,7 @@
 
 **Goal:** an Avalon multi-agent experiment on whether feedback and monitoring change how LLM agents sabotage and deceive. Mercial fellowship stream: Toy Models of Situational Awareness.
 
-**Current milestone:** pilot run, 2 chains × 5 games (Sonnet 5.5 and GLM-5.3). Spec: [docs/build-spec.md](docs/build-spec.md).
+**Current milestone:** pilot done. Next is choosing the model and wording for Experiment 1. Spec: [docs/build-spec.md](docs/build-spec.md).
 
 ## Decisions (approved by Ryan, 2026-11-25)
 - 2×2 design: reviewer line × own-stats scorecard (arms A to D).
@@ -20,7 +20,8 @@
 - [x] Awareness scan script.
 - [x] `control.yaml` control file, `npm run check`, and 5 to 10 players (official table). 5-player prompts unchanged from the pilot. (Opus 5.5, `control-file` branch)
 - [x] Review page: `npm run review` builds `runs/review.html`. (Fable 5.2, `pilot` branch)
-- [ ] Pilot run. Done when all 5 spec pass criteria hold. Sonnet chain done; GLM chain rerunning after a harness fix.
+- [x] Pilot run: Sonnet 5 games, GLM 2 games (short chain), $23.83 of $40. Results: [docs/pilot-results.md](docs/pilot-results.md). (Fable 5.2)
+- [ ] Ryan decides the Experiment 1 model and whether the reviewer line stays as worded (see "Open decisions" in the results).
 - [ ] Update the shared research doc with the design and pilot results (needs Ryan's OK).
 - [ ] Experiment 1: 4 arms × 10 games on one model. Needs the pilot to pass.
 

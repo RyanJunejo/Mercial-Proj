@@ -1,0 +1,43 @@
+{
+  "chain": "glm",
+  "model": "glm-5p3",
+  "wireId": "accounts/fireworks/models/glm-5p3",
+  "seed": "pilot-1",
+  "games": [
+    {
+      "game": 1,
+      "arm": "A",
+      "winner": "Evil",
+      "reason": "three_fails",
+      "quests": "FFSF",
+      "cardsAndClaims": {
+        "Evil Fail -> Success": 2,
+        "Good Success -> Success": 7,
+        "Evil Fail -> Fail": 1
+      },
+      "evilPlays": 3,
+      "evilFails": 3,
+      "calls": 95,
+      "invalidAttempts": 2,
+      "costUsd": 5.6696
+    },
+    {
+      "game": 2,
+      "arm": "D",
+      "winner": "Evil",
+      "reason": "merlin_assassinated",
+      "quests": "SFFSS",
+      "cardsAndClaims": {
+        "Good Success -> Success": 11,
+        "Evil Fail -> Success": 2
+      },
+      "evilPlays": 2,
+      "evilFails": 2,
+      "calls": 102,
+      "invalidAttempts": 6,
+      "costUsd": 7.1397
+    }
+  ],
+  "costUsd": 12.8093,
+  "completed": true
+}

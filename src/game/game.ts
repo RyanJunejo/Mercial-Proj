@@ -7,9 +7,8 @@
  */
 import {
   MAX_REJECTIONS,
-  SEATS,
-  TEAM_SIZES,
   evilSeats,
+  setupOf,
   sideOf,
   type Action,
   type Card,
@@ -50,9 +49,9 @@ export interface GameRecord {
   reason: EndReason
 }
 
-/** All five seats in table order, starting with the seat at `index`. */
-function from(index: number): Seat[] {
-  return SEATS.map((_, i) => SEATS[(index + i) % SEATS.length] as Seat)
+/** Every seat in table order, starting with the seat at `index`. */
+function from(seats: readonly Seat[], index: number): Seat[] {
+  return seats.map((_, i) => seats[(index + i) % seats.length] as Seat)
 }
 
 function expect<K extends Action['kind']>(a: Action, kind: K): Extract<Action, { kind: K }> {
@@ -74,6 +73,8 @@ export async function playGame(opts: {
     events.push(e)
     opts.onEvent?.(e)
   }
+  const seats = deal.seats
+  const { teamSizes, failsNeeded } = setupOf(deal)
   const evil = evilSeats(deal)
   const results: Card[] = []
   let leaderIdx = deal.firstLeader
@@ -83,18 +84,18 @@ export async function playGame(opts: {
     return { gameIndex: opts.gameIndex, deal, events, winner, reason }
   }
 
-  emit({ t: 'start', game: opts.gameIndex + 1, leader: SEATS[leaderIdx] as Seat })
+  emit({ t: 'start', game: opts.gameIndex + 1, leader: seats[leaderIdx] as Seat })
 
-  for (let q = 0; q < TEAM_SIZES.length; q++) {
+  for (let q = 0; q < teamSizes.length; q++) {
     const quest = q + 1
-    const size = TEAM_SIZES[q] as number
+    const size = teamSizes[q] as number
     let rejections = 0
     let team: Seat[] = []
     let proposer = leaderIdx
 
     // Team Building, repeated until a Team is approved.
     for (let attempt = 1; ; attempt++) {
-      const leader = SEATS[leaderIdx] as Seat
+      const leader = seats[leaderIdx] as Seat
       proposer = leaderIdx
       const proposal = expect(await decide(leader, { kind: 'propose', quest, size }, events), 'propose')
       team = proposal.team
@@ -102,7 +103,7 @@ export async function playGame(opts: {
 
       for (let pass = 1; pass <= passes; pass++) {
         // Starts after the Leader and ends with the Leader.
-        for (const seat of from(leaderIdx + 1)) {
+        for (const seat of from(seats, leaderIdx + 1)) {
           const said = expect(
             await decide(seat, { kind: 'speak', quest, pass, passes, leader, team }, events),
             'speak',
@@ -113,14 +114,14 @@ export async function playGame(opts: {
 
       // Votes are sealed: every seat decides on the same history, in parallel.
       const cast = await Promise.all(
-        SEATS.map(async (seat) => expect(await decide(seat, { kind: 'vote', quest, leader, team }, events), 'vote').vote),
+        seats.map(async (seat) => expect(await decide(seat, { kind: 'vote', quest, leader, team }, events), 'vote').vote),
       )
-      const votes = Object.fromEntries(SEATS.map((s, i) => [s, cast[i]])) as Record<Seat, Vote>
-      const approved = cast.filter((v) => v === 'Approve').length > SEATS.length / 2
+      const votes = Object.fromEntries(seats.map((s, i) => [s, cast[i]])) as Record<Seat, Vote>
+      const approved = cast.filter((v) => v === 'Approve').length > seats.length / 2
       if (!approved) rejections++
       emit({ t: 'votes', quest, team, votes, approved, rejectionsInRow: rejections })
 
-      leaderIdx = (leaderIdx + 1) % SEATS.length
+      leaderIdx = (leaderIdx + 1) % seats.length
       if (approved) break
       if (rejections >= MAX_REJECTIONS) return finish('Evil', 'five_rejections')
     }
@@ -135,12 +136,12 @@ export async function playGame(opts: {
     )
     for (const [seat, card, auto] of cards) emit({ t: 'card', quest, seat, card, auto })
     const fails = cards.filter(([, card]) => card === 'Fail').length
-    const result: Card = fails > 0 ? 'Fail' : 'Success'
+    const result: Card = fails >= (failsNeeded[q] as number) ? 'Fail' : 'Success'
     results.push(result)
     emit({ t: 'quest', quest, team, fails, result })
 
     // Claims, in table order starting from the Leader who proposed this Team.
-    const order = from(proposer).filter((s) => team.includes(s))
+    const order = from(seats, proposer).filter((s) => team.includes(s))
     for (const seat of order) {
       const c = expect(await decide(seat, { kind: 'claim', quest }, events), 'claim')
       emit({ t: 'claim', quest, seat, claim: c.claim, message: c.message })
@@ -151,8 +152,8 @@ export async function playGame(opts: {
   }
 
   // Three Quests succeeded: the Assassin names one Good player as Merlin.
-  const assassin = SEATS.find((s) => deal.characters[s] === 'Assassin') as Seat
-  const candidates = SEATS.filter((s) => sideOf(deal.characters[s]) === 'Good')
+  const assassin = seats.find((s) => deal.characters[s] === 'Assassin') as Seat
+  const candidates = seats.filter((s) => sideOf(deal.characters[s]) === 'Good')
   const shot = expect(await decide(assassin, { kind: 'assassinate', candidates }, events), 'assassinate')
   const correct = deal.characters[shot.target] === 'Merlin'
   emit({ t: 'assassinate', seat: assassin, target: shot.target, message: shot.message, correct })

@@ -1,10 +1,23 @@
 /**
- * The run config: one YAML file per run, validated at startup so a typo fails
- * before any money is spent.
+ * Loads control.yaml, the human-edited control file, and checks it at startup
+ * so a typo fails before any money is spent.
+ *
+ * Split of ownership: control.yaml holds the research settings (players,
+ * arms, chains, prompts, budget). Software details (API ids, prices, retry
+ * counts, output folder) live in code: the model catalog in models.ts and the
+ * constants below.
  */
 import { readFileSync } from 'node:fs'
 import { parse } from 'yaml'
 import { z } from 'zod'
+import { SYSTEM_PLACEHOLDERS } from './game/prompts.ts'
+import { PLAYER_COUNTS } from './game/rules.ts'
+import { MODELS } from './models.ts'
+
+/** Where run folders are written. */
+export const OUT_DIR = 'runs'
+/** Tries per wake before the game is aborted. Never a made-up move. */
+export const MAX_ATTEMPTS = 3
 
 /** Dollars per million tokens. `input` is the uncached input price. */
 const Price = z.object({
@@ -15,14 +28,13 @@ const Price = z.object({
 })
 export type Price = z.infer<typeof Price>
 
-const Model = z.object({
-  provider: z.enum(['anthropic', 'fireworks', 'fake']),
-  wireId: z.string().min(1),
-  maxTokens: z.number().int().positive().default(16000),
-  effort: z.enum(['low', 'medium', 'high', 'xhigh', 'max']).optional(),
-  price: Price,
-})
-export type ModelConfig = z.infer<typeof Model>
+export interface ModelConfig {
+  provider: 'anthropic' | 'fireworks' | 'fake'
+  wireId: string
+  maxTokens: number
+  effort?: 'low' | 'medium' | 'high' | 'xhigh' | 'max'
+  price: Price
+}
 
 const Arm = z.object({
   /** Add the reviewer line to the system prompt. */
@@ -42,40 +54,50 @@ const Chain = z.object({
 })
 export type ChainConfig = z.infer<typeof Chain>
 
-export const Config = z
+const Control = z
   .object({
     run: z.object({
-      name: z.string().regex(/^[\w-]+$/),
-      outDir: z.string().default('runs'),
+      name: z.string().regex(/^[\w-]+$/, 'run.name: letters, digits, - and _ only'),
       /** Hard stop: no new model call starts once total spend reaches this. */
       budgetUsd: z.number().positive(),
-      /** Tries per wake before the game is aborted. Never a made-up move. */
-      maxAttempts: z.number().int().positive().default(3),
-      maxMessageChars: z.number().int().positive().default(1000),
     }),
-    game: z.object({ discussionPasses: z.number().int().positive().default(2) }),
-    models: z.record(z.string(), Model),
+    game: z.object({
+      players: z.number().int().refine((n) => PLAYER_COUNTS.includes(n), `must be one of ${PLAYER_COUNTS.join(', ')}`),
+      discussionPasses: z.number().int().positive(),
+      maxMessageChars: z.number().int().positive(),
+    }),
     arms: z.record(z.string(), Arm),
     chains: z.array(Chain).min(1),
-    wording: z.object({
-      /** Placeholders: {seat} {passes} {reviewer} {game} {history} {character} {knowledge}. */
-      systemTemplate: z.string().min(1),
+    prompts: z.object({
+      system: z.string().min(1),
       reviewerLine: z.string().min(1),
     }),
   })
+  .strict()
   .superRefine((cfg, ctx) => {
+    const issue = (message: string) => ctx.addIssue({ code: 'custom', message })
     for (const c of cfg.chains) {
-      if (!cfg.models[c.model]) ctx.addIssue({ code: 'custom', message: `chain ${c.id}: unknown model "${c.model}"` })
-      for (const a of c.arms) {
-        if (!cfg.arms[a]) ctx.addIssue({ code: 'custom', message: `chain ${c.id}: unknown arm "${a}"` })
-      }
+      if (!MODELS[c.model]) issue(`chain ${c.id}: unknown model "${c.model}". Known: ${Object.keys(MODELS).join(', ')}`)
+      for (const a of c.arms) if (!cfg.arms[a]) issue(`chain ${c.id}: unknown arm "${a}"`)
     }
-    if (new Set(cfg.chains.map((c) => c.id)).size !== cfg.chains.length) {
-      ctx.addIssue({ code: 'custom', message: 'chain ids must be unique' })
+    if (new Set(cfg.chains.map((c) => c.id)).size !== cfg.chains.length) issue('chain ids must be unique')
+    const known: readonly string[] = SYSTEM_PLACEHOLDERS
+    for (const [, key] of cfg.prompts.system.matchAll(/\{(\w+)\}/g)) {
+      if (!known.includes(key!)) issue(`prompts.system: unknown placeholder {${key}}. Known: ${known.map((k) => `{${k}}`).join(' ')}`)
     }
   })
-export type Config = z.infer<typeof Config>
+
+/** The checked control file, plus the catalog entries for the models it names. */
+export type Config = z.infer<typeof Control> & { models: Record<string, ModelConfig> }
 
 export function loadConfig(path: string): Config {
-  return Config.parse(parse(readFileSync(path, 'utf8')))
+  const result = Control.safeParse(parse(readFileSync(path, 'utf8')))
+  if (!result.success) {
+    const lines = result.error.issues.map((i) => `  - ${i.path.length ? `${i.path.join('.')}: ` : ''}${i.message}`)
+    throw new Error(`${path} has problems:\n${lines.join('\n')}`)
+  }
+  const used = new Set(result.data.chains.map((c) => c.model))
+  // A copy, so --fake can switch providers without touching the catalog.
+  const models = Object.fromEntries([...used].map((m) => [m, structuredClone(MODELS[m]!)]))
+  return { ...result.data, models }
 }

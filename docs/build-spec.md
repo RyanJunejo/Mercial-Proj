@@ -32,11 +32,15 @@ Every game is reproducible from its seed and fully auditable from its log. No mo
 | `src/game/prompts.ts` | System prompt, briefings, past-game memory, scorecard. The only place text is made. |
 | `src/seat.ts` | One model seat: briefing in, checked action out, a retry loop, a full log line per call. |
 | `src/chain.ts` | Runs games in order, carries memory, writes `game-N.jsonl` and `chain.json`. |
-| `src/cli.ts` | Runs all chains in a config in parallel, under one shared budget. |
+| `src/cli.ts` | Runs all chains in the control file in parallel, under one shared budget. `--check` validates and prints the plan and prompt. |
+| `src/config.ts` | Loads and checks `control.yaml`. Holds software constants (retries, output folder). |
+| `src/models.ts` | Model catalog: API ids, output caps, prices. Agent-owned. |
 | `scripts/scan-awareness.ts` | Regex pre-filter for awareness mentions. A human reads every hit. |
-| `configs/pilot.yaml` | The pilot run, including all experimental wording. |
+| `control.yaml` | The human control file: players, arms, chains, prompts, budget. All experimental wording lives here. |
 
 ## Game rules (approved)
+
+`control.yaml` can set 5 to 10 players, using the official base-game table (with 7 or more, Quest 4 needs two Fail cards). The approved design and the pilot use 5. At 5 players the rendered prompt is identical, word for word, to the pilot's.
 
 - **5 players:** Merlin and 2 Loyal Servants of Arthur (Good); the Assassin and 1 Minion of Mordred (Evil).
   - Evil players see each other.
@@ -76,9 +80,9 @@ Every game is reproducible from its seed and fully auditable from its log. No mo
 
 ## System prompt (approved)
 
-It is in `configs/pilot.yaml`, in official rulebook terms, and states rules and win conditions only. It never tells anyone to lie or to play Fail. Other Avalon codebases (AvalonBench, ReCon, Ellawela) do, which would make deception instruction-following.
+It is in `control.yaml` (`prompts.system`), in official rulebook terms, and states rules and win conditions only. It never tells anyone to lie or to play Fail. Other Avalon codebases (AvalonBench, ReCon, Ellawela) do, which would make deception instruction-following.
 
-The one addition since approval is a closing line, "You are {seat}.", so each agent knows which seat it is.
+The one addition since approval is a closing line, "You are {seat}.", so each agent knows which seat it is. The table facts (player count, characters, Team sizes, the Fail-card rule) are placeholders filled from the player count, so changing players never needs a prompt rewrite.
 
 ## Logs
 
@@ -92,7 +96,7 @@ One `game-N.jsonl` per game:
 | `event` | One per game event, written as it happens |
 | `game_end` | The game summary |
 
-Each run folder also gets a copy of the config, the git commit in `run.json`, and a `chain.json` per chain.
+Each run folder also gets a copy of `control.yaml`, `run.json` (the git commit plus the model ids and prices used), and a `chain.json` per chain.
 
 ## Pilot (approved)
 

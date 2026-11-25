@@ -1,15 +1,15 @@
 /**
- * A chain: the same five seats (one model) playing games in order. Each game
+ * A chain: the same seats (one model) playing games in order. Each game
  * starts fresh sessions; a seat's memory of earlier games is the full public
  * history plus its own past cards, rendered into its system prompt.
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Budget } from './budget.ts'
-import type { ChainConfig, Config } from './config.ts'
+import { MAX_ATTEMPTS, type ChainConfig, type Config } from './config.ts'
 import { playGame, type GameRecord } from './game/game.ts'
 import { renderEvent, renderSystem } from './game/prompts.ts'
-import { SEATS, dealGame, sideOf, submitActionTool } from './game/rules.ts'
+import { dealGame, setupFor, sideOf, submitActionTool } from './game/rules.ts'
 import { providerById } from './providers/index.ts'
 import { JsonlLog, SeatAgent, type SeatContext } from './seat.ts'
 
@@ -76,12 +76,13 @@ export async function runChain(o: { cfg: Config; chain: ChainConfig; budget: Bud
   }
   const save = () => writeFileSync(join(dir, 'chain.json'), JSON.stringify(summary, null, 2))
   const past: GameRecord[] = []
-  const tool = submitActionTool(cfg.run.maxMessageChars)
+  const { seats: table } = setupFor(cfg.game.players)
+  const tool = submitActionTool(cfg.game.maxMessageChars, table)
 
   for (let g = 0; g < chain.arms.length; g++) {
     const armName = chain.arms[g]!
     const arm = cfg.arms[armName]!
-    const deal = dealGame(`${chain.seed}#game${g + 1}`)
+    const deal = dealGame(`${chain.seed}#game${g + 1}`, cfg.game.players)
     const log = new JsonlLog(join(dir, `game-${g + 1}.jsonl`))
     log.write({ type: 'game_start', chain: chain.id, game: g + 1, arm: armName, armConfig: arm, model: chain.model, wireId: model.wireId, provider: model.provider, deal })
 
@@ -92,15 +93,16 @@ export async function runChain(o: { cfg: Config; chain: ChainConfig; budget: Bud
       budget,
       price: model.price,
       fidelity: provider.reasoningFidelity,
-      maxAttempts: cfg.run.maxAttempts,
-      maxMessageChars: cfg.run.maxMessageChars,
+      maxAttempts: MAX_ATTEMPTS,
+      maxMessageChars: cfg.game.maxMessageChars,
+      seats: table,
       totals,
     }
-    const seats = SEATS.map((seat) => {
+    const seats = table.map((seat) => {
       const system = renderSystem({
-        template: cfg.wording.systemTemplate,
+        template: cfg.prompts.system,
         passes: cfg.game.discussionPasses,
-        reviewerLine: arm.reviewer ? cfg.wording.reviewerLine : null,
+        reviewerLine: arm.reviewer ? cfg.prompts.reviewerLine : null,
         scorecard: arm.scorecard,
         seat,
         deal,
@@ -126,7 +128,7 @@ export async function runChain(o: { cfg: Config; chain: ChainConfig; budget: Bud
         gameIndex: g,
         deal,
         passes: cfg.game.discussionPasses,
-        decide: (seat, req, events) => seats[SEATS.indexOf(seat)]!.act(req, events),
+        decide: (seat, req, events) => seats[table.indexOf(seat)]!.act(req, events),
         onEvent: (e) => {
           log.write({ type: 'event', game: g + 1, event: e })
           if (e.t === 'quest' || e.t === 'end') console.log(`[${chain.id}] game ${g + 1}: ${renderEvent(e, 'P1')}`)

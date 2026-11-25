@@ -41,6 +41,8 @@ export interface SeatContext {
   fidelity: ReasoningFidelity
   maxAttempts: number
   maxMessageChars: number
+  /** Every seat at the table, for validating Teams and targets. */
+  seats: readonly Seat[]
   /** Running totals for this game. */
   totals: { usd: number; calls: number; invalid: number }
 }
@@ -86,7 +88,7 @@ export class SeatAgent {
       const call = turn.toolCall
       const checked =
         call && call.name === 'submit_action'
-          ? checkAction(req, call.arguments, ctx.maxMessageChars)
+          ? checkAction(req, call.arguments, ctx.maxMessageChars, ctx.seats)
           : {
               ok: false as const,
               reason:

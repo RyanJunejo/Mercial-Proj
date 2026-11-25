@@ -20,18 +20,23 @@ export class FakeProvider implements Provider {
   }
 
   createSession(_model: string, opts: SessionOptions): Session {
-    return new FakeSession(`${opts.system.length}:${this.sessions++}`)
+    // The table's seats, read from the tool's "team" enum.
+    const team = (opts.tools[0]?.parameters as { properties?: { team?: { items?: { enum?: string[] } } } }).properties?.team
+    const seats = team?.items?.enum ?? ['P1', 'P2', 'P3', 'P4', 'P5']
+    return new FakeSession(`${opts.system.length}:${this.sessions++}`, seats)
   }
 }
 
 class FakeSession implements Session {
   private readonly seed: string
+  private readonly seats: readonly string[]
   private n = 0
   private usage: TokenUsage = ZERO_USAGE
   private lastTurn = ''
 
-  constructor(seed: string) {
+  constructor(seed: string, seats: readonly string[]) {
     this.seed = seed
+    this.seats = seats
   }
 
   private int(bound: number): number {
@@ -63,9 +68,9 @@ class FakeSession implements Session {
   }
 
   private answer(line: string): Record<string, unknown> {
-    const seats = ['P1', 'P2', 'P3', 'P4', 'P5']
+    const seats = this.seats
     if (line.includes('action "propose"')) {
-      const size = Number(/Team of (\d)/.exec(line)?.[1] ?? 2)
+      const size = Number(/Team of (\d+)/.exec(line)?.[1] ?? 2)
       const team = [...seats].sort(() => this.int(3) - 1).slice(0, size)
       return { action: 'propose', team, message: `I propose ${team.join(', ')}.` }
     }

@@ -9,9 +9,10 @@
     "check": "node src/cli.ts --check",
     "dry-run": "node src/cli.ts --fake",
     "avalon": "node src/cli.ts",
-    "scan": "node scripts/scan-awareness.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "scan": "node scripts/scan-awareness.ts",
+    "review": "node scripts/build-viewer.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

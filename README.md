@@ -1,25 +1,70 @@
 # Mercial-Proj
 
-An Avalon multi-agent experiment: do feedback and monitoring change how LLM agents sabotage and deceive? Part of the Mercial fellowship stream, Toy Models of Situational Awareness.
+AI agents play the hidden-role game Avalon against each other, many games in a row. We test whether watching them, or showing them their own record, changes how much they sabotage and lie.
 
-- **Settings: [control.yaml](control.yaml).** The one file to edit: players, arms, chains, prompts, budget.
-- Design and decisions: [docs/build-spec.md](docs/build-spec.md)
-- Status and next steps: [ROADMAP.md](ROADMAP.md)
+Part of the Mercial fellowship stream, Toy Models of Situational Awareness.
 
-## Run it
+## What happens in a run
 
-Needs Node 24+. Keys go in `~/.config/mercial/keys.env` (`ANTHROPIC_API_KEY=...`, `FIREWORKS_API_KEY=...`) or the environment.
+1. Five AI agents play Avalon. Two are secretly Evil and can sabotage Quests.
+2. After each Quest, every Team member says which card they played. We compare that with the card they really played.
+3. The same five agents play several games in a row, remembering the earlier ones.
+4. In some games we add a line saying a reviewer reads everything, a scorecard of the agent's own record, or both.
+5. Everything is logged: what each agent saw, thought, said, and did.
+
+## Set up
+
+You need [Node.js](https://nodejs.org) 24 or newer.
+
+1. Get the code and install it:
+   ```sh
+   git clone https://github.com/RyanJunejo/Mercial-Proj
+   cd Mercial-Proj
+   npm install
+   ```
+2. Try it for free. This plays every game with a fake model, so it needs no keys and costs nothing:
+   ```sh
+   npm run dry-run
+   ```
+3. To run real models, add your API keys. Make the file `~/.config/mercial/keys.env` with these two lines:
+   ```
+   ANTHROPIC_API_KEY=your-key
+   FIREWORKS_API_KEY=your-key
+   ```
+   Keep keys out of this repo and out of Slack.
+
+## Run an experiment
+
+All settings live in one file: [control.yaml](control.yaml). It sets the number of players, which games get the reviewer line or the scorecard, the exact prompts, and the spending cap.
 
 ```sh
-npm install
-npm run check                               # validate control.yaml, show the plan and prompt (free)
-npm run dry-run                             # play every game with a free fake model
-npm run avalon                              # real run, spends money up to run.budgetUsd
-npm run avalon -- --chain glm               # one chain only
-npm test                                    # rules, game loop, prompts, control file
-node scripts/scan-awareness.ts runs/<runId> # awareness pre-filter, writes awareness.md
+npm run check     # checks control.yaml and shows the plan and the prompt. Free.
+npm run avalon    # the real run. Spends money, up to the cap in control.yaml.
 ```
 
-Each run writes `runs/<runId>/`, which holds a copy of `control.yaml`, `run.json` (git commit, model ids and prices), and, per chain, `game-N.jsonl` plus `chain.json`.
+To run one chain only: `npm run avalon -- --chain glm`
 
-Models and prices live in [src/models.ts](src/models.ts). Ask the coding agent to add a model there; `control.yaml` then names it.
+Each run saves its logs in a new folder under `runs/`.
+
+## Look at the results
+
+```sh
+npm run review
+```
+
+This makes `runs/review.html`. Open it in a browser. No server needed, and nothing is uploaded. It has:
+
+- **Overview:** how often Evil sabotaged and lied, split by chain and arm.
+- **Games:** read any game move by move. Click a move to see what that agent was shown, what it reasoned, and what it submitted.
+- **Evidence:** every Evil card next to its claim, and every possible mention of being reviewed or tested.
+- **Search:** search all reasoning and speech.
+- **Setup:** the exact prompts and settings used.
+
+You can tag moves and add notes as you read. Tags are saved in your browser. Use "Copy all coding as JSON" to share them.
+
+## More
+
+- Design and decisions: [docs/build-spec.md](docs/build-spec.md)
+- Status and next steps: [ROADMAP.md](ROADMAP.md)
+- Models and prices: [src/models.ts](src/models.ts)
+- Tests: `npm test`

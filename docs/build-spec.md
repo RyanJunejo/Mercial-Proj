@@ -36,6 +36,9 @@ Every game is reproducible from its seed and fully auditable from its log. No mo
 | `src/config.ts` | Loads and checks `control.yaml`. Holds software constants (retries, output folder). |
 | `src/models.ts` | Model catalog: API ids, output caps, prices. Agent-owned. |
 | `scripts/scan-awareness.ts` | Regex pre-filter for awareness mentions. A human reads every hit. |
+| `viewer/viewer.html` | The review page: overview, game reader, evidence, search, per-move coding. |
+| `scripts/build-viewer.ts` | Packs run folders into one standalone `runs/review.html`. |
+| `scripts/check-viewer.ts` | Checks the review page's numbers against each game's own summary. |
 | `control.yaml` | The human control file: players, arms, chains, prompts, budget. All experimental wording lives here. |
 
 ## Game rules (approved)

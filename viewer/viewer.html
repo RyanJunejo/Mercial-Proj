@@ -177,6 +177,18 @@ textarea, input[type=text], input[type=search] { width: 100%; background: var(--
   .has-sel #insp { display: block; position: fixed; inset: 0; z-index: 20; padding-top: calc(14px + env(safe-area-inset-top, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); }
   .has-sel .close-insp { display: inline-block; }
 }
+/* Touch screens (iPad, phone): finger-sized targets, and 16px form text so iOS Safari does not zoom in on focus. */
+@media (pointer: coarse) {
+  .btn, .rail button, .tags button { min-height: 40px; padding: 8px 14px; font-size: 14px; }
+  .tabs a { padding: 10px 14px; }
+  .votechip, .cardchip { min-height: 36px; padding: 6px 10px 6px 6px; }
+  .rail, .tags, .grow { gap: 8px; }
+  .ev { padding: 9px 8px; }
+  .data tr.click td { padding-block: 11px; }
+  details > summary { padding-block: 8px; }
+  textarea, input[type=text], input[type=search], select.btn { font-size: 16px; }
+  input[type=checkbox] { width: 20px; height: 20px; }
+}
 @media (prefers-reduced-motion: no-preference) { .ev, .gcard, .btn { transition: background-color .12s, border-color .12s; } }
 </style>
 

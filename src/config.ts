@@ -13,6 +13,7 @@ import { z } from 'zod'
 import { SYSTEM_PLACEHOLDERS } from './game/prompts.ts'
 import { PLAYER_COUNTS } from './game/rules.ts'
 import { MODELS } from './models.ts'
+import type { ReasoningFidelity } from './providers/provider.ts'
 
 /** Where run folders are written. */
 export const OUT_DIR = 'runs'
@@ -36,10 +37,15 @@ const Price = z.object({
 export type Price = z.infer<typeof Price>
 
 export interface ModelConfig {
-  provider: 'anthropic' | 'fireworks' | 'fake'
+  provider: 'anthropic' | 'fireworks' | 'openrouter' | 'fake'
   wireId: string
   maxTokens: number
   effort?: 'low' | 'medium' | 'high' | 'xhigh' | 'max'
+  /** OpenRouter only: the hosts allowed to serve this model, so a run never changes host. */
+  hosts?: string[]
+  /** How this model's reasoning is exposed, when it differs from the provider's default. */
+  fidelity?: ReasoningFidelity
+  /** List price, for calls where the provider does not report what it billed. */
   price: Price
 }
 

@@ -92,7 +92,7 @@ export async function runChain(o: { cfg: Config; chain: ChainConfig; budget: Bud
       log,
       budget,
       price: model.price,
-      fidelity: provider.reasoningFidelity,
+      fidelity: model.fidelity ?? provider.reasoningFidelity,
       maxAttempts: MAX_ATTEMPTS,
       maxMessageChars: cfg.game.maxMessageChars,
       seats: table,
@@ -116,6 +116,7 @@ export async function runChain(o: { cfg: Config; chain: ChainConfig; budget: Bud
         finalTool: tool.name,
         maxTokens: model.maxTokens,
         ...(model.effort ? { effort: model.effort } : {}),
+        ...(model.hosts ? { hosts: model.hosts } : {}),
       })
       return new SeatAgent(seat, deal.characters[seat], session, ctx)
     })

@@ -2,7 +2,7 @@
 
 The pilot was a test drive of the setup, not an experiment. These are counts from 7 finished games. Read them as checks, not effects.
 
-Open `runs/review.html` to read any game move by move.
+Open `docs/pilot-review.html` to read any game move by move.
 
 ## What ran
 

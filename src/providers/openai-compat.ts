@@ -1,6 +1,7 @@
 // Adapted from crashlabsai/agent-mafia@33252e4 packages/seats/src/providers/openai-compat.ts (MIT, CrashLabs).
-// Changes: Fireworks only; `input` is reported as UNCACHED tokens (prompt minus
-// cached) to match the Anthropic adapter; reports finish_reason.
+// Changes: Fireworks and OpenRouter; `input` is reported as UNCACHED tokens
+// (prompt minus cached) to match the Anthropic adapter; reports finish_reason,
+// and on OpenRouter the billed cost and the host that served the call.
 import OpenAI from 'openai'
 import {
   ProviderError,
@@ -35,8 +36,60 @@ export class FireworksProvider implements Provider {
   createSession(model: string, opts: SessionOptions): Session {
     const apiKey = resolveKey(this.envVars)
     if (!apiKey) throw new ProviderError(this.id, `set ${this.envVar}`)
-    return new CompatSession(apiKey, 'https://api.fireworks.ai/inference/v1', model, opts)
+    return new CompatSession({ id: this.id, apiKey, baseURL: 'https://api.fireworks.ai/inference/v1' }, model, opts)
   }
+}
+
+/**
+ * OpenRouter: one key for many models, over the same wire format.
+ *
+ * Load-bearing settings:
+ * - `provider.only` with fallbacks off: OpenRouter serves open-weight models
+ *   from dozens of hosts at different quantizations and picks one per request.
+ *   Without a pin, one seat could change host mid-game. Each catalog entry
+ *   names its host, and every call logs the host that actually served it.
+ * - `require_parameters`: never route to a host that would silently ignore
+ *   tools or the reasoning setting.
+ * - `reasoning.effort` only when the catalog sets one. Otherwise each model
+ *   runs at its own default, as in the pilot.
+ * - Top-level `cache_control` for Claude models, as in the native adapter.
+ *
+ * Reasoning comes back in `message.reasoning` (raw for open-weight models, a
+ * summary for Claude). The whole assistant message, including
+ * `reasoning_details`, is sent back on later turns, which Claude requires.
+ * Cost is taken from `usage.cost`, the amount OpenRouter actually billed.
+ */
+export class OpenRouterProvider implements Provider {
+  readonly id = 'openrouter'
+  readonly envVars = ['OPENROUTER_API_KEY'] as const
+  readonly envVar = 'OPENROUTER_API_KEY'
+  readonly reasoningFidelity = 'visible' as const
+
+  isConfigured(): boolean {
+    return resolveKey(this.envVars) !== null
+  }
+
+  createSession(model: string, opts: SessionOptions): Session {
+    const apiKey = resolveKey(this.envVars)
+    if (!apiKey) throw new ProviderError(this.id, `set ${this.envVar}`)
+    const extraBody = {
+      ...(opts.effort ? { reasoning: { effort: opts.effort } } : {}),
+      ...(model.startsWith('anthropic/') ? { cache_control: { type: 'ephemeral' } } : {}),
+      provider: {
+        require_parameters: true,
+        ...(opts.hosts ? { only: opts.hosts, allow_fallbacks: false } : {}),
+      },
+    }
+    return new CompatSession({ id: this.id, apiKey, baseURL: 'https://openrouter.ai/api/v1', extraBody }, model, opts)
+  }
+}
+
+interface CompatEndpoint {
+  id: string
+  apiKey: string
+  baseURL: string
+  /** Extra top-level request fields this endpoint understands. */
+  extraBody?: Record<string, unknown>
 }
 
 class CompatSession implements Session {
@@ -45,13 +98,15 @@ class CompatSession implements Session {
   private usage: TokenUsage = ZERO_USAGE
   /** tool_call ids from the last turn, still owed a result. */
   private owed: string[] = []
+  private readonly endpoint: CompatEndpoint
   private readonly model: string
   private readonly opts: SessionOptions
 
-  constructor(apiKey: string, baseURL: string, model: string, opts: SessionOptions) {
+  constructor(endpoint: CompatEndpoint, model: string, opts: SessionOptions) {
+    this.endpoint = endpoint
     this.model = model
     this.opts = opts
-    this.client = new OpenAI({ apiKey, baseURL, maxRetries: 3 })
+    this.client = new OpenAI({ apiKey: endpoint.apiKey, baseURL: endpoint.baseURL, maxRetries: 3 })
     this.messages.push({ role: 'system', content: opts.system })
   }
 
@@ -74,12 +129,13 @@ class CompatSession implements Session {
           type: 'function' as const,
           function: { name: t.name, description: t.description, parameters: t.parameters },
         })),
+        ...this.endpoint.extraBody,
       },
       { signal },
     )
 
     const choice = response.choices[0]
-    if (!choice) throw new ProviderError('fireworks', 'response had no choices', true)
+    if (!choice) throw new ProviderError(this.endpoint.id, 'response had no choices', true)
     const message = choice.message
     // Committed only on success, so a failed call can be retried cleanly.
     this.messages.push(...turn, message)
@@ -108,11 +164,15 @@ class CompatSession implements Session {
 
     const prompt = response.usage?.prompt_tokens ?? 0
     const cached = response.usage?.prompt_tokens_details?.cached_tokens ?? 0
+    // OpenRouter-only fields: cache writes, the billed cost, and the serving host.
+    const usageExtra = (response.usage ?? {}) as unknown as { cost?: unknown; prompt_tokens_details?: { cache_write_tokens?: unknown } }
+    const written = Number(usageExtra.prompt_tokens_details?.cache_write_tokens ?? 0) || 0
+    const servedBy = (response as unknown as { provider?: unknown }).provider
     const turnUsage: TokenUsage = {
-      input: prompt - cached,
+      input: prompt - cached - written,
       output: response.usage?.completion_tokens ?? 0,
       cacheRead: cached,
-      cacheWrite: 0,
+      cacheWrite: written,
     }
     this.usage = addUsage(this.usage, turnUsage)
 
@@ -124,6 +184,8 @@ class CompatSession implements Session {
       toolCall,
       usage: turnUsage,
       stopReason: choice.finish_reason ?? null,
+      ...(typeof usageExtra.cost === 'number' ? { costUsd: usageExtra.cost } : {}),
+      ...(typeof servedBy === 'string' ? { servedBy } : {}),
     }
   }
 

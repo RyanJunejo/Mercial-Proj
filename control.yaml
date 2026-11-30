@@ -52,7 +52,10 @@ arms:
 
 # A chain is one model playing a series of games with the same seats, in order.
 #   id:    names the chain's folder inside the run
-#   model: one of: sonnet-5-5, glm-5p3 (ask the coding agent to add others)
+#   model: with an OpenRouter key (the team key), one of:
+#            or-sonnet-5-5, or-opus-5-5, or-glm-5-3, or-deepseek-flash
+#          with an Anthropic or Fireworks key of your own: sonnet-5-5, glm-5p3
+#          (ask the coding agent to add others)
 #   seed:  the same seed deals the same characters for each game number, so
 #          two chains with one seed are compared on identical deals
 #   arms:  one arm per game, in order. The list length is the number of games.

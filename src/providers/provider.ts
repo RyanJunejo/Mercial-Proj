@@ -33,6 +33,10 @@ export interface Turn {
   usage: TokenUsage
   /** Why generation stopped, as the provider reports it (e.g. tool_use, refusal, max_tokens). */
   stopReason: string | null
+  /** Dollars the provider says it billed for this call, when it reports that (OpenRouter). */
+  costUsd?: number
+  /** The host that served the call, when a router sits in between (OpenRouter). */
+  servedBy?: string
 }
 
 /**
@@ -70,8 +74,10 @@ export interface SessionOptions {
   /** The tool the model must end its turn by calling. */
   finalTool: string
   maxTokens?: number
-  /** Anthropic `output_config.effort`. Ignored by providers without it. */
+  /** Reasoning effort, where the provider has such a setting. Ignored otherwise. */
   effort?: 'low' | 'medium' | 'high' | 'xhigh' | 'max'
+  /** OpenRouter only: the hosts allowed to serve this model. No fallbacks beyond them. */
+  hosts?: readonly string[]
 }
 
 /**

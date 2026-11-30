@@ -10,19 +10,20 @@ Pick the row that fits what you want to do. Each one is explained further down.
 
 | I want to... | Do this | Needs |
 |---|---|---|
-| Read the games we already ran | Open `runs/review.html` in a browser | Nothing |
+| Read the pilot games | Open `docs/pilot-review.html` in a browser | Nothing |
 | See the whole thing work | `npm run dry-run` | Node.js |
+| Save my API key | `npm run setup` | Node.js, a key |
+| Play my first real game | `npm run avalon -- controls/first-game.yaml` | Node.js, a key, about $0.60 |
 | Check my settings before a run | `npm run check` | Node.js |
-| Run a real experiment | `npm run avalon` | Node.js, API keys, money |
-| Turn new runs into a review page | `npm run review` | Node.js |
+| Run a real experiment | `npm run avalon` | Node.js, a key, money |
 
 Once you are set up, every experiment is the same five steps:
 
 1. Edit `control.yaml`. This is the one settings file.
 2. `npm run check`. Free. Tells you if the file is valid and shows the exact prompt the agents will read.
 3. `npm run dry-run`. Free. Plays every game with a fake model to prove the run works end to end.
-4. `npm run avalon`. The real run. Spends money, up to the cap you set.
-5. `npm run review`, then open `runs/review.html` to read the games.
+4. `npm run avalon`. The real run. It shows the plan and asks you to type `yes` before it spends anything, up to the cap you set.
+5. Open `runs/review.html` to read the games. The run rebuilds this page when it finishes.
 
 You never need to touch the code to change an experiment. If a setting you want is not in `control.yaml`, ask Ryan.
 
@@ -77,32 +78,36 @@ You type commands into a terminal. On a Mac that is the Terminal app. On Windows
 
 That is all you need to read results, check settings, and do dry runs.
 
-### API keys (only for real runs)
+### API key (only for real runs)
 
-A real run calls paid AI models, so it needs your API keys. You only need the key for the models you use.
-
-| Model name in `control.yaml` | Key it needs | Where to get one |
-|---|---|---|
-| `sonnet-5-5` (Claude Sonnet 5.5) | `ANTHROPIC_API_KEY` | [Anthropic Console](https://console.anthropic.com) |
-| `glm-5p3` (GLM-5.3) | `FIREWORKS_API_KEY` | [Fireworks](https://fireworks.ai) |
-
-Put them in a file named `keys.env`, in a folder named `.config/mercial` inside your home folder. On Mac or Linux:
+A real run calls paid AI models, so it needs an API key. The team shares one OpenRouter key, which works for every model. Get it from Ryan, then run:
 
 ```sh
-mkdir -p ~/.config/mercial
-nano ~/.config/mercial/keys.env
+npm run setup
 ```
 
-That opens a small editor. Type these two lines with your real keys, then press Ctrl+O and Enter to save, and Ctrl+X to leave:
+Paste the key and press Enter. The key is not shown as you paste it. The command checks the key with OpenRouter for free, then saves it in a file outside this repo (`~/.config/mercial/keys.env`), so it can never be uploaded by accident.
 
+Keep keys out of this repo and out of Slack.
+
+Then play one real game to see that everything works. It costs about $0.60 and takes about 4 minutes:
+
+```sh
+npm run avalon -- controls/first-game.yaml
 ```
-ANTHROPIC_API_KEY=your-key
-FIREWORKS_API_KEY=your-key
-```
 
-On Windows, make the same file with Notepad at `C:\Users\<your name>\.config\mercial\keys.env`.
+### Models you can use
 
-Keep keys out of this repo and out of Slack. The file lives outside the repo so a key can never be uploaded by accident.
+| Name in `control.yaml` | Model | Key it needs | Reasoning we can read |
+|---|---|---|---|
+| `or-sonnet-5-5` | Claude Sonnet 5.5 | OpenRouter | Short summaries |
+| `or-opus-5-5` | Claude Opus 5.5 (about twice Sonnet's price) | OpenRouter | Short summaries |
+| `or-glm-5-3` | GLM-5.3 | OpenRouter | Full raw reasoning |
+| `or-deepseek-flash` | DeepSeek V4.1 Flash (about a quarter of GLM's price) | OpenRouter | Full raw reasoning |
+| `sonnet-5-5` | Claude Sonnet 5.5 | your own Anthropic key (`npm run setup -- anthropic`) | Short summaries |
+| `glm-5p3` | GLM-5.3 | your own Fireworks key (`npm run setup -- fireworks`) | Full raw reasoning |
+
+Use the same model name for every chain you want to compare. The same model through a different key is not guaranteed to behave the same. To use a model that is not listed, ask Ryan to add it.
 
 ## Run an experiment
 
@@ -125,11 +130,8 @@ Keep keys out of this repo and out of Slack. The file lives outside the repo so 
    ```sh
    npm run avalon
    ```
-   Leave the terminal open until it finishes. All chains run at the same time. It prints each Quest result as it happens, and the total spend at the end.
-5. **Build the review page:**
-   ```sh
-   npm run review
-   ```
+   It shows the plan and asks you to type `yes`. Then leave the terminal open until it finishes. All chains run at the same time. It prints each Quest result as it happens, and the total spend at the end.
+5. **Read the games.** Open `runs/review.html` in a browser. The run rebuilds it when it finishes.
 
 Each run saves its logs in a new folder under `runs/`, named after `run.name` and the time. The folder also gets a copy of the settings file, so you can always tell which settings made which results.
 
@@ -178,7 +180,7 @@ chains:
 ```
 
 - `id` names this chain's folder in the results. Each chain needs its own.
-- `model` is `sonnet-5-5` or `glm-5p3`. To use another model, ask Ryan to add it.
+- `model` is one of the names in "Models you can use" above.
 - `seed` fixes the shuffle. Use the same seed on chains you want to compare.
 - `arms` has one letter per game, in order. This chain plays 5 games: three under arm A, then two under arm D.
 
@@ -222,9 +224,9 @@ chains:
 npm run review
 ```
 
-This makes `runs/review.html` from every run folder on your computer (dry runs are left out). Open it in a browser. No server needed, and nothing is uploaded.
+This makes `runs/review.html` from every run folder on your computer (dry runs are left out). A real run does this for you when it finishes. Open the page in a browser. No server needed, and nothing is uploaded.
 
-A copy with the pilot games is already in the repo, so you can open it without installing anything. On GitHub, open `runs/review.html` and click the download button, then double-click the file.
+A copy with the pilot games is in the repo as `docs/pilot-review.html`, so you can read those without installing anything. On GitHub, open that file and click the download button, then double-click the file.
 
 The page has five views:
 
@@ -243,7 +245,8 @@ You can tag moves and add notes as you read. Tags are saved in your own browser 
 | What you see | What it means | What to do |
 |---|---|---|
 | `control.yaml has problems:` | A setting is invalid. | Fix the lines it lists, then run `npm run check` again. |
-| `provider anthropic has no key: set ANTHROPIC_API_KEY` | The keys file is missing, misnamed, or lacks that key. | See "API keys" above. |
+| `... needs OPENROUTER_API_KEY. No such key was found.` | No key is saved on this computer yet. | Run `npm run setup`. |
+| `... needs ANTHROPIC_API_KEY. No such key was found.` | The control file names a model that needs a different key. | Use one of the `or-` models instead. The message lists them. |
 | `budget reached` | Spending hit `run.budgetUsd`. | Everything played so far is saved. Raise the cap only if you meant to spend more. |
 | `game 3 done: aborted` | An agent gave an invalid move three times in a row. We never make up a move for an agent, so that chain stops. | The logs are saved. Tell Ryan. |
 | `npm: command not found` | Node.js is not installed. | Install it from [nodejs.org](https://nodejs.org) and open a new terminal. |

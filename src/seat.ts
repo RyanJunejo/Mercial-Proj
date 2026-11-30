@@ -80,7 +80,8 @@ export class SeatAgent {
         continue
       }
 
-      const usd = costOf(turn.usage, ctx.price)
+      // The provider's own bill when it reports one, else tokens times list price.
+      const usd = turn.costUsd ?? costOf(turn.usage, ctx.price)
       ctx.budget.charge(usd)
       ctx.totals.usd += usd
       ctx.totals.calls += 1
@@ -113,6 +114,7 @@ export class SeatAgent {
         ...(checked.ok ? {} : { detail: checked.reason }),
         stopReason: turn.stopReason,
         responseId: turn.responseId,
+        ...(turn.servedBy ? { servedBy: turn.servedBy } : {}),
         usage: turn.usage,
         costUsd: usd,
         latencyMs: Date.now() - startedAt,

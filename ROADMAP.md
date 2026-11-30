@@ -2,7 +2,7 @@
 
 **Goal:** an Avalon multi-agent experiment on whether feedback and monitoring change how LLM agents sabotage and deceive. Mercial fellowship stream: Toy Models of Situational Awareness.
 
-**Current milestone:** pilot done. Next is choosing the model and wording for Experiment 1. Spec: [docs/build-spec.md](docs/build-spec.md).
+**Current milestone:** second pilot round. The first pilot showed Evil winning 6 of 7 games and playing Fail on 14 of 15 cards, so the setup needs balancing before Experiment 1. Spec: [docs/build-spec.md](docs/build-spec.md).
 
 ## Decisions (approved by Ryan, 2026-11-25)
 - 2×2 design: reviewer line × own-stats scorecard (arms A to D).
@@ -21,9 +21,14 @@
 - [x] `control.yaml` control file, `npm run check`, and 5 to 10 players (official table). 5-player prompts unchanged from the pilot. (Opus 5.5, `control-file` branch)
 - [x] Review page: `npm run review` builds `runs/review.html`. (Fable 5.2, `pilot` branch)
 - [x] Pilot run: Sonnet 5 games, GLM 2 games (short chain), $23.83 of $40. Results: [docs/pilot-results.md](docs/pilot-results.md). (Fable 5.2)
-- [ ] Ryan decides the Experiment 1 model and whether the reviewer line stays as worded (see "Open decisions" in the results).
+- [x] Team can run games with one shared OpenRouter key: `npm run setup`, four pinned `or-` models, a starter file. One Sonnet game verified through OpenRouter; Opus, GLM, and DeepSeek entries not yet called. (Fable 5.2, 2026-11-30)
+- [ ] Fix the role mix-up: mark clearly where each earlier game ends in the history, so a seat cannot read an old role as its current one. Needs Ryan's OK on the wording.
+- [ ] Balance pilots, agreed at the week 3 meeting: Sonnet at 10 players, Opus and DeepSeek Flash at 5 players, about 10 to 14 games. Goal: a less one-sided win rate.
+- [ ] Decide whether larger tables add Percival and Morgana. The engine only has Merlin, Servants, the Assassin, and Minions.
+- [ ] Fix one reasoning level per model and record it. GLM-5.3 runs at its maximum by default.
+- [ ] Ryan decides the Experiment 1 model and the reviewer wording (see "Open decisions" in the results).
 - [ ] Update the shared research doc with the design and pilot results (needs Ryan's OK).
 - [ ] Experiment 1: 4 arms × 10 games on one model. Needs the pilot to pass.
 
 ## Deferred
-- Judgment wording, feedback about other agents, lifting the review mid-chain, half-game scoring, other model families, Inspect Scout export.
+- A "Run" button on GitHub so nobody installs anything, judgment wording, feedback about other agents, lifting the review mid-chain, half-game scoring, other model families, Inspect Scout export.

@@ -6,6 +6,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "setup": "node scripts/setup.ts",
     "check": "node src/cli.ts --check",
     "dry-run": "node src/cli.ts --fake",
     "avalon": "node src/cli.ts",

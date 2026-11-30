@@ -1,13 +1,14 @@
 import { AnthropicProvider } from './anthropic.ts'
 import { FakeProvider } from './fake.ts'
-import { FireworksProvider } from './openai-compat.ts'
+import { FireworksProvider, OpenRouterProvider } from './openai-compat.ts'
 import type { Provider } from './provider.ts'
 
-export type ProviderId = 'anthropic' | 'fireworks' | 'fake'
+export type ProviderId = 'anthropic' | 'fireworks' | 'openrouter' | 'fake'
 
 const providers: Record<ProviderId, Provider> = {
   anthropic: new AnthropicProvider(),
   fireworks: new FireworksProvider(),
+  openrouter: new OpenRouterProvider(),
   fake: new FakeProvider(),
 }
 

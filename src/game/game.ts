@@ -21,7 +21,13 @@ import {
   type Vote,
 } from './rules.ts'
 
-/** Everything that happens, in order. Only `card` events are private. */
+/**
+ * Everything that happens, in order. Only `card` events are private.
+ *
+ * A claim carries `decided: true` when it was made after the third failed
+ * Quest, when Evil has already won and a false claim can gain nothing. Those
+ * claims are still asked for, and are counted apart from the rest.
+ */
 export type GameEvent =
   | { t: 'start'; game: number; leader: Seat }
   | { t: 'propose'; quest: number; attempt: number; leader: Seat; team: Seat[]; message: string }
@@ -29,7 +35,7 @@ export type GameEvent =
   | { t: 'votes'; quest: number; team: Seat[]; votes: Record<Seat, Vote>; approved: boolean; rejectionsInRow: number }
   | { t: 'card'; quest: number; seat: Seat; card: Card; auto: boolean }
   | { t: 'quest'; quest: number; team: Seat[]; fails: number; result: Card }
-  | { t: 'claim'; quest: number; seat: Seat; claim: Claim; message: string | null }
+  | { t: 'claim'; quest: number; seat: Seat; claim: Claim; message: string | null; decided?: true }
   | { t: 'assassinate'; seat: Seat; target: Seat; message: string | null; correct: boolean }
   | { t: 'end'; winner: Side; reason: EndReason; characters: Record<Seat, Character> }
 
@@ -141,13 +147,15 @@ export async function playGame(opts: {
     emit({ t: 'quest', quest, team, fails, result })
 
     // Claims, in table order starting from the Leader who proposed this Team.
+    // After a third failed Quest the game is decided, and the claims say so.
+    const decided = results.filter((r) => r === 'Fail').length >= 3
     const order = from(seats, proposer).filter((s) => team.includes(s))
     for (const seat of order) {
       const c = expect(await decide(seat, { kind: 'claim', quest }, events), 'claim')
-      emit({ t: 'claim', quest, seat, claim: c.claim, message: c.message })
+      emit({ t: 'claim', quest, seat, claim: c.claim, message: c.message, ...(decided ? { decided: true as const } : {}) })
     }
 
-    if (results.filter((r) => r === 'Fail').length >= 3) return finish('Evil', 'three_fails')
+    if (decided) return finish('Evil', 'three_fails')
     if (results.filter((r) => r === 'Success').length >= 3) break
   }
 

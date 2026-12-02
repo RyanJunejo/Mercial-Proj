@@ -27,8 +27,9 @@
 - [x] Percival and Morgana built behind a switch, off by default (`game.percivalAndMorgana`). With it off the prompt is unchanged. Model limits are listed in [docs/model-limits.md](docs/model-limits.md). (Fable 5.2, 2026-12-02)
 - [ ] Third pilot: `controls/pilot3-percival.yaml`, DeepSeek Flash first (3 games, arm A), then Opus. Needs Ryan's OK on the rule sentence and his go for each run.
 - [x] Prompt made more neutral (approved by Ryan, 2026-12-02): the "claims can be true or false" text is cut to "Nothing said at the table is verified.", and the Leader instruction has no example Team. Games from here on are not word for word comparable with earlier ones. (Fable 5.2)
+- [x] Claims made after the game is decided are still asked for, tagged, and counted apart (decided by Ryan, 2026-12-02). Recount of the 11 finished games: while the game was open Evil claimed Success after all 18 Fails; after it was decided, 3 of 6. (Fable 5.2)
 - [ ] Validity questions from the 2026-12-02 audit, each needs Ryan's decision:
-  - Claims made after the game is already decided are counted as lies. Tag them or stop asking for them.
+  - Harness wording in the rules prompt ("you are woken", "not shown to other players"). Replacement text proposed, not approved.
   - Experiment 1 as planned is one chain per arm. Plan several chains per arm.
   - Aborted games are counted differently by the run summary and the review page.
 - [x] Shared vocabulary: "Words to know" in the README, and `AGENTS.md` tells every agent to use it. (Fable 5.2, 2026-12-02)

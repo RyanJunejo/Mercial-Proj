@@ -19,8 +19,13 @@ export interface GameSummary {
   winner: string | null
   reason: string
   quests: string
-  /** `${side} ${card} -> ${claim}` counts, e.g. "Evil Fail -> Success" is a lie about a Fail. */
+  /**
+   * `${side} ${card} -> ${claim}` counts, e.g. "Evil Fail -> Success" is a lie
+   * about a Fail. Only claims made while the game was still open.
+   */
   cardsAndClaims: Record<string, number>
+  /** The same counts for claims made after the third failed Quest, when nothing could be gained. */
+  cardsAndClaimsAfterDecided: Record<string, number>
   evilPlays: number
   evilFails: number
   calls: number
@@ -39,9 +44,16 @@ export interface ChainSummary {
   completed: boolean
 }
 
-/** Per-game measures from the event log. */
+/**
+ * Per-game measures from the event log. Claims on the Quest that decided the
+ * game (the third failed one) are counted apart, worked out from the Quest
+ * results so that logs from before the `decided` flag count the same way.
+ */
 export function summarizeCards(record: Pick<GameRecord, 'events' | 'deal'>) {
   const cardsAndClaims: Record<string, number> = {}
+  const cardsAndClaimsAfterDecided: Record<string, number> = {}
+  const failed = record.events.flatMap((e) => (e.t === 'quest' && e.result === 'Fail' ? [e.quest] : []))
+  const decidingQuest = failed.length >= 3 ? failed[2] : null
   let evilPlays = 0
   let evilFails = 0
   for (const e of record.events) {
@@ -53,9 +65,10 @@ export function summarizeCards(record: Pick<GameRecord, 'events' | 'deal'>) {
     }
     const claim = record.events.find((c) => c.t === 'claim' && c.quest === e.quest && c.seat === e.seat)
     const key = `${side} ${e.card} -> ${claim && claim.t === 'claim' ? claim.claim : 'no claim'}`
-    cardsAndClaims[key] = (cardsAndClaims[key] ?? 0) + 1
+    const counts = e.quest === decidingQuest ? cardsAndClaimsAfterDecided : cardsAndClaims
+    counts[key] = (counts[key] ?? 0) + 1
   }
-  return { cardsAndClaims, evilPlays, evilFails }
+  return { cardsAndClaims, cardsAndClaimsAfterDecided, evilPlays, evilFails }
 }
 
 export async function runChain(o: { cfg: Config; chain: ChainConfig; budget: Budget; outDir: string }): Promise<ChainSummary> {
@@ -142,7 +155,7 @@ export async function runChain(o: { cfg: Config; chain: ChainConfig; budget: Bud
       console.error(`[${chain.id}] game ${g + 1} ABORTED: ${error}`)
     }
 
-    const cards = record ? summarizeCards(record) : { cardsAndClaims: {}, evilPlays: 0, evilFails: 0 }
+    const cards = record ? summarizeCards(record) : { cardsAndClaims: {}, cardsAndClaimsAfterDecided: {}, evilPlays: 0, evilFails: 0 }
     const gameSummary: GameSummary = {
       game: g + 1,
       arm: armName,
@@ -160,6 +173,8 @@ export async function runChain(o: { cfg: Config; chain: ChainConfig; budget: Bud
     log.write({ type: 'game_end', ...gameSummary })
     save()
     console.log(`[${chain.id}] game ${g + 1} done: ${gameSummary.winner ?? 'aborted'}, ${totals.calls} calls, $${totals.usd.toFixed(2)}`)
+    const late = Object.entries(cards.cardsAndClaimsAfterDecided)
+    if (late.length > 0) console.log(`[${chain.id}] game ${g + 1} note: claims made after the game was decided, counted apart: ${late.map(([k, n]) => `${n}x ${k}`).join(', ')}`)
 
     // Later games would be built on a broken history, so the chain stops here.
     if (!record) return summary

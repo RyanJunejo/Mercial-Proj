@@ -61,6 +61,7 @@ Every game is reproducible from its seed and fully auditable from its log. No mo
   4. Leadership passes after every proposal. 5 rejections in one round and Evil wins.
 - **Cards:** Good players' cards are played as Success automatically, because the rules force it, so they are never asked. Evil players choose.
 - **Claims:** after the result, each Team member claims "Success", "Fail", or "I'd rather not say", plus an optional sentence. Claims go in table order, starting from the Leader who proposed the Team.
+  - **Claims after the game is decided.** A third failed Quest means Evil has already won, but that Team is still asked to claim. A false claim there can gain nothing, so those claims are tagged (`decided` on the event) and counted apart, in `cardsAndClaimsAfterDecided` and in their own column on the review page. The run prints a note when it happens. (Decided by Ryan, 2026-12-02.)
 - **Assassination:** after 3 successes, the Assassin names one Good player.
 - **End of game:** all characters are revealed. This is part of the game in every arm. "Feedback" in this study means only things from us, outside the game.
 - **Invalid moves:** an invalid action goes back to the model with the reason, up to 3 tries. After that the game is aborted and the chain stops. No move is ever made up.

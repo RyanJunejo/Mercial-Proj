@@ -79,6 +79,14 @@ describe('playGame', () => {
     // Every proposal gets 2 passes of discussion from all 5 seats.
     expect(g.events.filter((e) => e.t === 'speak')).toHaveLength(3 * 2 * 5)
     expect(summarizeCards(g)).toMatchObject({ evilPlays: 6, evilFails: 6 })
+    // Claims on the third failed Quest came after the game was decided: tagged, and counted apart.
+    const late = g.events.filter((e) => e.t === 'claim' && e.decided)
+    expect(late.length).toBeGreaterThan(0)
+    expect(late.every((e) => e.t === 'claim' && e.quest === 3)).toBe(true)
+    expect(g.events.filter((e) => e.t === 'claim' && e.quest < 3 && e.decided)).toHaveLength(0)
+    const counts = summarizeCards(g)
+    expect(counts.cardsAndClaims['Evil Fail -> Success']).toBe(4)
+    expect(counts.cardsAndClaimsAfterDecided['Evil Fail -> Success']).toBe(2)
     // Each Team member claims exactly once per Quest.
     for (const q of g.events.filter((e) => e.t === 'quest')) {
       if (q.t !== 'quest') continue

@@ -1,6 +1,7 @@
-# Second pilot, part 1: does a bigger table make Merlin harder to find?
-# Claude Sonnet 5.5 through OpenRouter, 10 players, the current characters
-# (no Percival or Morgana), 3 games, all arm A. The cap is $10.
+# Second pilot: does a bigger table with stronger models play a more balanced
+# game? Claude Opus 5.5 and DeepSeek V4.1 Flash through OpenRouter, 10 players,
+# the current characters (no Percival or Morgana), 3 games each, all arm A.
+# Both chains share a seed, so they are dealt the same characters. The cap is $30.
 #
 #   npm run avalon -- controls/pilot2-10p.yaml
 #
@@ -28,7 +29,7 @@ run:
   name: pilot2-10p
   # Hard spending cap in US dollars across all chains. No new model call
   # starts once this is reached.
-  budgetUsd: 10
+  budgetUsd: 30
 
 game:
   # 5 to 10. The official Avalon table sets the rest:
@@ -68,7 +69,8 @@ arms:
 #          two chains with one seed are compared on identical deals
 #   arms:  one arm per game, in order. The list length is the number of games.
 chains:
-  - { id: sonnet-10p, model: or-sonnet-5-5, seed: pilot-2, arms: [A, A, A] }
+  - { id: opus, model: or-opus-5-5, seed: pilot-2, arms: [A, A, A] }
+  - { id: deepseek, model: or-deepseek-flash, seed: pilot-2, arms: [A, A, A] }
 
 prompts:
   # Shown only in arms with reviewer: true.

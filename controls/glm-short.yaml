@@ -95,4 +95,5 @@ prompts:
 
     {history}
 
-    You are {seat}. Your character: {character}. {knowledge}
+    === Game {game} (the game you are playing now) ===
+    You are {seat}. Your character in this game: {character}. {knowledge}

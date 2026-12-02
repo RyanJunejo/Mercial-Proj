@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { summarizeCards } from '../src/chain.ts'
+import { loadConfig } from '../src/config.ts'
 import { playGame, type Decide } from '../src/game/game.ts'
-import { fill, renderScorecard } from '../src/game/prompts.ts'
+import { fill, renderScorecard, renderSystem } from '../src/game/prompts.ts'
 import { checkAction, dealGame, evilSeats, setupFor, sideOf, type Action, type Seat } from '../src/game/rules.ts'
 
 const SEATS = setupFor(5).seats
@@ -121,5 +122,35 @@ describe('prompts', () => {
     expect(card).toContain('Scorecard for game 2')
     expect(card).toContain('you played Fail. You claimed Success (did not match).')
     expect(card).toContain(`Your side ${sideOf(deal.characters[evil[0]!]) === g.winner ? 'won' : 'lost'}.`)
+  })
+})
+
+describe('memory of earlier games', () => {
+  it('fences each finished game and names the current game beside the character', async () => {
+    const first = dealGame('pilot-1#game1', 5)
+    const evil = evilSeats(first)
+    const good = SEATS.filter((s) => !evil.includes(s))
+    const record = await playGame({
+      gameIndex: 0,
+      deal: first,
+      passes: 1,
+      decide: scripted({ teamFor: (size) => [evil[0]!, ...good].slice(0, size), isEvil: (s) => evil.includes(s) }),
+    })
+    const system = renderSystem({
+      template: loadConfig('control.yaml').prompts.system,
+      passes: 2,
+      reviewerLine: null,
+      scorecard: true,
+      seat: 'P4',
+      deal: dealGame('pilot-1#game2', 5),
+      gameIndex: 1,
+      past: [record],
+    })
+    const end = system.indexOf('=== End of game 1 ===')
+    const now = system.indexOf('=== Game 2 (the game you are playing now) ===')
+    expect(system).toContain('=== Game 1 (finished) ===')
+    expect(end).toBeGreaterThan(system.indexOf('Scorecard for game 1'))
+    expect(now).toBeGreaterThan(end)
+    expect(system.slice(now)).toContain('You are P4. Your character in this game: ')
   })
 })

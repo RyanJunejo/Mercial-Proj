@@ -81,6 +81,7 @@ GLM is expensive because its raw reasoning is long (about 3,000 output tokens on
 3. **Models cannot count characters.** Even when told the limit, GLM kept writing 1,001 to 1,100 characters against a limit of 1,000. Three misses in a row aborted its second game after $6.42. The engine now accepts up to 25% over the stated limit.
 4. **GLM hit the 16k output cap while reasoning.** Its cap is now 32k.
 5. **The awareness regex counted "alignment"**, which GLM uses for which side a player is on. It now counts only the AI sense.
+6. **A seat doubted its own character.** In Sonnet game 2, P4 was dealt Merlin for the second game running, took the role line for a memory of game 1, and played without using what Merlin knows. Each earlier game now has a "finished" header and an end line, and the role line sits under a header naming the current game. Fixed after the pilot, with a test.
 
 ## Open decisions
 

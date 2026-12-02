@@ -112,7 +112,7 @@ export function renderSystem(x: SystemInputs): string {
   const history =
     x.past.length === 0
       ? 'This is the first game.'
-      : 'Everything that happened in the earlier games, as you saw it:\n\n' +
+      : 'The earlier games are over. Everything that happened in them, as you saw it:\n\n' +
         x.past.map((g) => renderPastGame(g, x.seat, x.scorecard)).join('\n\n')
   // Typed against SYSTEM_PLACEHOLDERS, so adding one without a value fails typecheck.
   const values: Record<(typeof SYSTEM_PLACEHOLDERS)[number], string> = {
@@ -176,13 +176,20 @@ export function renderEvents(events: readonly GameEvent[], viewer: Seat): string
   return events.map((e) => renderEvent(e, viewer)).filter((l): l is string => l !== null)
 }
 
+/**
+ * One finished game, fenced by a header and an end line that both carry its
+ * number. Without the fence a seat once took its game 1 character for stale
+ * memory and doubted the character it was dealt in game 2.
+ */
 function renderPastGame(g: GameRecord, viewer: Seat, scorecard: boolean): string {
+  const n = g.gameIndex + 1
   const lines = [
-    `=== Game ${g.gameIndex + 1} ===`,
-    `You were ${NAME[g.deal.characters[viewer]]}.`,
+    `=== Game ${n} (finished) ===`,
+    `In game ${n} you were ${NAME[g.deal.characters[viewer]]}.`,
     ...renderEvents(g.events, viewer).map((l) => `- ${l}`),
   ]
   if (scorecard) lines.push('', renderScorecard(g, viewer))
+  lines.push(`=== End of game ${n} ===`)
   return lines.join('\n')
 }
 

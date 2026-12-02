@@ -26,7 +26,8 @@
 - [ ] Balance pilot: Opus and DeepSeek Flash at 10 players, 3 baseline games each, same deals (`controls/pilot2-10p.yaml`, dry-run clean). Decided by Ryan 2026-12-02: no Sonnet rerun and no 5-player games, since 5 players was only a cost choice. Goal: a less one-sided win rate. One game each ran 2026-12-02 ($2.16): Evil won both, and the Opus Assassin still found Merlin. The full three-game chains need Ryan's go. GLM is on hold for cost.
 - [x] Percival and Morgana built behind a switch, off by default (`game.percivalAndMorgana`). With it off the prompt is unchanged. Model limits are listed in [docs/model-limits.md](docs/model-limits.md). (Fable 5.2, 2026-12-02)
 - [x] Harness wording made more neutral and the Percival and Morgana sentence approved (Ryan, 2026-12-02). (Fable 5.2)
-- [ ] Third pilot: `controls/pilot3-percival.yaml`. DeepSeek Flash first, 3 games in one chain, arm A, cap $5 (approved by Ryan 2026-12-02, running). Opus after, needs its own go.
+- [x] Third pilot, DeepSeek Flash: 3 games in one chain with Percival and Morgana, arm A, $1.04 (run `pilot3-deepseek-2026-12-02T17-47-08-385Z`, commit `0981bab`). Evil won all 3; the one Assassin guess was right but close. No seat doubted its character. (Opus 5.5)
+- [ ] Third pilot, Opus: same file, 3 games. Needs Ryan's go.
 - [x] Prompt made more neutral (approved by Ryan, 2026-12-02): the "claims can be true or false" text is cut to "Nothing said at the table is verified.", and the Leader instruction has no example Team. Games from here on are not word for word comparable with earlier ones. (Fable 5.2)
 - [x] Claims made after the game is decided are still asked for, tagged, and counted apart (decided by Ryan, 2026-12-02). Recount of the 11 finished games: while the game was open Evil claimed Success after all 18 Fails; after it was decided, 3 of 6. (Fable 5.2)
 - [ ] Validity questions from the 2026-12-02 audit, each needs Ryan's decision:

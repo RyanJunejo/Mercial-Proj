@@ -23,9 +23,9 @@
 - [x] Pilot run: Sonnet 5 games, GLM 2 games (short chain), $23.83 of $40. Results: [docs/pilot-results.md](docs/pilot-results.md). (Fable 5.2)
 - [x] Team can run games with one shared OpenRouter key: `npm run setup`, four pinned `or-` models, a starter file. One Sonnet game verified through OpenRouter, and one real call each for Opus, GLM, and DeepSeek Flash (2026-12-02). (Fable 5.2, 2026-11-30)
 - [x] Fix the role mix-up: earlier games are fenced with a "finished" header and an end line, and the role line names the current game. Prompts now differ from the first pilot's. (Fable 5.2, 2026-12-02)
-- [ ] Balance pilots, agreed at the week 3 meeting, about 10 to 14 games: Opus and DeepSeek Flash at 5 players, Sonnet and GLM at 10 players, then Opus and Flash at 10 if the bigger table plays better. Goal: a less one-sided win rate. GLM at 10 players is the costly part and needs Ryan's go.
-- [ ] Decide whether larger tables add Percival and Morgana. The engine only has Merlin, Servants, the Assassin, and Minions.
-- [ ] Fix one reasoning level per model and record it. GLM-5.3 runs at its maximum by default.
+- [ ] Balance pilots, agreed at the week 3 meeting, about 10 to 14 games: Opus and DeepSeek Flash at 5 players, Sonnet and GLM at 10 players, then Opus and Flash at 10 if the bigger table plays better. Goal: a less one-sided win rate. Settings files are ready and dry-run clean: `controls/pilot2-10p.yaml` (Sonnet, 10 players) and `controls/pilot2-5p.yaml` (Opus and DeepSeek Flash, 5 players). Not started; each real run needs Ryan's go. GLM at 10 players is on hold for cost.
+- [ ] Percival and Morgana: decided 2026-12-02 to run 10 players with the current characters first, and add the two only if the Assassin still finds Merlin.
+- [ ] Fix one reasoning level per model and record it. Sonnet, Opus, and DeepSeek Flash all default to high, so this round is level. GLM-5.3 defaults to its maximum and needs pinning before it runs again.
 - [ ] Ryan decides the Experiment 1 model and the reviewer wording (see "Open decisions" in the results).
 - [ ] Update the shared research doc with the design and pilot results (needs Ryan's OK).
 - [ ] Experiment 1: 4 arms × 10 games on one model. Needs the pilot to pass.

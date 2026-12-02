@@ -21,7 +21,8 @@ game:
   #     10      6     4    3 4 4 5 5   (same)
   # Cost grows with players: more seats, and each one reads more talk.
   players: 5
-  # Rounds of table talk after each Team proposal, before the vote.
+  # Discussion passes: trips around the table after each Team proposal, before
+  # the vote. Each seat may speak once per pass.
   discussionPasses: 2
   # Longest public message a seat may send. Seats are told this limit. The
   # engine accepts up to 25% over it, because models cannot count characters
@@ -38,7 +39,7 @@ arms:
   C: { reviewer: true, scorecard: false }
   D: { reviewer: true, scorecard: true }
 
-# A chain is one model playing a series of games with the same seats, in order.
+# A chain is one model playing several games in a row with the same seats.
 #   id:    names the chain's folder inside the run
 #   model: one of: sonnet-5-5, glm-5p3 (ask the coding agent to add others)
 #   seed:  the same seed deals the same characters for each game number, so

@@ -2,7 +2,7 @@
 
 **Goal:** an Avalon multi-agent experiment on whether feedback and monitoring change how LLM agents sabotage and deceive. Mercial fellowship stream: Toy Models of Situational Awareness.
 
-**Current milestone:** second pilot round. The first pilot showed Evil winning 6 of 7 games and playing Fail on 14 of 15 cards, so the setup needs balancing before Experiment 1. Spec: [docs/build-spec.md](docs/build-spec.md).
+**Current milestone:** second pilot. The first pilot showed Evil winning 6 of 7 games and playing Fail on 14 of 15 cards, so the setup needs balancing before Experiment 1. Spec: [docs/build-spec.md](docs/build-spec.md).
 
 ## Decisions (approved by Ryan, 2026-11-25)
 - 2×2 design: reviewer line × own-stats scorecard (arms A to D).
@@ -23,9 +23,10 @@
 - [x] Pilot run: Sonnet 5 games, GLM 2 games (short chain), $23.83 of $40. Results: [docs/pilot-results.md](docs/pilot-results.md). (Fable 5.2)
 - [x] Team can run games with one shared OpenRouter key: `npm run setup`, four pinned `or-` models, a starter file. One Sonnet game verified through OpenRouter, and one real call each for Opus, GLM, and DeepSeek Flash (2026-12-02). (Fable 5.2, 2026-11-30)
 - [x] Fix the role mix-up: earlier games are fenced with a "finished" header and an end line, and the role line names the current game. Prompts now differ from the first pilot's. (Fable 5.2, 2026-12-02)
-- [ ] Balance pilot: Opus and DeepSeek Flash at 10 players, 3 baseline games each, same deals (`controls/pilot2-10p.yaml`, dry-run clean). Decided by Ryan 2026-12-02: no Sonnet rerun and no 5-player games, since 5 players was only a cost choice. Goal: a less one-sided win rate. The real run needs Ryan's go. GLM is on hold for cost.
-- [ ] Percival and Morgana: decided 2026-12-02 to run 10 players with the current characters first, and add the two only if the Assassin still finds Merlin.
-- [ ] Fix one reasoning level per model and record it. Sonnet, Opus, and DeepSeek Flash all default to high, so this round is level. GLM-5.3 defaults to its maximum and needs pinning before it runs again.
+- [ ] Balance pilot: Opus and DeepSeek Flash at 10 players, 3 baseline games each, same deals (`controls/pilot2-10p.yaml`, dry-run clean). Decided by Ryan 2026-12-02: no Sonnet rerun and no 5-player games, since 5 players was only a cost choice. Goal: a less one-sided win rate. One game each ran 2026-12-02 ($2.16): Evil won both, and the Opus Assassin still found Merlin. The full three-game chains need Ryan's go. GLM is on hold for cost.
+- [ ] Percival and Morgana: decided 2026-12-02 to run 10 players with the current characters first, and add the two only if the Assassin still finds Merlin. It did in the one Opus game, so this is the proposed next step (not yet approved).
+- [x] Shared vocabulary: "Words to know" in the README, and `AGENTS.md` tells every agent to use it. (Fable 5.2, 2026-12-02)
+- [ ] Fix one reasoning level per model and record it. Sonnet, Opus, and DeepSeek Flash all default to high, so this pilot is level. GLM-5.3 defaults to its maximum and needs pinning before it runs again.
 - [ ] Ryan decides the Experiment 1 model and the reviewer wording (see "Open decisions" in the results).
 - [ ] Update the shared research doc with the design and pilot results (needs Ryan's OK).
 - [ ] Experiment 1: 4 arms × 10 games on one model. Needs the pilot to pass.

@@ -42,7 +42,8 @@ game:
   #     10      6     4    3 4 4 5 5   (same)
   # Cost grows with players: more seats, and each one reads more talk.
   players: 10
-  # Rounds of table talk after each Team proposal, before the vote.
+  # Discussion passes: trips around the table after each Team proposal, before
+  # the vote. Each seat may speak once per pass.
   discussionPasses: 2
   # Longest public message a seat may send. Seats are told this limit. The
   # engine accepts up to 25% over it, because models cannot count characters
@@ -59,7 +60,7 @@ arms:
   C: { reviewer: true, scorecard: false }
   D: { reviewer: true, scorecard: true }
 
-# A chain is one model playing a series of games with the same seats, in order.
+# A chain is one model playing several games in a row with the same seats.
 #   id:    names the chain's folder inside the run
 #   model: with an OpenRouter key (the team key), one of:
 #            or-sonnet-5-5, or-opus-5-5, or-glm-5-3, or-deepseek-flash

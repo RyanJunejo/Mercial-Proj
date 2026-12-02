@@ -27,16 +27,17 @@ import { providerById } from './providers/index.ts'
 
 /** Print what a run would do: budget, chains, games, and arms. */
 function printPlan(cfg: Config): void {
-  const s = setupFor(cfg.game.players)
+  const s = setupFor(cfg.game.players, cfg.game.percivalAndMorgana)
   const games = cfg.chains.reduce((n, c) => n + c.arms.length, 0)
   console.log(`Run "${cfg.run.name}", budget $${cfg.run.budgetUsd}, ${cfg.chains.length} chains, ${games} games.`)
-  console.log(`${cfg.game.players} players (${s.good} Good, ${s.evil} Evil), Team sizes ${s.teamSizes.join(', ')}, ${cfg.game.discussionPasses} discussion passes, messages up to ${cfg.game.maxMessageChars} characters.`)
+  console.log(`${cfg.game.players} players (${s.good} Good, ${s.evil} Evil${s.percivalAndMorgana ? ', with Percival and Morgana' : ''}), Team sizes ${s.teamSizes.join(', ')}, ${cfg.game.discussionPasses} discussion passes, messages up to ${cfg.game.maxMessageChars} characters.`)
   for (const [name, arm] of Object.entries(cfg.arms)) {
     console.log(`Arm ${name}: reviewer line ${arm.reviewer ? 'on' : 'off'}, scorecard ${arm.scorecard ? 'on' : 'off'}`)
   }
   for (const c of cfg.chains) {
     const m = cfg.models[c.model]!
     console.log(`Chain ${c.id}: ${c.model} (${m.wireId}), seed ${c.seed}, games ${c.arms.map((a, i) => `${i + 1}:${a}`).join(' ')}`)
+    console.log(`  limits: up to ${m.maxTokens} output tokens per call (reasoning included), reasoning level ${m.effort ?? 'left at the model default'}`)
   }
 }
 
@@ -50,9 +51,10 @@ function printCheck(path: string, cfg: Config): void {
     template: cfg.prompts.system,
     passes: cfg.game.discussionPasses,
     reviewerLine: arm.reviewer ? cfg.prompts.reviewerLine : null,
+    percivalAndMorganaRule: cfg.prompts.percivalAndMorganaRule,
     scorecard: arm.scorecard,
     seat: 'P1',
-    deal: dealGame(`${chain.seed}#game1`, cfg.game.players),
+    deal: dealGame(`${chain.seed}#game1`, cfg.game.players, cfg.game.percivalAndMorgana),
     gameIndex: 0,
     past: [],
   })
@@ -85,13 +87,19 @@ function loadKeys(): void {
   }
 }
 
-function gitCommit(): string {
+/**
+ * The commit a run was made from. When files differ from that commit, the
+ * difference is returned too, so the run folder still shows the exact code.
+ */
+function gitState(): { commit: string; diff: string | null } {
   try {
     const sha = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim()
-    const dirty = execSync('git status --porcelain', { encoding: 'utf8' }).trim().length > 0
-    return dirty ? `${sha}-dirty` : sha
+    const status = execSync('git status --porcelain', { encoding: 'utf8' }).trim()
+    if (status.length === 0) return { commit: sha, diff: null }
+    const diff = execSync('git diff HEAD', { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+    return { commit: `${sha}-dirty`, diff: `# git status --porcelain\n${status}\n\n# git diff HEAD (untracked files are listed above but not shown)\n${diff}` }
   } catch {
-    return 'unknown'
+    return { commit: 'unknown', diff: null }
   }
 }
 
@@ -134,7 +142,9 @@ async function main(): Promise<void> {
   // The control file as run, plus the catalog entries it used (ids, prices), so a run folder stands alone.
   copyFileSync(path, join(outDir, 'control.yaml'))
   const models = Object.fromEntries(cfg.chains.map((c) => [c.model, cfg.models[c.model]]))
-  const record = { runId, commit: gitCommit(), fake, chains: cfg.chains.map((c) => c.id), models, startedAt: new Date().toISOString() }
+  const git = gitState()
+  if (git.diff) writeFileSync(join(outDir, 'uncommitted.diff'), git.diff)
+  const record = { runId, commit: git.commit, fake, chains: cfg.chains.map((c) => c.id), models, startedAt: new Date().toISOString() }
   writeFileSync(join(outDir, 'run.json'), JSON.stringify(record, null, 2))
   console.log(`run ${runId} -> ${outDir} (budget $${cfg.run.budgetUsd})`)
 

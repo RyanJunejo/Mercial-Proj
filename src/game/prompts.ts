@@ -12,15 +12,19 @@ import { evilSeats, setupOf, sideOf, type Character, type Deal, type Request, ty
 
 const NAME: Record<Character, string> = {
   Merlin: 'Merlin (Good)',
+  Percival: 'Percival (Good)',
   Servant: 'a Loyal Servant of Arthur (Good)',
   Assassin: 'the Assassin, a Minion of Mordred (Evil)',
+  Morgana: 'Morgana, a Minion of Mordred (Evil)',
   Minion: 'a Minion of Mordred (Evil)',
 }
 
 const SHORT: Record<Character, string> = {
   Merlin: 'Merlin',
+  Percival: 'Percival',
   Servant: 'Loyal Servant of Arthur',
   Assassin: 'Assassin',
+  Morgana: 'Morgana',
   Minion: 'Minion of Mordred',
 }
 
@@ -38,9 +42,15 @@ export function knowledgeOf(deal: Deal, seat: Seat): string {
   switch (deal.characters[seat]) {
     case 'Merlin':
       return `You know the Minions of Mordred are ${and(evil)}.`
+    case 'Percival': {
+      // Table order, so the order never hints at which of the two is Merlin.
+      const pair = deal.seats.filter((s) => deal.characters[s] === 'Merlin' || deal.characters[s] === 'Morgana')
+      return `You know that Merlin and Morgana are ${and(pair)}, but not which of them is which.`
+    }
     case 'Servant':
       return 'You know only your own character.'
     case 'Assassin':
+    case 'Morgana':
     case 'Minion':
       return others.length === 1
         ? `The other Minion of Mordred is ${others[0]}.`
@@ -56,6 +66,7 @@ export const SYSTEM_PLACEHOLDERS = [
   'characters',
   'teamSizes',
   'questRule',
+  'percivalAndMorgana',
   'passes',
   'reviewer',
   'game',
@@ -68,16 +79,19 @@ export const SYSTEM_PLACEHOLDERS = [
 /** The table-level placeholder values, fixed by the player count. */
 function setupText(deal: Deal) {
   const s = setupOf(deal)
-  const servants = s.good - 1
-  const minions = s.evil - 1
+  const pm = s.percivalAndMorgana
+  const servants = s.good - 1 - (pm ? 1 : 0)
+  const minions = s.evil - 1 - (pm ? 1 : 0)
+  const servantText = `${word(servants)} Loyal Servant${servants === 1 ? '' : 's'} of Arthur`
+  const minionText = `${word(minions)} other Minion${minions === 1 ? '' : 's'} of Mordred`
   const twoFails = s.failsNeeded.findIndex((n) => n > 1)
   return {
     playerCount: String(s.seats.length),
     playerCountWord: word(s.seats.length),
     seatList: list(s.seats),
     characters:
-      `${s.good} Good players (Merlin and ${word(servants)} Loyal Servant${servants === 1 ? '' : 's'} of Arthur) ` +
-      `and ${s.evil} Evil players (the Assassin and ${word(minions)} other Minion${minions === 1 ? '' : 's'} of Mordred)`,
+      `${s.good} Good players (${and(pm ? ['Merlin', 'Percival', servantText] : ['Merlin', servantText])}) ` +
+      `and ${s.evil} Evil players (${and(['the Assassin', ...(pm ? ['Morgana'] : []), ...(minions > 0 ? [minionText] : [])])})`,
     teamSizes: s.teamSizes.join(', '),
     questRule:
       twoFails < 0
@@ -101,6 +115,8 @@ export interface SystemInputs {
   passes: number
   /** The reviewer line, or null when this arm has none. */
   reviewerLine: string | null
+  /** The rule sentence for Percival and Morgana. Used only when the deal has them. */
+  percivalAndMorganaRule?: string | undefined
   scorecard: boolean
   seat: Seat
   deal: Deal
@@ -114,9 +130,15 @@ export function renderSystem(x: SystemInputs): string {
       ? 'This is the first game.'
       : 'The earlier games are over. Everything that happened in them, as you saw it:\n\n' +
         x.past.map((g) => renderPastGame(g, x.seat, x.scorecard)).join('\n\n')
+  let percivalAndMorgana = ''
+  if (setupOf(x.deal).percivalAndMorgana) {
+    if (!x.percivalAndMorganaRule) throw new Error('this deal has Percival and Morgana, but no rule sentence was given')
+    percivalAndMorgana = `${x.percivalAndMorganaRule.trim()} `
+  }
   // Typed against SYSTEM_PLACEHOLDERS, so adding one without a value fails typecheck.
   const values: Record<(typeof SYSTEM_PLACEHOLDERS)[number], string> = {
     ...setupText(x.deal),
+    percivalAndMorgana,
     seat: x.seat,
     passes: String(x.passes),
     reviewer: x.reviewerLine ? `${x.reviewerLine.trim()}\n\n` : '',

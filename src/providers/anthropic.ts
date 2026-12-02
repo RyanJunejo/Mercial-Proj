@@ -127,6 +127,7 @@ class AnthropicSession implements Session {
       toolCall,
       usage: turnUsage,
       stopReason: response.stop_reason ?? null,
+      servedModel: response.model,
     }
   }
 

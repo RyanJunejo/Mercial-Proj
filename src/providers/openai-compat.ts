@@ -186,6 +186,7 @@ class CompatSession implements Session {
       stopReason: choice.finish_reason ?? null,
       ...(typeof usageExtra.cost === 'number' ? { costUsd: usageExtra.cost } : {}),
       ...(typeof servedBy === 'string' ? { servedBy } : {}),
+      ...(typeof response.model === 'string' ? { servedModel: response.model } : {}),
     }
   }
 

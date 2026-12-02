@@ -37,6 +37,8 @@ export interface Turn {
   costUsd?: number
   /** The host that served the call, when a router sits in between (OpenRouter). */
   servedBy?: string
+  /** The model id the provider says answered, to catch a silent model change. */
+  servedModel?: string
 }
 
 /**

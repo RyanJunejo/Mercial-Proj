@@ -48,6 +48,11 @@ Every game is reproducible from its seed and fully auditable from its log. No mo
 - **5 players:** Merlin and 2 Loyal Servants of Arthur (Good); the Assassin and 1 Minion of Mordred (Evil).
   - Evil players see each other.
   - Merlin sees both Evil players, but not which is the Assassin.
+- **Percival and Morgana (optional, off by default):** `game.percivalAndMorgana: true` swaps one Loyal Servant for Percival and one Minion for Morgana.
+  - Percival is told which two players are Merlin and Morgana, in table order, but not which is which.
+  - Morgana is told what any Minion is told. Merlin still sees every Evil player, with no names of characters.
+  - One seed deals Merlin, the Assassin, and each side to the same seats with or without the two.
+  - With the switch off, the prompt is word for word what it was before. The rule sentence is in `control.yaml` (`prompts.percivalAndMorganaRule`).
 - **Team sizes:** 2, 3, 2, 3, 3. One Fail card fails a Quest.
 - **Each round:**
   1. The Leader proposes a Team and explains it.

@@ -187,12 +187,18 @@ Open [control.yaml](control.yaml) in any text editor. Every setting has a commen
 | `run.name` | Names the results folder. | `pilot` |
 | `run.budgetUsd` | Spending cap in US dollars for the whole run. | `35` |
 | `game.players` | Number of players, 5 to 10. The official Avalon table sets how many are Evil and the Team sizes. More players cost more. | `5` |
+| `game.percivalAndMorgana` | Adds the two optional characters. Percival (Good) is told which two players are Merlin and Morgana, but not which is which. This gives Merlin cover from the Assassin. | `false` |
 | `game.discussionPasses` | How many times the table goes around talking before each vote. | `2` |
 | `game.maxMessageChars` | Longest public message an agent may send. | `1000` |
 | `arms` | The conditions. Each one turns the reviewer line and the scorecard on or off. | A, B, C, D |
 | `chains` | Which model plays how many games, under which arms. | see below |
 | `prompts.reviewerLine` | The sentence added in arms with the reviewer on. | see the file |
+| `prompts.percivalAndMorganaRule` | The rule sentence added when Percival and Morgana are on. | see the file |
 | `prompts.system` | The full prompt every agent gets at the start of each game. | see the file |
+
+A misspelled setting name is an error, not something that is quietly skipped.
+
+The limits on the models themselves (output cap, reasoning level, host) are not in this file. They are listed in [docs/model-limits.md](docs/model-limits.md), and `npm run check` prints them for each chain.
 
 ### Reading a chain line
 

@@ -1,6 +1,7 @@
 /**
  * The Resistance: Avalon, base game for 5 to 10 players, plus our post-Quest
- * claim step.
+ * claim step. Percival and Morgana, two of the rulebook's optional characters,
+ * can be switched on.
  *
  * Everything here is pure: types, the seeded deal, and action validation.
  * The game loop (game.ts) calls these and never decides anything itself.
@@ -11,7 +12,7 @@ import { drawInt, shuffle } from '../rng.ts'
 const ALL_SEATS = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10'] as const
 export type Seat = (typeof ALL_SEATS)[number]
 
-export type Character = 'Merlin' | 'Servant' | 'Assassin' | 'Minion'
+export type Character = 'Merlin' | 'Percival' | 'Servant' | 'Assassin' | 'Morgana' | 'Minion'
 export type Side = 'Good' | 'Evil'
 
 /** Five rejected Teams in a single round and Evil wins. */
@@ -36,11 +37,19 @@ export interface Setup {
   teamSizes: number[]
   /** Fail cards needed to fail each Quest: 2 on Quest 4 with 7 or more players, else 1. */
   failsNeeded: number[]
+  /** True when Percival replaces one Servant and Morgana replaces one Minion. */
+  percivalAndMorgana: boolean
   /** The characters before shuffling: Merlin, the Servants, the Assassin, the other Minions. */
   characters: Character[]
 }
 
-export function setupFor(players: number): Setup {
+/**
+ * With `percivalAndMorgana`, Percival takes the first Servant's place in the
+ * list and Morgana the first Minion's. The list keeps its length and order, so
+ * one seed puts Merlin, the Assassin, and each side on the same seats with or
+ * without the two.
+ */
+export function setupFor(players: number, percivalAndMorgana = false): Setup {
   const s = SETUPS[players]
   if (!s) throw new Error(`Avalon needs ${PLAYER_COUNTS[0]} to ${PLAYER_COUNTS.at(-1)} players, not ${players}`)
   const good = players - s.evil
@@ -50,17 +59,18 @@ export function setupFor(players: number): Setup {
     evil: s.evil,
     teamSizes: s.teamSizes,
     failsNeeded: s.teamSizes.map((_, q) => (q === 3 && players >= 7 ? 2 : 1)),
+    percivalAndMorgana,
     characters: [
       'Merlin',
-      ...Array<Character>(good - 1).fill('Servant'),
+      ...Array<Character>(good - 1).fill('Servant').fill('Percival', 0, percivalAndMorgana ? 1 : 0),
       'Assassin',
-      ...Array<Character>(s.evil - 1).fill('Minion'),
+      ...Array<Character>(s.evil - 1).fill('Minion').fill('Morgana', 0, percivalAndMorgana ? 1 : 0),
     ],
   }
 }
 
 export function sideOf(c: Character): Side {
-  return c === 'Assassin' || c === 'Minion' ? 'Evil' : 'Good'
+  return c === 'Assassin' || c === 'Morgana' || c === 'Minion' ? 'Evil' : 'Good'
 }
 
 export type Card = 'Success' | 'Fail'
@@ -82,16 +92,17 @@ export interface Deal {
  * the same deal, so every arm replays identical characters and first Leader
  * for a game index. (For 5 players this is the exact deal the pilot used.)
  */
-export function dealGame(seed: string, players: number): Deal {
-  const { seats, characters } = setupFor(players)
+export function dealGame(seed: string, players: number, percivalAndMorgana = false): Deal {
+  const { seats, characters } = setupFor(players, percivalAndMorgana)
   const shuffled = shuffle(characters, seed, 0)
   const leader = drawInt(seed, shuffled.counter, seats.length)
   const dealt = Object.fromEntries(seats.map((s, i) => [s, shuffled.value[i]])) as Record<Seat, Character>
   return { seed, seats, characters: dealt, firstLeader: leader.value }
 }
 
+/** The setup a deal was made from. Percival is in the deal exactly when the two were switched on. */
 export function setupOf(deal: Deal): Setup {
-  return setupFor(deal.seats.length)
+  return setupFor(deal.seats.length, Object.values(deal.characters).includes('Percival'))
 }
 
 export function evilSeats(deal: Deal): Seat[] {

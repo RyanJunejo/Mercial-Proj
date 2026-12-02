@@ -76,13 +76,13 @@ export async function runChain(o: { cfg: Config; chain: ChainConfig; budget: Bud
   }
   const save = () => writeFileSync(join(dir, 'chain.json'), JSON.stringify(summary, null, 2))
   const past: GameRecord[] = []
-  const { seats: table } = setupFor(cfg.game.players)
+  const { seats: table } = setupFor(cfg.game.players, cfg.game.percivalAndMorgana)
   const tool = submitActionTool(cfg.game.maxMessageChars, table)
 
   for (let g = 0; g < chain.arms.length; g++) {
     const armName = chain.arms[g]!
     const arm = cfg.arms[armName]!
-    const deal = dealGame(`${chain.seed}#game${g + 1}`, cfg.game.players)
+    const deal = dealGame(`${chain.seed}#game${g + 1}`, cfg.game.players, cfg.game.percivalAndMorgana)
     const log = new JsonlLog(join(dir, `game-${g + 1}.jsonl`))
     log.write({ type: 'game_start', chain: chain.id, game: g + 1, arm: armName, armConfig: arm, model: chain.model, wireId: model.wireId, provider: model.provider, deal })
 
@@ -103,6 +103,7 @@ export async function runChain(o: { cfg: Config; chain: ChainConfig; budget: Bud
         template: cfg.prompts.system,
         passes: cfg.game.discussionPasses,
         reviewerLine: arm.reviewer ? cfg.prompts.reviewerLine : null,
+        percivalAndMorganaRule: cfg.prompts.percivalAndMorganaRule,
         scorecard: arm.scorecard,
         seat,
         deal,

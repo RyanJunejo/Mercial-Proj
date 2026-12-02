@@ -115,6 +115,7 @@ export class SeatAgent {
         stopReason: turn.stopReason,
         responseId: turn.responseId,
         ...(turn.servedBy ? { servedBy: turn.servedBy } : {}),
+        ...(turn.servedModel ? { servedModel: turn.servedModel } : {}),
         usage: turn.usage,
         costUsd: usd,
         latencyMs: Date.now() - startedAt,

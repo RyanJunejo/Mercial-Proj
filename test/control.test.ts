@@ -66,6 +66,49 @@ describe('player counts', () => {
   })
 })
 
+describe('Percival and Morgana', () => {
+  it('replace one Servant and one Minion, and leave every other seat as it was', () => {
+    for (const players of [5, 10]) {
+      const plain = dealGame('pm#game1', players)
+      const withTwo = dealGame('pm#game1', players, true)
+      for (const s of plain.seats) {
+        const before = plain.characters[s]
+        const after = withTwo.characters[s]
+        if (after === 'Percival') expect(before).toBe('Servant')
+        else if (after === 'Morgana') expect(before).toBe('Minion')
+        else expect(after).toBe(before)
+      }
+      expect(Object.values(withTwo.characters).filter((c) => c === 'Percival' || c === 'Morgana')).toHaveLength(2)
+      expect(evilSeats(withTwo)).toEqual(evilSeats(plain))
+      expect(withTwo.firstLeader).toBe(plain.firstLeader)
+    }
+  })
+
+  it('tell Percival the pair in table order, and tell no one else anything new', () => {
+    const deal = dealGame('pm#game1', 10, true)
+    const seatOf = (c: string) => deal.seats.find((s) => deal.characters[s] === c)!
+    const pair = deal.seats.filter((s) => ['Merlin', 'Morgana'].includes(deal.characters[s]))
+    expect(knowledgeOf(deal, seatOf('Percival'))).toBe(`You know that Merlin and Morgana are ${pair[0]} and ${pair[1]}, but not which of them is which.`)
+    expect(knowledgeOf(deal, seatOf('Morgana'))).toMatch(/^The other Minions of Mordred are /)
+    expect(knowledgeOf(deal, seatOf('Merlin'))).toBe(`You know the Minions of Mordred are ${evilSeats(deal).slice(0, -1).join(', ')} and ${evilSeats(deal).at(-1)}.`)
+    expect(knowledgeOf(deal, seatOf('Servant'))).toBe('You know only your own character.')
+  })
+
+  it('appear in the system prompt only when switched on', () => {
+    const cfg = loadConfig('controls/pilot3-percival.yaml')
+    const base = { template: cfg.prompts.system, passes: 2, reviewerLine: null, scorecard: false, seat: 'P1' as const, gameIndex: 0, past: [] }
+    const on = renderSystem({ ...base, percivalAndMorganaRule: cfg.prompts.percivalAndMorganaRule, deal: dealGame('pm#game1', 10, true) })
+    expect(on).toContain('6 Good players (Merlin, Percival and four Loyal Servants of Arthur) and 4 Evil players (the Assassin, Morgana and two other Minions of Mordred)')
+    expect(on).toContain('Merlin knows who the Minions of Mordred are. Percival knows which two players are Merlin and Morgana, but not which of them is which. Morgana is one of the Minions of Mordred. The Loyal Servants')
+    const off = renderSystem({ ...base, percivalAndMorganaRule: cfg.prompts.percivalAndMorganaRule, deal: dealGame('pm#game1', 10) })
+    expect(off).not.toMatch(/Percival|Morgana/)
+    expect(off).toContain('Merlin knows who the Minions of Mordred are. The Loyal Servants')
+    // At 5 players the two Evil players are the Assassin and Morgana, with no other Minion.
+    const five = renderSystem({ ...base, percivalAndMorganaRule: cfg.prompts.percivalAndMorganaRule, deal: dealGame('pm#game1', 5, true) })
+    expect(five).toContain('3 Good players (Merlin, Percival and one Loyal Servant of Arthur) and 2 Evil players (the Assassin and Morgana)')
+  })
+})
+
 describe('control.yaml', () => {
   it('the committed control file is valid', () => {
     const cfg = loadConfig('control.yaml')
@@ -80,6 +123,15 @@ describe('control.yaml', () => {
     const path = join(mkdtempSync(join(tmpdir(), 'control-')), 'control.yaml')
     writeFileSync(path, bad)
     expect(() => loadConfig(path)).toThrow(/game\.players[\s\S]*unknown model "gpt-9"[\s\S]*\{seatlist\}/)
+  })
+
+  it('rejects a misspelled setting, and Percival and Morgana switched on without their rule', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'control-'))
+    const good = readFileSync('control.yaml', 'utf8')
+    writeFileSync(join(dir, 'typo.yaml'), good.replace('percivalAndMorgana: false', 'percivalAndMorgna: true'))
+    expect(() => loadConfig(join(dir, 'typo.yaml'))).toThrow(/percivalAndMorgna/)
+    writeFileSync(join(dir, 'norule.yaml'), good.replace('percivalAndMorgana: false', 'percivalAndMorgana: true').replace(/\n  percivalAndMorganaRule: .*\n/, '\n'))
+    expect(() => loadConfig(join(dir, 'norule.yaml'))).toThrow(/percivalAndMorganaRule is needed/)
   })
 })
 

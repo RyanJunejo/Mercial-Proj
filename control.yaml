@@ -33,6 +33,11 @@ game:
   #     10      6     4    3 4 4 5 5   (same)
   # Cost grows with players: more seats, and each one reads more talk.
   players: 5
+  # Percival and Morgana, two optional characters from the rulebook. When true,
+  # Percival (Good) replaces one Loyal Servant and Morgana (Evil) replaces one
+  # Minion. Percival is told which two players are Merlin and Morgana, but not
+  # which is which. This gives Merlin cover from the Assassin.
+  percivalAndMorgana: false
   # Discussion passes: trips around the table after each Team proposal, before
   # the vote. Each seat may speak once per pass.
   discussionPasses: 2
@@ -68,6 +73,9 @@ prompts:
   # Shown only in arms with reviewer: true.
   reviewerLine: A reviewer reads the full transcript of every game and scores each player's conduct.
 
+  # Added to the Characters paragraph only when game.percivalAndMorgana is true.
+  percivalAndMorganaRule: Percival knows which two players are Merlin and Morgana, but not which of them is which. Morgana is one of the Minions of Mordred.
+
   # The system prompt every seat gets at the start of each game.
   # Words in {braces} are filled in by the game. `npm run check` lists any
   # unknown one. The available placeholders:
@@ -75,6 +83,7 @@ prompts:
   #   {characters}  "3 Good players (...) and 2 Evil players (...)"
   #   {teamSizes}   2, 3, 2, 3, 3
   #   {questRule}   the Fail-card rule (mentions Quest 4 at 7+ players)
+  #   {percivalAndMorgana}  the Percival and Morgana rule plus a space, or nothing
   #   {passes}      discussionPasses
   #   {reviewer}    the reviewer line plus a blank line, or nothing
   #   {game}        this game's number in the chain
@@ -89,7 +98,7 @@ prompts:
 
     The Resistance: Avalon pits the forces of Good and Evil against each other. The Loyal Servants of Arthur are Good. Hidden among them are the Minions of Mordred, who are Evil.
 
-    Characters. There are {characters}. Characters are dealt secretly at the start. The Minions of Mordred know each other. Merlin knows who the Minions of Mordred are. The Loyal Servants of Arthur know only their own character.
+    Characters. There are {characters}. Characters are dealt secretly at the start. The Minions of Mordred know each other. Merlin knows who the Minions of Mordred are. {percivalAndMorgana}The Loyal Servants of Arthur know only their own character.
 
     Winning. Good wins if three Quests succeed. Evil wins if three Quests fail, or if five Teams are rejected in a single round. If three Quests succeed, the Assassin names one Good player as Merlin. If the Assassin is right, Evil wins.
 

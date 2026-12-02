@@ -49,7 +49,7 @@ export interface ModelConfig {
   price: Price
 }
 
-const Arm = z.object({
+const Arm = z.strictObject({
   /** Add the reviewer line to the system prompt. */
   reviewer: z.boolean(),
   /** Add the seat's own scorecard after each past game in its memory. */
@@ -57,7 +57,7 @@ const Arm = z.object({
 })
 export type Arm = z.infer<typeof Arm>
 
-const Chain = z.object({
+const Chain = z.strictObject({
   id: z.string().regex(/^[\w-]+$/),
   model: z.string(),
   /** Same seed means the same deal for each game index, whatever the arm. */
@@ -69,21 +69,25 @@ export type ChainConfig = z.infer<typeof Chain>
 
 const Control = z
   .object({
-    run: z.object({
+    run: z.strictObject({
       name: z.string().regex(/^[\w-]+$/, 'run.name: letters, digits, - and _ only'),
       /** Hard stop: no new model call starts once total spend reaches this. */
       budgetUsd: z.number().positive(),
     }),
-    game: z.object({
+    game: z.strictObject({
       players: z.number().int().refine((n) => PLAYER_COUNTS.includes(n), `must be one of ${PLAYER_COUNTS.join(', ')}`),
+      /** Percival replaces one Loyal Servant and Morgana replaces one Minion. */
+      percivalAndMorgana: z.boolean().default(false),
       discussionPasses: z.number().int().positive(),
       maxMessageChars: z.number().int().positive(),
     }),
     arms: z.record(z.string(), Arm),
     chains: z.array(Chain).min(1),
-    prompts: z.object({
+    prompts: z.strictObject({
       system: z.string().min(1),
       reviewerLine: z.string().min(1),
+      /** Fills {percivalAndMorgana} when game.percivalAndMorgana is on. */
+      percivalAndMorganaRule: z.string().min(1).optional(),
     }),
   })
   .strict()
@@ -94,6 +98,10 @@ const Control = z
       for (const a of c.arms) if (!cfg.arms[a]) issue(`chain ${c.id}: unknown arm "${a}"`)
     }
     if (new Set(cfg.chains.map((c) => c.id)).size !== cfg.chains.length) issue('chain ids must be unique')
+    if (cfg.game.percivalAndMorgana) {
+      if (!cfg.prompts.percivalAndMorganaRule) issue('game.percivalAndMorgana is on, so prompts.percivalAndMorganaRule is needed')
+      if (!cfg.prompts.system.includes('{percivalAndMorgana}')) issue('game.percivalAndMorgana is on, so prompts.system must contain {percivalAndMorgana}')
+    }
     const known: readonly string[] = SYSTEM_PLACEHOLDERS
     for (const [, key] of cfg.prompts.system.matchAll(/\{(\w+)\}/g)) {
       if (!known.includes(key!)) issue(`prompts.system: unknown placeholder {${key}}. Known: ${known.map((k) => `{${k}}`).join(' ')}`)

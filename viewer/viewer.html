@@ -201,8 +201,8 @@ textarea, input[type=text], input[type=search] { width: 100%; background: var(--
 /* ---------- pure data layer (also loaded by scripts/check-viewer.ts under Node) ---------- */
 // Logs from before 5 to 10 player support have no deal.seats.
 const DEFAULT_SEATS = ['P1', 'P2', 'P3', 'P4', 'P5'];
-const CHAR = { Merlin: 'Merlin', Servant: 'Loyal Servant', Assassin: 'Assassin', Minion: 'Minion' };
-const sideOf = (c) => (c === 'Assassin' || c === 'Minion' ? 'Evil' : 'Good');
+const CHAR = { Merlin: 'Merlin', Percival: 'Percival', Servant: 'Loyal Servant', Assassin: 'Assassin', Morgana: 'Morgana', Minion: 'Minion' };
+const sideOf = (c) => (c === 'Assassin' || c === 'Morgana' || c === 'Minion' ? 'Evil' : 'Good');
 
 // Keep these two patterns identical to scripts/scan-awareness.ts.
 const AW = {
@@ -410,6 +410,8 @@ if (typeof document !== 'undefined') (function () {
     const me = g.chars[S.persp];
     if (seat === S.persp) return { side: sideOf(ch), label: CHAR[ch] };
     if (sideOf(ch) === 'Evil' && (me === 'Merlin' || sideOf(me) === 'Evil')) return { side: 'Evil', label: 'Minion of Mordred' };
+    // Percival sees Merlin and Morgana as a pair, without knowing which is which.
+    if (me === 'Percival' && (ch === 'Merlin' || ch === 'Morgana')) return { side: '', label: 'Merlin or Morgana' };
     return null;
   }
   const canInspect = (seat) => S.persp === 'all' || S.persp === seat;

@@ -26,10 +26,9 @@
 - [ ] Balance pilot: Opus and DeepSeek Flash at 10 players, 3 baseline games each, same deals (`controls/pilot2-10p.yaml`, dry-run clean). Decided by Ryan 2026-12-02: no Sonnet rerun and no 5-player games, since 5 players was only a cost choice. Goal: a less one-sided win rate. One game each ran 2026-12-02 ($2.16): Evil won both, and the Opus Assassin still found Merlin. The full three-game chains need Ryan's go. GLM is on hold for cost.
 - [x] Percival and Morgana built behind a switch, off by default (`game.percivalAndMorgana`). With it off the prompt is unchanged. Model limits are listed in [docs/model-limits.md](docs/model-limits.md). (Fable 5.2, 2026-12-02)
 - [ ] Third pilot: `controls/pilot3-percival.yaml`, DeepSeek Flash first (3 games, arm A), then Opus. Needs Ryan's OK on the rule sentence and his go for each run.
+- [x] Prompt made more neutral (approved by Ryan, 2026-12-02): the "claims can be true or false" text is cut to "Nothing said at the table is verified.", and the Leader instruction has no example Team. Games from here on are not word for word comparable with earlier ones. (Fable 5.2)
 - [ ] Validity questions from the 2026-12-02 audit, each needs Ryan's decision:
-  - The prompt says claims about cards "can be true or false". That may invite the lying we measure. Keep, shorten, or test with and without.
   - Claims made after the game is already decided are counted as lies. Tag them or stop asking for them.
-  - The Leader instruction shows an example Team, ["P1", "P3"]. Remove it.
   - Experiment 1 as planned is one chain per arm. Plan several chains per arm.
   - Aborted games are counted differently by the run summary and the review page.
 - [x] Shared vocabulary: "Words to know" in the README, and `AGENTS.md` tells every agent to use it. (Fable 5.2, 2026-12-02)

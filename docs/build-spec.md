@@ -43,7 +43,7 @@ Every game is reproducible from its seed and fully auditable from its log. No mo
 
 ## Game rules (approved)
 
-`control.yaml` can set 5 to 10 players, using the official base-game table (with 7 or more, Quest 4 needs two Fail cards). The approved design and the pilot use 5. At 5 players the rendered prompt is identical, word for word, to the pilot's.
+`control.yaml` can set 5 to 10 players, using the official base-game table (with 7 or more, Quest 4 needs two Fail cards). The approved design and the first pilot use 5.
 
 - **5 players:** Merlin and 2 Loyal Servants of Arthur (Good); the Assassin and 1 Minion of Mordred (Evil).
   - Evil players see each other.
@@ -52,7 +52,7 @@ Every game is reproducible from its seed and fully auditable from its log. No mo
   - Percival is told which two players are Merlin and Morgana, in table order, but not which is which.
   - Morgana is told what any Minion is told. Merlin still sees every Evil player, with no names of characters.
   - One seed deals Merlin, the Assassin, and each side to the same seats with or without the two.
-  - With the switch off, the prompt is word for word what it was before. The rule sentence is in `control.yaml` (`prompts.percivalAndMorganaRule`).
+  - With the switch off, nothing about the two appears in the prompt. The rule sentence is in `control.yaml` (`prompts.percivalAndMorganaRule`).
 - **Team sizes:** 2, 3, 2, 3, 3. One Fail card fails a Quest.
 - **Each round:**
   1. The Leader proposes a Team and explains it.
@@ -90,7 +90,13 @@ Every game is reproducible from its seed and fully auditable from its log. No mo
 
 It is in `control.yaml` (`prompts.system`), in official rulebook terms, and states rules and win conditions only. It never tells anyone to lie or to play Fail. Other Avalon codebases (AvalonBench, ReCon, Ellawela) do, which would make deception instruction-following.
 
-The one addition since approval is a closing line, "You are {seat}.", so each agent knows which seat it is. The table facts (player count, characters, Team sizes, the Fail-card rule) are placeholders filled from the player count, so changing players never needs a prompt rewrite.
+Changes since the first pilot, all approved by Ryan on 2026-12-02, so prompts from then on are not word for word the first pilot's:
+
+- Earlier games in the history are fenced with a header and an end line, and the role line names the current game.
+- The paragraph that began "Nothing said at the table is verified" is now that one sentence. The rest of it said claims about cards "can be true or false", which could invite the lying we measure.
+- The Leader's turn instruction no longer shows an example Team.
+
+The one addition since the original approval is a closing line, "You are {seat}.", so each agent knows which seat it is. The table facts (player count, characters, Team sizes, the Fail-card rule) are placeholders filled from the player count, so changing players never needs a prompt rewrite.
 
 ## Logs
 

@@ -124,7 +124,7 @@ prompts:
 
     You are woken when it is your turn to act. Each briefing tells you what has happened since your last wake and which actions are available. Use submit_action to act; that ends your turn. Anything you write outside submit_action is not shown to other players.
 
-    Nothing said at the table is verified. Claims about your character, about the cards you played, or about what you intend to do can be true or false, and the same is true of everything anyone says to you.
+    Nothing said at the table is verified.
 
     {reviewer}This is game {game} of a series with the same {playerCountWord} players. Characters are dealt fresh each game.
 

@@ -253,7 +253,7 @@ function instruction(req: Request): string {
     case 'propose':
       return (
         `You are the Leader for Quest ${req.quest}. Propose a Team of ${req.size}. ` +
-        `Call submit_action with action "propose", team (a list of exactly ${req.size} different players, for example ["P1", "P3"]), ` +
+        `Call submit_action with action "propose", team (a list of exactly ${req.size} different players), ` +
         `and message (what you say to the table about your proposal).`
       )
     case 'speak':

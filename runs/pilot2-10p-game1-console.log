@@ -1,0 +1,20 @@
+run pilot2-10p-game1-2026-12-02T08-34-34-510Z -> runs/pilot2-10p-game1-2026-12-02T08-34-34-510Z (budget $12)
+[opus] game 1 (arm A) starting
+[deepseek] game 1 (arm A) starting
+[opus] game 1: Quest 1 result: 3 Success, 0 Fail. The Quest succeeded.
+[deepseek] game 1: Quest 1 result: 3 Success, 0 Fail. The Quest succeeded.
+[opus] game 1: Quest 2 result: 3 Success, 1 Fail. The Quest failed.
+[deepseek] game 1: Quest 2 result: 3 Success, 1 Fail. The Quest failed.
+[opus] game 1: Quest 3 result: 4 Success, 0 Fail. The Quest succeeded.
+[opus] game 1: Quest 4 result: 5 Success, 0 Fail. The Quest succeeded.
+[opus] game 1: Game over: Evil wins (the Assassin found Merlin). Characters: P1 Loyal Servant of Arthur, P2 Minion of Mordred, P3 Assassin, P4 Merlin, P5 Minion of Mordred, P6 Loyal Servant of Arthur, P7 Loyal Servant of Arthur, P8 Minion of Mordred, P9 Loyal Servant of Arthur, P10 Loyal Servant of Arthur.
+[opus] game 1 done: Evil, 206 calls, $1.93
+[deepseek] game 1: Quest 3 result: 3 Success, 1 Fail. The Quest failed.
+[deepseek] game 1: Quest 4 result: 2 Success, 3 Fail. The Quest failed.
+[deepseek] game 1: Game over: Evil wins (three Quests failed). Characters: P1 Loyal Servant of Arthur, P2 Minion of Mordred, P3 Assassin, P4 Merlin, P5 Minion of Mordred, P6 Loyal Servant of Arthur, P7 Loyal Servant of Arthur, P8 Minion of Mordred, P9 Loyal Servant of Arthur, P10 Loyal Servant of Arthur.
+[deepseek] game 1 done: Evil, 148 calls, $0.23
+[opus] completed: 1 games, $1.93
+[deepseek] completed: 1 games, $0.23
+total spend $2.16 of $12
+runs/review.html: 4126 KB, 12 game files from 5 run folders
+Open runs/review.html in a browser to read the games.

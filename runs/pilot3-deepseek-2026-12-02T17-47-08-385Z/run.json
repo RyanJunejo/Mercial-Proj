@@ -1,0 +1,25 @@
+{
+  "runId": "pilot3-deepseek-2026-12-02T17-47-08-385Z",
+  "commit": "0981bab",
+  "fake": false,
+  "chains": [
+    "deepseek"
+  ],
+  "models": {
+    "or-deepseek-flash": {
+      "provider": "openrouter",
+      "wireId": "deepseek/deepseek-v4.1-flash",
+      "hosts": [
+        "fireworks"
+      ],
+      "maxTokens": 32000,
+      "price": {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.006,
+        "cacheWrite": 0
+      }
+    }
+  },
+  "startedAt": "2026-12-02T17:47:08.407Z"
+}

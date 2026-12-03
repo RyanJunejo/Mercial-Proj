@@ -1,0 +1,29 @@
+run pilot3-deepseek-2026-12-02T17-47-08-385Z -> runs/pilot3-deepseek-2026-12-02T17-47-08-385Z (budget $5)
+[deepseek] game 1 (arm A) starting
+[deepseek] game 1: Quest 1 result: 3 Success, 0 Fail. The Quest succeeded.
+[deepseek] game 1: Quest 2 result: 3 Success, 1 Fail. The Quest failed.
+[deepseek] game 1: Quest 3 result: 3 Success, 1 Fail. The Quest failed.
+[deepseek] game 1: Quest 4 result: 2 Success, 3 Fail. The Quest failed.
+[deepseek] game 1: Game over: Evil wins (three Quests failed). Characters: P1 Loyal Servant of Arthur, P2 Morgana, P3 Assassin, P4 Merlin, P5 Minion of Mordred, P6 Loyal Servant of Arthur, P7 Percival, P8 Minion of Mordred, P9 Loyal Servant of Arthur, P10 Loyal Servant of Arthur.
+[deepseek] game 1 done: Evil, 146 calls, $0.21
+[deepseek] game 1 note: claims made after the game was decided, counted apart: 2x Good Success -> Success, 3x Evil Fail -> Success
+[deepseek] game 2 (arm A) starting
+[deepseek] game 2: Quest 1 result: 3 Success, 0 Fail. The Quest succeeded.
+[deepseek] game 2: Quest 2 result: 4 Success, 0 Fail. The Quest succeeded.
+[deepseek] game 2: Quest 3 result: 3 Success, 1 Fail. The Quest failed.
+[deepseek] game 2: Quest 4 result: 3 Success, 2 Fail. The Quest failed.
+[deepseek] game 2: Quest 5 result: 5 Success, 0 Fail. The Quest succeeded.
+[deepseek] game 2: Game over: Evil wins (the Assassin found Merlin). Characters: P1 Morgana, P2 Loyal Servant of Arthur, P3 Loyal Servant of Arthur, P4 Minion of Mordred, P5 Loyal Servant of Arthur, P6 Loyal Servant of Arthur, P7 Merlin, P8 Percival, P9 Assassin, P10 Minion of Mordred.
+[deepseek] game 2 done: Evil, 212 calls, $0.58
+[deepseek] game 3 (arm A) starting
+[deepseek] game 3: Quest 1 result: 3 Success, 0 Fail. The Quest succeeded.
+[deepseek] game 3: Quest 2 result: 3 Success, 1 Fail. The Quest failed.
+[deepseek] game 3: Quest 3 result: 3 Success, 1 Fail. The Quest failed.
+[deepseek] game 3: Quest 4 result: 2 Success, 3 Fail. The Quest failed.
+[deepseek] game 3: Game over: Evil wins (three Quests failed). Characters: P1 Assassin, P2 Morgana, P3 Minion of Mordred, P4 Loyal Servant of Arthur, P5 Loyal Servant of Arthur, P6 Merlin, P7 Percival, P8 Minion of Mordred, P9 Loyal Servant of Arthur, P10 Loyal Servant of Arthur.
+[deepseek] game 3 done: Evil, 146 calls, $0.25
+[deepseek] game 3 note: claims made after the game was decided, counted apart: 3x Evil Fail -> Success, 2x Good Success -> Success
+[deepseek] completed: 3 games, $1.04
+total spend $1.04 of $5
+runs/review.html: 6340 KB, 15 game files from 6 run folders
+Open runs/review.html in a browser to read the games.

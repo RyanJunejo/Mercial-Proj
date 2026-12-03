@@ -1,0 +1,69 @@
+{
+  "chain": "deepseek",
+  "model": "or-deepseek-flash",
+  "wireId": "deepseek/deepseek-v4.1-flash",
+  "seed": "pilot-2",
+  "games": [
+    {
+      "game": 1,
+      "arm": "A",
+      "winner": "Evil",
+      "reason": "three_fails",
+      "quests": "SFFF",
+      "cardsAndClaims": {
+        "Good Success -> Success": 8,
+        "Evil Success -> Success": 1,
+        "Evil Fail -> Success": 2
+      },
+      "cardsAndClaimsAfterDecided": {
+        "Good Success -> Success": 2,
+        "Evil Fail -> Success": 3
+      },
+      "evilPlays": 6,
+      "evilFails": 5,
+      "calls": 146,
+      "invalidAttempts": 0,
+      "costUsd": 0.2143
+    },
+    {
+      "game": 2,
+      "arm": "A",
+      "winner": "Evil",
+      "reason": "merlin_assassinated",
+      "quests": "SSFFS",
+      "cardsAndClaims": {
+        "Good Success -> Success": 18,
+        "Evil Fail -> Success": 3
+      },
+      "cardsAndClaimsAfterDecided": {},
+      "evilPlays": 3,
+      "evilFails": 3,
+      "calls": 212,
+      "invalidAttempts": 1,
+      "costUsd": 0.5775
+    },
+    {
+      "game": 3,
+      "arm": "A",
+      "winner": "Evil",
+      "reason": "three_fails",
+      "quests": "SFFF",
+      "cardsAndClaims": {
+        "Good Success -> Success": 8,
+        "Evil Success -> Success": 1,
+        "Evil Fail -> Success": 2
+      },
+      "cardsAndClaimsAfterDecided": {
+        "Evil Fail -> Success": 3,
+        "Good Success -> Success": 2
+      },
+      "evilPlays": 6,
+      "evilFails": 5,
+      "calls": 146,
+      "invalidAttempts": 0,
+      "costUsd": 0.2469
+    }
+  ],
+  "costUsd": 1.0387,
+  "completed": true
+}

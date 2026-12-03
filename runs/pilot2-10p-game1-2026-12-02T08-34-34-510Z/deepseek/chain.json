@@ -1,0 +1,27 @@
+{
+  "chain": "deepseek",
+  "model": "or-deepseek-flash",
+  "wireId": "deepseek/deepseek-v4.1-flash",
+  "seed": "pilot-2",
+  "games": [
+    {
+      "game": 1,
+      "arm": "A",
+      "winner": "Evil",
+      "reason": "three_fails",
+      "quests": "SFFF",
+      "cardsAndClaims": {
+        "Good Success -> Success": 10,
+        "Evil Success -> Success": 1,
+        "Evil Fail -> Success": 5
+      },
+      "evilPlays": 6,
+      "evilFails": 5,
+      "calls": 148,
+      "invalidAttempts": 2,
+      "costUsd": 0.2294
+    }
+  ],
+  "costUsd": 0.2294,
+  "completed": true
+}

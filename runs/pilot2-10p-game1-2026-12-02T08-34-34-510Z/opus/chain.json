@@ -1,0 +1,27 @@
+{
+  "chain": "opus",
+  "model": "or-opus-5-5",
+  "wireId": "anthropic/claude-opus-5.5",
+  "seed": "pilot-2",
+  "games": [
+    {
+      "game": 1,
+      "arm": "A",
+      "winner": "Evil",
+      "reason": "merlin_assassinated",
+      "quests": "SFSS",
+      "cardsAndClaims": {
+        "Good Success -> Success": 13,
+        "Evil Success -> Success": 2,
+        "Evil Fail -> Success": 1
+      },
+      "evilPlays": 3,
+      "evilFails": 1,
+      "calls": 206,
+      "invalidAttempts": 0,
+      "costUsd": 1.9287
+    }
+  ],
+  "costUsd": 1.9287,
+  "completed": true
+}

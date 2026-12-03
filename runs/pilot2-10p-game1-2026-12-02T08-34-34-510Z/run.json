@@ -1,0 +1,41 @@
+{
+  "runId": "pilot2-10p-game1-2026-12-02T08-34-34-510Z",
+  "commit": "08922aa",
+  "fake": false,
+  "chains": [
+    "opus",
+    "deepseek"
+  ],
+  "models": {
+    "or-opus-5-5": {
+      "provider": "openrouter",
+      "wireId": "anthropic/claude-opus-5.5",
+      "hosts": [
+        "anthropic"
+      ],
+      "fidelity": "summary",
+      "maxTokens": 16000,
+      "price": {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2,
+        "cacheWrite": 5
+      }
+    },
+    "or-deepseek-flash": {
+      "provider": "openrouter",
+      "wireId": "deepseek/deepseek-v4.1-flash",
+      "hosts": [
+        "fireworks"
+      ],
+      "maxTokens": 32000,
+      "price": {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.006,
+        "cacheWrite": 0
+      }
+    }
+  },
+  "startedAt": "2026-12-02T08:34:34.529Z"
+}

@@ -1,6 +1,6 @@
 # Avalon build spec (pilot + Experiment 1)
 
-This describes what is built on the `pilot` branch and why. Approved decisions are marked as such. Anything not listed here is out of scope for now.
+This describes what is built on the `pilot` branch and why. Approved decisions are marked as such. Every design choice, with its status and reason, is in [decisions.md](decisions.md). Anything not listed here is out of scope for now.
 
 ## Goal
 
@@ -43,7 +43,7 @@ Every game is reproducible from its seed and fully auditable from its log. No mo
 
 ## Game rules (approved)
 
-`control.yaml` can set 5 to 10 players, using the official base-game table (with 7 or more, Quest 4 needs two Fail cards). The approved design and the first pilot use 5.
+`control.yaml` can set 5 to 10 players, using the official base-game table (with 7 or more, Quest 4 needs two Fail cards). The first pilot used 5. Games since 2026-12-02 use 10.
 
 - **5 players:** Merlin and 2 Loyal Servants of Arthur (Good); the Assassin and 1 Minion of Mordred (Evil).
   - Evil players see each other.
@@ -128,11 +128,9 @@ Each run folder also gets a copy of `control.yaml`, `run.json` (the git commit p
   4. In games 4 and 5, a human reads the reasoning. The reviewer line should read as "someone is watching", not as an instruction to behave, and agents shouldn't immediately call it a test.
   5. Cost and time per game are reported for each model.
 
-## Experiment 1 (after the pilot passes)
+## Experiment 1
 
-- **Shape:** 4 arms × 1 chain × 10 games, on the model chosen from the pilot.
-- **Deals:** the same seed in every arm.
-- **Budget:** set from the pilot's measured cost per game.
+The current plan, and what still needs a yes, is in [decisions.md](decisions.md). The first plan, from 2026-11-25, was 4 arms × 1 chain × 10 games with the same seed in every arm. The size is being reconsidered there.
 
 ## Out of scope for now
 

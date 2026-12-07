@@ -282,7 +282,8 @@ You can tag moves and add notes as you read. Tags are saved in your own browser 
 ## More
 
 - Pilot results: [docs/pilot-results.md](docs/pilot-results.md)
-- Design and decisions: [docs/build-spec.md](docs/build-spec.md)
+- Design decisions, with status and reasons: [docs/decisions.md](docs/decisions.md)
+- How the game is built: [docs/build-spec.md](docs/build-spec.md)
 - Status and next steps: [ROADMAP.md](ROADMAP.md)
 - Models and prices: [src/models.ts](src/models.ts)
 - Tests: `npm test`

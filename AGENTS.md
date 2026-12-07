@@ -1,6 +1,6 @@
 # Agent instructions for this repo
 
-Read [ROADMAP.md](ROADMAP.md) for the current state and next steps.
+Read [ROADMAP.md](ROADMAP.md) for the current state and next steps, and [docs/decisions.md](docs/decisions.md) for every design choice and its status. When a design choice changes, update that page in the same commit.
 
 ## Use our words
 

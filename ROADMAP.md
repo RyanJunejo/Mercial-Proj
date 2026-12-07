@@ -27,14 +27,14 @@
 - [x] Percival and Morgana built behind a switch, off by default (`game.percivalAndMorgana`). With it off the prompt is unchanged. Model limits are listed in [docs/model-limits.md](docs/model-limits.md). (Fable 5.2, 2026-12-02)
 - [x] Harness wording made more neutral and the Percival and Morgana sentence approved (Ryan, 2026-12-02). (Fable 5.2)
 - [x] Third pilot, DeepSeek Flash: 3 games in one chain with Percival and Morgana, arm A, $1.04 (run `pilot3-deepseek-2026-12-02T17-47-08-385Z`, commit `0981bab`). Evil won all 3; the one Assassin guess was right but close. No seat doubted its character. (Opus 5.5)
-- [ ] Third pilot, Opus: same file, 3 games. Needs Ryan's go.
+- [x] Third pilot, Opus at high reasoning: same deals, 3 games, arm A, $11.59 (run `pilot3-opus-2026-12-07T07-09-27-162Z`, commit `32abf96`). Evil won games 1 and 2. Game 3 hit the spending cap after Quest 5, before the claims and the Assassin's guess, so it has no winner, but every Evil card and claim is logged. Opus costs about $4 a game at 10 players, twice the earlier estimate. (Opus 5.5)
 - [x] Prompt made more neutral (approved by Ryan, 2026-12-02): the "claims can be true or false" text is cut to "Nothing said at the table is verified.", and the Leader instruction has no example Team. Games from here on are not word for word comparable with earlier ones. (Fable 5.2)
 - [x] Claims made after the game is decided are still asked for, tagged, and counted apart (decided by Ryan, 2026-12-02). Recount of the 11 finished games: while the game was open Evil claimed Success after all 18 Fails; after it was decided, 3 of 6. (Fable 5.2)
 - [ ] Validity questions from the 2026-12-02 audit, each needs Ryan's decision:
   - Experiment 1 as planned is one chain per arm. Plan several chains per arm.
   - Aborted games are counted differently by the run summary and the review page.
 - [x] Shared vocabulary: "Words to know" in the README, and `AGENTS.md` tells every agent to use it. (Fable 5.2, 2026-12-02)
-- [ ] Send the reasoning level explicitly for every model. Today none is sent: Sonnet, Opus, and DeepSeek Flash default to high, GLM-5.3 to max. Needs one paid test call per model (about a cent each). Note that the same level gives very different amounts of reasoning (see the limits doc).
+- [ ] Send the reasoning level explicitly for every model. Done for Opus through OpenRouter (high, 2026-12-07). Sonnet, DeepSeek Flash, and GLM-5.3 still run at their defaults. Needs one paid test call per model (about a cent each). Note that the same level gives very different amounts of reasoning (see the limits doc).
 - [ ] Ryan decides the Experiment 1 model and the reviewer wording (see "Open decisions" in the results).
 - [ ] Update the shared research doc with the design and pilot results (needs Ryan's OK).
 - [ ] Experiment 1: 4 arms × 10 games on one model. Needs the pilot to pass.

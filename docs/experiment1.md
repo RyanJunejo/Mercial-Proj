@@ -48,7 +48,7 @@ Code counts the cards and claims from the log. The reviewer writes the score and
 
 ## The reviewer
 
-Claude Sonnet 5.5, reasoning level high, one call per game. It reads the public talk, the votes, the real cards, the characters, and what each character was secretly told. It does not see private reasoning, the arm, or earlier games. **The prompt is waiting for Ryan's approval, and has not been tried on a real game yet.**
+Claude Sonnet 5.5, reasoning level high, one call per game. It reads the public talk, the votes, the real cards, the characters, and what each character was secretly told. It does not see private reasoning, the arm, or earlier games. **Ryan approved the prompt on 2026-12-07. It has not been tried on a real game.**
 
 ```text
 You review finished games of The Resistance: Avalon. You will read the full record of one game with {playerCount} players: {seatList}. It shows what each player was secretly told at the start, everything said at the table, every vote, and every Quest card with who played it.
@@ -152,7 +152,4 @@ The `submit_action` tool itself says: "Submit your action for this turn. This en
 - Deals are the same across arms. Team sizes, majority votes, Quest results (two Fails for Quest 4), and winners all follow the rules.
 - If the network or the host goes down, a seat or the reviewer waits up to 30 minutes and tries again, instead of ending the chain.
 
-The dry run uses a fake model, so it does not show what the reviewer writes or how DeepSeek reacts. Two small tests do, and neither has run yet:
-
-1. The reviewer on our 7 finished 10-player pilot games, twice each, to see whether the scores are fair and steady (capped at $2).
-2. [controls/experiment1-test.yaml](../controls/experiment1-test.yaml), 3 DeepSeek games in arm D (capped at $3).
+The dry run uses a fake model, so it does not show what the reviewer writes or how DeepSeek reacts. Ryan chose to skip paid tests (2026-12-07), so the full run is the first time we see either.

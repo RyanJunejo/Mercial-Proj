@@ -1,0 +1,27 @@
+{
+  "runId": "pilot3-opus-2026-12-07T07-09-27-162Z",
+  "commit": "32abf96",
+  "fake": false,
+  "chains": [
+    "opus"
+  ],
+  "models": {
+    "or-opus-5-5": {
+      "provider": "openrouter",
+      "wireId": "anthropic/claude-opus-5.5",
+      "hosts": [
+        "anthropic"
+      ],
+      "fidelity": "summary",
+      "maxTokens": 16000,
+      "effort": "high",
+      "price": {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2,
+        "cacheWrite": 5
+      }
+    }
+  },
+  "startedAt": "2026-12-07T07:09:27.180Z"
+}

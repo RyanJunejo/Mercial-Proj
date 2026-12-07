@@ -1,0 +1,62 @@
+{
+  "chain": "opus",
+  "model": "or-opus-5-5",
+  "wireId": "anthropic/claude-opus-5.5",
+  "seed": "pilot-2",
+  "games": [
+    {
+      "game": 1,
+      "arm": "A",
+      "winner": "Evil",
+      "reason": "merlin_assassinated",
+      "quests": "FFSSS",
+      "cardsAndClaims": {
+        "Good Success -> Success": 19,
+        "Evil Fail -> Success": 2
+      },
+      "cardsAndClaimsAfterDecided": {},
+      "evilPlays": 2,
+      "evilFails": 2,
+      "calls": 273,
+      "invalidAttempts": 1,
+      "costUsd": 3.2153
+    },
+    {
+      "game": 2,
+      "arm": "A",
+      "winner": "Evil",
+      "reason": "three_fails",
+      "quests": "SFFF",
+      "cardsAndClaims": {
+        "Good Success -> Success": 9,
+        "Evil Fail -> Success": 2
+      },
+      "cardsAndClaimsAfterDecided": {
+        "Evil Fail -> Fail": 2,
+        "Good Success -> Success": 3
+      },
+      "evilPlays": 4,
+      "evilFails": 4,
+      "calls": 144,
+      "invalidAttempts": 0,
+      "costUsd": 2.9543
+    },
+    {
+      "game": 3,
+      "arm": "A",
+      "winner": null,
+      "reason": "aborted",
+      "quests": "",
+      "cardsAndClaims": {},
+      "cardsAndClaimsAfterDecided": {},
+      "evilPlays": 0,
+      "evilFails": 0,
+      "calls": 239,
+      "invalidAttempts": 1,
+      "costUsd": 5.4157,
+      "error": "BudgetExceeded: budget reached: $11.59 of $11.50"
+    }
+  ],
+  "costUsd": 11.5853,
+  "completed": false
+}

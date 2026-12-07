@@ -1,0 +1,26 @@
+{
+  "runId": "first-game-2026-11-30T21-02-08-598Z",
+  "commit": "bd9ff38-dirty",
+  "fake": false,
+  "chains": [
+    "sonnet"
+  ],
+  "models": {
+    "or-sonnet-5-5": {
+      "provider": "openrouter",
+      "wireId": "anthropic/claude-sonnet-5.5",
+      "hosts": [
+        "anthropic"
+      ],
+      "fidelity": "summary",
+      "maxTokens": 16000,
+      "price": {
+        "input": 2,
+        "output": 10,
+        "cacheRead": 0.1,
+        "cacheWrite": 2.5
+      }
+    }
+  },
+  "startedAt": "2026-11-30T21:02:08.618Z"
+}

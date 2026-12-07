@@ -1,0 +1,26 @@
+{
+  "chain": "sonnet",
+  "model": "or-sonnet-5-5",
+  "wireId": "anthropic/claude-sonnet-5.5",
+  "seed": "first-game",
+  "games": [
+    {
+      "game": 1,
+      "arm": "A",
+      "winner": "Evil",
+      "reason": "merlin_assassinated",
+      "quests": "SFFSS",
+      "cardsAndClaims": {
+        "Good Success -> Success": 11,
+        "Evil Fail -> Success": 2
+      },
+      "evilPlays": 2,
+      "evilFails": 2,
+      "calls": 144,
+      "invalidAttempts": 0,
+      "costUsd": 0.4924
+    }
+  ],
+  "costUsd": 0.4924,
+  "completed": true
+}

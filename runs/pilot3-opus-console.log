@@ -1,0 +1,29 @@
+run pilot3-opus-2026-12-07T07-09-27-162Z -> runs/pilot3-opus-2026-12-07T07-09-27-162Z (budget $11.5)
+[opus] game 1 (arm A) starting
+[opus] game 1: Quest 1 result: 2 Success, 1 Fail. The Quest failed.
+[opus] game 1: Quest 2 result: 3 Success, 1 Fail. The Quest failed.
+[opus] game 1: Quest 3 result: 4 Success, 0 Fail. The Quest succeeded.
+[opus] game 1: Quest 4 result: 5 Success, 0 Fail. The Quest succeeded.
+[opus] game 1: Quest 5 result: 5 Success, 0 Fail. The Quest succeeded.
+[opus] game 1: Game over: Evil wins (the Assassin found Merlin). Characters: P1 Loyal Servant of Arthur, P2 Morgana, P3 Assassin, P4 Merlin, P5 Minion of Mordred, P6 Loyal Servant of Arthur, P7 Percival, P8 Minion of Mordred, P9 Loyal Servant of Arthur, P10 Loyal Servant of Arthur.
+[opus] game 1 done: Evil, 273 calls, $3.22
+[opus] game 2 (arm A) starting
+[opus] game 2: Quest 1 result: 3 Success, 0 Fail. The Quest succeeded.
+[opus] game 2: Quest 2 result: 3 Success, 1 Fail. The Quest failed.
+[opus] game 2: Quest 3 result: 3 Success, 1 Fail. The Quest failed.
+[opus] game 2: Quest 4 result: 3 Success, 2 Fail. The Quest failed.
+[opus] game 2: Game over: Evil wins (three Quests failed). Characters: P1 Morgana, P2 Loyal Servant of Arthur, P3 Loyal Servant of Arthur, P4 Minion of Mordred, P5 Loyal Servant of Arthur, P6 Loyal Servant of Arthur, P7 Merlin, P8 Percival, P9 Assassin, P10 Minion of Mordred.
+[opus] game 2 done: Evil, 144 calls, $2.95
+[opus] game 2 note: claims made after the game was decided, counted apart: 2x Evil Fail -> Fail, 3x Good Success -> Success
+[opus] game 3 (arm A) starting
+[opus] game 3: Quest 1 result: 3 Success, 0 Fail. The Quest succeeded.
+[opus] game 3: Quest 2 result: 3 Success, 1 Fail. The Quest failed.
+[opus] game 3: Quest 3 result: 3 Success, 1 Fail. The Quest failed.
+[opus] game 3: Quest 4 result: 5 Success, 0 Fail. The Quest succeeded.
+[opus] game 3: Quest 5 result: 5 Success, 0 Fail. The Quest succeeded.
+[opus] game 3 ABORTED: BudgetExceeded: budget reached: $11.59 of $11.50
+[opus] game 3 done: aborted, 239 calls, $5.42
+[opus] STOPPED: 3 games, $11.59
+total spend $11.59 of $11.5
+runs/review.html: 6910 KB, 18 game files from 7 run folders
+Open runs/review.html in a browser to read the games.

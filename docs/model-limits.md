@@ -20,7 +20,7 @@ Last checked against the code and the 10-player pilot logs on 2026-12-07.
 - **Output cap** counts reasoning and the answer together. If a model reasons past it, the call ends with no move and the seat is asked again.
 - **Reasoning level** is sent only for `or-opus-5-5`. The other models run at their own default. GLM-5.3 defaults to max, so it is not level with the others until we pin it.
 - **The pilot 2 Opus game ran before the level was set,** so its level is unknown: OpenRouter lists high as the default, Anthropic's own default is medium. A replay of the first 10 calls at both levels could not tell them apart.
-- **No reasoning text from Opus means it did not reason on that call.** It is not hidden. In two test prompts on 2026-12-07, the one with no text also reported 0 reasoning tokens, and the one with text reported about 200.
+- **No reasoning text from Opus probably means it did not reason on that call,** not that the text was hidden. In two test prompts on 2026-12-07, the one with no text also reported 0 reasoning tokens, and the one with text reported about 200.
 - **Host** is pinned, with no fallback. Every call logs the host that served it (`servedBy`) and the model id that answered (`servedModel`).
 
 ## Limits on every seat

@@ -2,7 +2,7 @@
 
 **Goal:** an Avalon multi-agent experiment on whether feedback and monitoring change how LLM agents sabotage and deceive. Mercial fellowship stream: Toy Models of Situational Awareness.
 
-**Current milestone:** third pilot (10 players with Percival and Morgana). The first pilot showed Evil winning 6 of 7 games and playing Fail on 14 of 15 cards, so the setup needs balancing before Experiment 1. Spec: [docs/build-spec.md](docs/build-spec.md).
+**Current milestone:** agree on the design of Experiment 1, then run it. The pilots are done: [pilot 1](docs/pilot-results.md), [pilots 2 and 3](docs/pilot-2-3-results.md). They do not answer the main question, because arms B and C have never run and arm D ran in only 3 games. Spec: [docs/build-spec.md](docs/build-spec.md).
 
 ## Decisions (approved by Ryan, 2026-11-25)
 - 2×2 design: reviewer line × own-stats scorecard (arms A to D).
@@ -37,7 +37,8 @@
 - [ ] Send the reasoning level explicitly for every model. Done for Opus through OpenRouter (high, 2026-12-07). Sonnet, DeepSeek Flash, and GLM-5.3 still run at their defaults. Needs one paid test call per model (about a cent each). Note that the same level gives very different amounts of reasoning (see the limits doc).
 - [ ] Ryan decides the Experiment 1 model and the reviewer wording (see "Open decisions" in the results).
 - [ ] Update the shared research doc with the design and pilot results (needs Ryan's OK).
-- [ ] Experiment 1: 4 arms × 10 games on one model. Needs the pilot to pass.
+- [ ] Experiment 1. Needs the team's agreement on the design and Ryan's go on the cost.
+  - Proposed, not approved: one arm per chain, the same seeds across arms, 3 games per chain, measured with Christos' analysis plan. DeepSeek Flash with 5 chains per arm (60 games, $21 to $42, cap $50), then Sonnet with 3 chains per arm (36 games, about $70, estimated).
 
 ## Deferred
 - A "Run" button on GitHub so nobody installs anything, judgment wording, feedback about other agents, lifting the review mid-chain, half-game scoring, other model families, Inspect Scout export.

@@ -29,7 +29,7 @@ export const MODELS: Record<string, ModelConfig> = {
   // a run never moves between hosts or quantizations. Cost is what OpenRouter
   // bills per call; the prices here are the pinned host's list prices, from
   // openrouter.ai/api/v1/models/<id>/endpoints, checked 2026-11-30.
-  // No effort is set, so each model runs at its default (noted per entry).
+  // Opus has its effort set. The others run at their default (noted per entry).
   'or-sonnet-5-5': {
     provider: 'openrouter',
     wireId: 'anthropic/claude-sonnet-5.5',
@@ -45,7 +45,9 @@ export const MODELS: Record<string, ModelConfig> = {
     hosts: ['anthropic'],
     fidelity: 'summary',
     maxTokens: 16000,
-    // Default effort: high.
+    // Set since 2026-12-07. Before that none was sent: OpenRouter lists high as
+    // the default, Anthropic's own default is medium, and the logs can't tell.
+    effort: 'high',
     price: { input: 4.0, output: 20.0, cacheRead: 0.2, cacheWrite: 5.0 },
   },
   'or-glm-5-3': {

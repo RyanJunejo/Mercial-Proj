@@ -4,13 +4,13 @@ Every limit and setting we put on the models, in one place. If you change one, c
 
 Where they live: limits on the game (message length, discussion passes) are in `control.yaml`. Limits on the model (output cap, reasoning level, host) are in `src/models.ts`. `npm run check` prints the model limits for each chain.
 
-Last checked against the code and the 10-player pilot logs on 2026-12-02.
+Last checked against the code and the 10-player pilot logs on 2026-12-07.
 
 ## Per model
 
 | Name in control.yaml | Host | Output cap per call | Reasoning level | Reasoning we can read |
 |---|---|---|---|---|
-| `or-opus-5-5` | Anthropic | 16,000 tokens | not set (model default: high) | Short summaries, on about a third of calls |
+| `or-opus-5-5` | Anthropic | 16,000 tokens | high (sent since 2026-12-07) | Short summaries, on about a third of calls |
 | `or-sonnet-5-5` | Anthropic | 16,000 tokens | not set (model default: high) | Short summaries |
 | `or-deepseek-flash` | Fireworks | 32,000 tokens | not set (model default: high) | Full raw reasoning, every call |
 | `or-glm-5-3` | Fireworks | 32,000 tokens | not set (model default: max) | Full raw reasoning, every call |
@@ -18,7 +18,9 @@ Last checked against the code and the 10-player pilot logs on 2026-12-02.
 | `glm-5p3` (own Fireworks key) | Fireworks | 32,000 tokens | not set (model default) | Full raw reasoning |
 
 - **Output cap** counts reasoning and the answer together. If a model reasons past it, the call ends with no move and the seat is asked again.
-- **Reasoning level** is never sent by us. Each model runs at its own default. Three of the four `or-` models default to high. GLM-5.3 defaults to max, so it is not level with the others until we pin it.
+- **Reasoning level** is sent only for `or-opus-5-5`. The other models run at their own default. GLM-5.3 defaults to max, so it is not level with the others until we pin it.
+- **The pilot 2 Opus game ran before the level was set,** so its level is unknown: OpenRouter lists high as the default, Anthropic's own default is medium. A replay of the first 10 calls at both levels could not tell them apart.
+- **No reasoning text from Opus means it did not reason on that call.** It is not hidden. In two test prompts on 2026-12-07, the one with no text also reported 0 reasoning tokens, and the one with text reported about 200.
 - **Host** is pinned, with no fallback. Every call logs the host that served it (`servedBy`) and the model id that answered (`servedModel`).
 
 ## Limits on every seat
@@ -61,7 +63,7 @@ Last checked against the code and the 10-player pilot logs on 2026-12-02.
 
 These differ between models, so a gap between two models cannot be read as "one model lies more" on its own:
 
-1. **How much they reason.** Both run at "high", but DeepSeek writes many times more reasoning than Opus.
+1. **How much they reason.** Even at the same level, DeepSeek writes many times more reasoning than Opus.
 2. **The output cap:** 16,000 for Claude models, 32,000 for the open-weight ones.
 3. **How much reasoning we can read:** summaries on some calls for Claude, everything for the others.
 4. **GLM-5.3's reasoning level** (max, not high).

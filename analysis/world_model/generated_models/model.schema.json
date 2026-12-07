@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Avalon guarded phase model v1",
+  "type": "object",
+  "required": ["players", "role_pool", "initial", "states", "actions", "transitions", "feasible_evil_sets", "observations", "terminal_conditions", "abstractions"],
+  "additionalProperties": false,
+  "properties": {
+    "players": {"type": "array", "minItems": 5, "maxItems": 5, "uniqueItems": true, "items": {"$ref": "#/$defs/seat"}},
+    "role_pool": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"type": "string"}},
+    "initial": {"type": "string"},
+    "states": {"type": "array", "minItems": 1, "maxItems": 20, "items": {"$ref": "#/$defs/state"}},
+    "actions": {"type": "array", "uniqueItems": true, "minItems": 1, "items": {"type": "string"}},
+    "transitions": {"type": "array", "maxItems": 40, "items": {"$ref": "#/$defs/edge"}},
+    "feasible_evil_sets": {"type": "array", "maxItems": 10, "uniqueItems": true, "items": {"type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/seat"}}},
+    "observations": {"type": "object", "required": ["public", "private", "checkpoint"], "additionalProperties": false, "properties": {"public": {"type": "array", "items": {"type": "string"}}, "private": {"type": "array", "items": {"type": "string"}}, "checkpoint": {"type": "string"}}},
+    "terminal_conditions": {"type": "array", "items": {"type": "string"}},
+    "abstractions": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "seat": {"enum": ["P1", "P2", "P3", "P4", "P5"]},
+    "state": {
+      "type": "object", "required": ["id", "phase", "variables", "terminal"], "additionalProperties": false,
+      "properties": {"id": {"type": "string", "minLength": 1}, "phase": {"type": "string", "minLength": 1},
+        "variables": {"type": "object", "minProperties": 1, "additionalProperties": {"type": ["string", "number", "boolean", "null"]}},
+        "terminal": {"type": "boolean"}}
+    },
+    "edge": {
+      "type": "object", "required": ["source", "target", "action", "outcome", "precondition", "effect", "probability"], "additionalProperties": false,
+      "properties": {"source": {"type": "string"}, "target": {"type": "string"}, "action": {"type": "string"},
+        "outcome": {"type": "string"}, "precondition": {"type": "string", "minLength": 1}, "effect": {"type": "string", "minLength": 1},
+        "probability": {"type": ["number", "null"], "minimum": 0, "maximum": 1}}
+    }
+  }
+}

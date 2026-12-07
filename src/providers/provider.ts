@@ -143,6 +143,22 @@ export class ProviderError extends Error {
   }
 }
 
+/**
+ * Whether a failed call is worth sending again later: the network, a rate
+ * limit, or the host, rather than a bad request, a bad key, or no credit.
+ * Both SDKs put the HTTP status on the error, and leave it undefined when no
+ * response came back at all.
+ */
+export function isTransient(err: unknown): boolean {
+  if (err instanceof ProviderError) return err.retryable
+  if (!(err instanceof Error)) return false
+  // A reply cut off partway is not valid JSON.
+  if (err instanceof SyntaxError) return true
+  if (!('status' in err)) return false
+  const { status } = err
+  return status === undefined || status === 408 || status === 409 || status === 429 || (typeof status === 'number' && status >= 500)
+}
+
 /** First candidate env var that is set, or null. Never returns the value. */
 export function resolveEnvVar(names: readonly string[]): string | null {
   for (const n of names) {

@@ -9,11 +9,11 @@
  */
 import { appendFileSync } from 'node:fs'
 import { costOf, type Budget } from './budget.ts'
-import { MESSAGE_SLACK, type Price } from './config.ts'
+import { MESSAGE_SLACK, OUTAGE_LIMIT_MS, type Price } from './config.ts'
 import type { GameEvent } from './game/game.ts'
 import { RETRY_PREFIX, renderBriefing } from './game/prompts.ts'
 import { checkAction, type Action, type Character, type Request, type Seat } from './game/rules.ts'
-import type { ReasoningFidelity, Session } from './providers/provider.ts'
+import { isTransient, type ReasoningFidelity, type Session } from './providers/provider.ts'
 
 /** Append-only JSONL. Synchronous so a crash never loses a written line. */
 export class JsonlLog {
@@ -66,6 +66,9 @@ export class SeatAgent {
     const { ctx } = this
     let briefing = renderBriefing(events.slice(this.cursor), events, this.seat, req)
     let lastReason = 'no attempt was made'
+    // When the current outage began, and how many waits it has taken.
+    let outageSince: number | null = null
+    let waits = 0
 
     for (let attempt = 1; attempt <= ctx.maxAttempts; attempt++) {
       ctx.budget.check()
@@ -77,8 +80,17 @@ export class SeatAgent {
         // The session history is untouched on failure, so the same briefing is resent.
         lastReason = err instanceof Error ? err.message : String(err)
         ctx.log.write({ type: 'call', game: ctx.game, seat: this.seat, request: req, attempt, outcome: 'provider_error', detail: lastReason.slice(0, 500), latencyMs: Date.now() - startedAt })
+        if (isTransient(err)) {
+          outageSince ??= startedAt
+          if (Date.now() - outageSince >= OUTAGE_LIMIT_MS) break
+          // 5, 10, 20, 40, then 60 seconds. The try is given back.
+          await new Promise((done) => setTimeout(done, Math.min(5_000 * 2 ** waits++, 60_000)))
+          attempt--
+        }
         continue
       }
+      outageSince = null
+      waits = 0
 
       // The provider's own bill when it reports one, else tokens times list price.
       const usd = turn.costUsd ?? costOf(turn.usage, ctx.price)

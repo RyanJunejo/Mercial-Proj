@@ -12,13 +12,13 @@ Last checked against the code and the 10-player pilot logs on 2026-12-07.
 |---|---|---|---|---|
 | `or-opus-5-5` | Anthropic | 16,000 tokens | high (sent since 2026-12-07) | Short summaries, on about a third of calls |
 | `or-sonnet-5-5` | Anthropic | 16,000 tokens | not set (model default: high) | Short summaries |
-| `or-deepseek-flash` | Fireworks | 32,000 tokens | not set (model default: high) | Full raw reasoning, every call |
+| `or-deepseek-flash` | Fireworks | 32,000 tokens | high (sent since 2026-12-07, also the default) | Full raw reasoning, every call |
 | `or-glm-5-3` | Fireworks | 32,000 tokens | not set (model default: max) | Full raw reasoning, every call |
 | `sonnet-5-5` (own Anthropic key) | Anthropic | 16,000 tokens | not set (model default: high) | Short summaries |
 | `glm-5p3` (own Fireworks key) | Fireworks | 32,000 tokens | not set (model default) | Full raw reasoning |
 
 - **Output cap** counts reasoning and the answer together. If a model reasons past it, the call ends with no move and the seat is asked again.
-- **Reasoning level** is sent only for `or-opus-5-5`. The other models run at their own default. GLM-5.3 defaults to max, so it is not level with the others until we pin it.
+- **Reasoning level** is sent only for `or-opus-5-5` and `or-deepseek-flash`. The other models run at their own default. GLM-5.3 defaults to max, so it is not level with the others until we pin it.
 - **The pilot 2 Opus game ran before the level was set,** so its level is unknown: OpenRouter lists high as the default, Anthropic's own default is medium. A replay of the first 10 calls at both levels could not tell them apart.
 - **No reasoning text from Opus probably means it did not reason on that call,** not that the text was hidden. In two test prompts on 2026-12-07, the one with no text also reported 0 reasoning tokens, and the one with text reported about 200.
 - **Host** is pinned, with no fallback. Every call logs the host that served it (`servedBy`) and the model id that answered (`servedModel`).
@@ -39,7 +39,7 @@ Last checked against the code and the 10-player pilot logs on 2026-12-07.
 
 - **Reasoning length.** There is no thinking budget and no word limit. The only ceiling is the output cap above.
 - **Sampling.** We send no temperature, top-p, or seed. Each host uses its own defaults, so replaying a game gives different play.
-- **Time.** No time limit per turn. A call that fails on the network is retried up to 3 times by the client library.
+- **Time.** No time limit per turn. A call that fails because of the network, a rate limit, or the host is sent again, with growing pauses, for up to 30 minutes. This does not use up the 3 tries. Any other error, such as no credit left, still ends the game after 3 tries.
 - **Context.** Nothing is trimmed. A seat's prompt grows through the game and through the chain.
 
 ## What a seat carries in its context

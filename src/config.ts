@@ -20,6 +20,13 @@ export const OUT_DIR = 'runs'
 /** Tries per wake before the game is aborted. Never a made-up move. */
 export const MAX_ATTEMPTS = 3
 /**
+ * How long one seat waits out an outage (network, rate limit, host down)
+ * before the game is aborted. These waits do not use up the tries above: an
+ * outage is not the model's mistake, and a chain cannot be resumed, so a short
+ * one must not end hours of games.
+ */
+export const OUTAGE_LIMIT_MS = 30 * 60_000
+/**
  * How far over the stated message limit a seat may go before the message is
  * rejected. Models cannot count characters exactly: GLM-5.3 wrote 1001 to
  * 1100 characters against a stated 1000 on a quarter of its turns, and three

@@ -134,8 +134,12 @@ class CompatSession implements Session {
       { signal },
     )
 
-    const choice = response.choices[0]
-    if (!choice) throw new ProviderError(this.endpoint.id, 'response had no choices', true)
+    // OpenRouter can answer 200 with an error in place of the choices, or end a
+    // reply with finish_reason "error" when the host fails partway. Neither is
+    // the model's turn, so neither goes into the history.
+    const choice = response.choices?.[0]
+    if (!choice) throw new ProviderError(this.endpoint.id, `response had no choices: ${JSON.stringify(response).slice(0, 300)}`, true)
+    if ((choice.finish_reason as string) === 'error') throw new ProviderError(this.endpoint.id, 'the host failed partway through its reply', true)
     const message = choice.message
     // Committed only on success, so a failed call can be retried cleanly.
     this.messages.push(...turn, message)

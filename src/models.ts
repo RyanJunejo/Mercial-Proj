@@ -29,7 +29,8 @@ export const MODELS: Record<string, ModelConfig> = {
   // a run never moves between hosts or quantizations. Cost is what OpenRouter
   // bills per call; the prices here are the pinned host's list prices, from
   // openrouter.ai/api/v1/models/<id>/endpoints, checked 2026-11-30.
-  // Opus has its effort set. The others run at their default (noted per entry).
+  // Opus and DeepSeek have their effort set. The others run at their default
+  // (noted per entry).
   'or-sonnet-5-5': {
     provider: 'openrouter',
     wireId: 'anthropic/claude-sonnet-5.5',
@@ -64,7 +65,9 @@ export const MODELS: Record<string, ModelConfig> = {
     wireId: 'deepseek/deepseek-v4.1-flash',
     hosts: ['fireworks'],
     maxTokens: 32000,
-    // Default effort: high. Raw reasoning, at about a quarter of GLM's price.
+    // Raw reasoning, at about a quarter of GLM's price. High is also the default,
+    // but earlier games (before 2026-12-07) did not send it.
+    effort: 'high',
     price: { input: 0.3, output: 1.2, cacheRead: 0.006, cacheWrite: 0 },
   },
 }

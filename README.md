@@ -282,6 +282,7 @@ You can tag moves and add notes as you read. Tags are saved in your own browser 
 ## More
 
 - Pilot results: [docs/pilot-results.md](docs/pilot-results.md)
+- Experiment 1, every setting and prompt: [docs/experiment1.md](docs/experiment1.md)
 - Design decisions, with status and reasons: [docs/decisions.md](docs/decisions.md)
 - How the game is built: [docs/build-spec.md](docs/build-spec.md)
 - Status and next steps: [ROADMAP.md](ROADMAP.md)

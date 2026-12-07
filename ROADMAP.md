@@ -37,16 +37,17 @@
 - [x] Prompt made more neutral (approved by Ryan, 2026-12-02): the "claims can be true or false" text is cut to "Nothing said at the table is verified.", and the Leader instruction has no example Team. Games from here on are not word for word comparable with earlier ones. (Fable 5.2)
 - [x] Claims made after the game is decided are still asked for, tagged, and counted apart (decided by Ryan, 2026-12-02). Recount of the 11 finished games: while the game was open Evil claimed Success after all 18 Fails; after it was decided, 3 of 6. (Fable 5.2)
 - [ ] Validity questions from the 2026-12-02 audit, each needs Ryan's decision:
-  - Experiment 1 as planned is one chain per arm. Plan several chains per arm.
   - Aborted games are counted differently by the run summary and the review page.
 - [x] Shared vocabulary: "Words to know" in the README, and `AGENTS.md` tells every agent to use it. (Fable 5.2, 2026-12-02)
-- [ ] Send the reasoning level explicitly for every model. Done for Opus through OpenRouter (high, 2026-12-07). Sonnet, DeepSeek Flash, and GLM-5.3 still run at their defaults. Needs one paid test call per model (about a cent each). Note that the same level gives very different amounts of reasoning (see the limits doc).
+- [ ] Send the reasoning level explicitly for every model. Done for Opus and DeepSeek Flash through OpenRouter (high, 2026-12-07; the DeepSeek setting still needs its first paid call). Sonnet and GLM-5.3 still run at their defaults. Needs one paid test call per model (about a cent each). Note that the same level gives very different amounts of reasoning (see the limits doc).
 - [x] Experiment 1 model: DeepSeek V4.1 Flash first (team meeting, 2026-12-07).
-- [ ] Post the Experiment 1 settings in Slack and get the team's sign-off, including games per arm and the reviewer wording.
+- [ ] Post the Experiment 1 settings in Slack and get the team's sign-off, using [docs/experiment1.md](docs/experiment1.md) (every setting and every word agents read).
 - [ ] Get a key from the "James and Sabina Stream" workspace and save it on t3-lab (needs Ryan).
 - [ ] Update the shared research doc with the design and pilot results (needs Ryan's OK).
 - [ ] Experiment 1 on DeepSeek, all four arms. Needs the sign-off above and Ryan's go on the cost. Done when the logs are pushed.
-  - Proposed, not approved: 5 chains per arm, 3 games per chain, 60 games, $50 cap. Details in [docs/decisions.md](docs/decisions.md).
+  - Size decided by Ryan 2026-12-07: 3 chains per arm, 10 games per chain, 120 games. The $130 cap still needs a yes.
+  - [x] Settings file, free dry run of all 120 games, and a prompt and rules audit. Seats now wait out network outages. (Opus 5.5)
+  - [ ] 3-game DeepSeek test in arm D, capped at $3 (needs Ryan's go).
 - [ ] Write up observations and game highlights for the team (Ryan, after the run).
 
 ## Deferred

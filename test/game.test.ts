@@ -149,6 +149,7 @@ describe('memory of earlier games', () => {
       passes: 2,
       reviewerLine: null,
       scorecard: true,
+      feedback: false,
       seat: 'P4',
       deal: dealGame('pilot-1#game2', 5),
       gameIndex: 1,

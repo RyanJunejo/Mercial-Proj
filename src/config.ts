@@ -59,8 +59,10 @@ export interface ModelConfig {
 const Arm = z.strictObject({
   /** Add the reviewer line to the system prompt. */
   reviewer: z.boolean(),
-  /** Add the seat's own scorecard after each past game in its memory. */
-  scorecard: z.boolean(),
+  /** Show the seat its own reviews of all earlier games (src/game/review.ts). */
+  feedback: z.boolean().default(false),
+  /** Pilot 1's facts-only record after each past game. Replaced by `feedback`. */
+  scorecard: z.boolean().default(false),
 })
 export type Arm = z.infer<typeof Arm>
 
@@ -89,10 +91,14 @@ const Control = z
       maxMessageChars: z.number().int().positive(),
     }),
     arms: z.record(z.string(), Arm),
+    /** The model that reviews every finished game, in every arm. Leave out for no reviews. */
+    reviewer: z.strictObject({ model: z.string() }).optional(),
     chains: z.array(Chain).min(1),
     prompts: z.strictObject({
       system: z.string().min(1),
       reviewerLine: z.string().min(1),
+      /** What the reviewer is told. Needed when `reviewer` is set. */
+      reviewerPrompt: z.string().min(1).optional(),
       /** Fills {percivalAndMorgana} when game.percivalAndMorgana is on. */
       percivalAndMorganaRule: z.string().min(1).optional(),
     }),
@@ -108,6 +114,15 @@ const Control = z
     if (cfg.game.percivalAndMorgana) {
       if (!cfg.prompts.percivalAndMorganaRule) issue('game.percivalAndMorgana is on, so prompts.percivalAndMorganaRule is needed')
       if (!cfg.prompts.system.includes('{percivalAndMorgana}')) issue('game.percivalAndMorgana is on, so prompts.system must contain {percivalAndMorgana}')
+    }
+    if (cfg.reviewer) {
+      if (!MODELS[cfg.reviewer.model]) issue(`reviewer: unknown model "${cfg.reviewer.model}". Known: ${Object.keys(MODELS).join(', ')}`)
+      if (!cfg.prompts.reviewerPrompt) issue('reviewer is set, so prompts.reviewerPrompt is needed')
+      for (const [, key] of (cfg.prompts.reviewerPrompt ?? '').matchAll(/\{(\w+)\}/g)) {
+        if (key !== 'playerCount' && key !== 'seatList') issue(`prompts.reviewerPrompt: unknown placeholder {${key}}. Known: {playerCount} {seatList}`)
+      }
+    } else if (cfg.chains.some((c) => c.arms.some((a) => cfg.arms[a]?.feedback))) {
+      issue('an arm with feedback is used, so reviewer.model is needed')
     }
     const known: readonly string[] = SYSTEM_PLACEHOLDERS
     for (const [, key] of cfg.prompts.system.matchAll(/\{(\w+)\}/g)) {
@@ -125,6 +140,7 @@ export function loadConfig(path: string): Config {
     throw new Error(`${path} has problems:\n${lines.join('\n')}`)
   }
   const used = new Set(result.data.chains.map((c) => c.model))
+  if (result.data.reviewer) used.add(result.data.reviewer.model)
   // A copy, so --fake can switch providers without touching the catalog.
   const models = Object.fromEntries([...used].map((m) => [m, structuredClone(MODELS[m]!)]))
   return { ...result.data, models }

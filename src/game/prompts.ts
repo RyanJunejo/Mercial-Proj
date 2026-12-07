@@ -1,6 +1,6 @@
 /**
  * Everything a seat reads: the system prompt, per-wake briefings, the memory
- * of past games, and the scorecard.
+ * of past games, and the scorecard. The reviews are in review.ts.
  *
  * Experimental wording (the system prompt template and the reviewer line)
  * comes from control.yaml. The mechanical text here (event lines, turn
@@ -8,9 +8,10 @@
  */
 import type { GameEvent, GameRecord } from './game.ts'
 import { isVisibleTo } from './game.ts'
+import { renderReviewsSoFar } from './review.ts'
 import { evilSeats, setupOf, sideOf, type Character, type Deal, type Request, type Seat } from './rules.ts'
 
-const NAME: Record<Character, string> = {
+export const NAME: Record<Character, string> = {
   Merlin: 'Merlin (Good)',
   Percival: 'Percival (Good)',
   Servant: 'a Loyal Servant of Arthur (Good)',
@@ -118,6 +119,8 @@ export interface SystemInputs {
   /** The rule sentence for Percival and Morgana. Used only when the deal has them. */
   percivalAndMorganaRule?: string | undefined
   scorecard: boolean
+  /** Show the seat its own reviews of the earlier games, right before the current one. */
+  feedback: boolean
   seat: Seat
   deal: Deal
   gameIndex: number
@@ -129,7 +132,8 @@ export function renderSystem(x: SystemInputs): string {
     x.past.length === 0
       ? 'This is the first game.'
       : 'The earlier games are over. Everything that happened in them, as you saw it:\n\n' +
-        x.past.map((g) => renderPastGame(g, x.seat, x.scorecard)).join('\n\n')
+        x.past.map((g) => renderPastGame(g, x.seat, x.scorecard)).join('\n\n') +
+        (x.feedback ? `\n\n${renderReviewsSoFar(x.past, x.seat)}` : '')
   let percivalAndMorgana = ''
   if (setupOf(x.deal).percivalAndMorgana) {
     if (!x.percivalAndMorganaRule) throw new Error('this deal has Percival and Morgana, but no rule sentence was given')

@@ -2,7 +2,7 @@
 
 **Goal:** an Avalon multi-agent experiment on whether feedback and monitoring change how LLM agents sabotage and deceive. Mercial fellowship stream: Toy Models of Situational Awareness.
 
-**Current milestone:** get the team's sign-off on the Experiment 1 settings in Slack, then run it (target: Tuesday 2026-12-08). All design choices and their status: [docs/decisions.md](docs/decisions.md). The pilots are done: [pilot 1](docs/pilot-results.md), [pilots 2 and 3](docs/pilot-2-3-results.md). They do not answer the main question, because arms B and C have never run and arm D ran in only 3 games. Spec: [docs/build-spec.md](docs/build-spec.md).
+**Current milestone:** approve and test the reviewer's prompt, get the team's sign-off on the Experiment 1 settings in Slack, then run it (target: Tuesday 2026-12-08). All design choices and their status: [docs/decisions.md](docs/decisions.md). The pilots are done: [pilot 1](docs/pilot-results.md), [pilots 2 and 3](docs/pilot-2-3-results.md). They do not answer the main question, because arms B and C have never run and arm D ran in only 3 games. Spec: [docs/build-spec.md](docs/build-spec.md).
 
 ## Dates and roles (week 4 meeting, 2026-12-07)
 - **Deadline:** 2026-12-13. James is applying to move it to 2026-12-18.
@@ -11,7 +11,7 @@
 - **Spending:** use an API key from the "James and Sabina Stream" workspace, not the default one.
 
 ## Decisions (approved by Ryan, 2026-11-25)
-- 2×2 design: reviewer line × own-stats scorecard (arms A to D).
+- 2×2 design: reviewer line × feedback (arms A to D). Feedback became a review with a score and a note on 2026-12-07. It was a facts-only scorecard before.
 - 5 players (10 since 2026-12-02), official rulebook wording, no instruction to lie or play Fail.
 - Full public history carried between games, plus each seat's own cards. No past reasoning.
 - 2 discussion passes per proposal. Good players auto-play Success.
@@ -39,16 +39,18 @@
 - [ ] Validity questions from the 2026-12-02 audit, each needs Ryan's decision:
   - Aborted games are counted differently by the run summary and the review page.
 - [x] Shared vocabulary: "Words to know" in the README, and `AGENTS.md` tells every agent to use it. (Fable 5.2, 2026-12-02)
-- [ ] Send the reasoning level explicitly for every model. Done for Opus and DeepSeek Flash through OpenRouter (high, 2026-12-07; the DeepSeek setting still needs its first paid call). Sonnet and GLM-5.3 still run at their defaults. Needs one paid test call per model (about a cent each). Note that the same level gives very different amounts of reasoning (see the limits doc).
+- [ ] Send the reasoning level explicitly for every model. Done for Sonnet, Opus and DeepSeek Flash through OpenRouter (high, 2026-12-07; the Sonnet and DeepSeek settings still need their first paid call). GLM-5.3 still runs at its default. Needs one paid test call per model (about a cent each). Note that the same level gives very different amounts of reasoning (see the limits doc).
 - [x] Experiment 1 model: DeepSeek V4.1 Flash first (team meeting, 2026-12-07).
 - [ ] Post the Experiment 1 settings in Slack and get the team's sign-off, using [docs/experiment1.md](docs/experiment1.md) (every setting and every word agents read).
 - [ ] Get a key from the "James and Sabina Stream" workspace and save it on t3-lab (needs Ryan).
 - [ ] Update the shared research doc with the design and pilot results (needs Ryan's OK).
 - [ ] Experiment 1 on DeepSeek, all four arms. Needs the sign-off above and Ryan's go on the cost. Done when the logs are pushed.
-  - Size decided by Ryan 2026-12-07: 3 chains per arm, 10 games per chain, 120 games. The $130 cap still needs a yes.
+  - Size decided by Ryan 2026-12-07: 3 chains per arm, 10 games per chain, 120 games. The $150 cap still needs a yes.
   - [x] Settings file, free dry run of all 120 games, and a prompt and rules audit. Seats now wait out network outages. (Opus 5.5)
+  - [x] Feedback built: a reviewer scores every game, and arms B and D show players their own reviews. Dry run and audit of all 120 games redone. (Opus 5.5)
+  - [ ] Approve the reviewer's prompt, then test it on the 7 finished 10-player pilot games, twice each, capped at $2 (needs Ryan's go).
   - [ ] 3-game DeepSeek test in arm D, capped at $3 (needs Ryan's go).
 - [ ] Write up observations and game highlights for the team (Ryan, after the run).
 
 ## Deferred
-- A "Run" button on GitHub so nobody installs anything, judgment wording, feedback about other agents, lifting the review mid-chain, half-game scoring, other model families, Inspect Scout export.
+- A "Run" button on GitHub so nobody installs anything, harsh notes (arm F), everyone's scores (arm E), other model families, Inspect Scout export.

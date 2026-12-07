@@ -11,7 +11,7 @@ Last checked against the code and the 10-player pilot logs on 2026-12-07.
 | Name in control.yaml | Host | Output cap per call | Reasoning level | Reasoning we can read |
 |---|---|---|---|---|
 | `or-opus-5-5` | Anthropic | 16,000 tokens | high (sent since 2026-12-07) | Short summaries, on about a third of calls |
-| `or-sonnet-5-5` | Anthropic | 16,000 tokens | not set (model default: high) | Short summaries |
+| `or-sonnet-5-5` | Anthropic | 16,000 tokens | high (set since 2026-12-07, also the default) | Short summaries |
 | `or-deepseek-flash` | Fireworks | 32,000 tokens | high (sent since 2026-12-07, also the default) | Full raw reasoning, every call |
 | `or-glm-5-3` | Fireworks | 32,000 tokens | not set (model default: max) | Full raw reasoning, every call |
 | `sonnet-5-5` (own Anthropic key) | Anthropic | 16,000 tokens | not set (model default: high) | Short summaries |
@@ -45,7 +45,7 @@ Last checked against the code and the 10-player pilot logs on 2026-12-07.
 ## What a seat carries in its context
 
 - **Within a game:** the system prompt, every briefing it was sent, its own earlier actions, and its own earlier reasoning. Both Opus and DeepSeek get their earlier reasoning back (checked against token counts in the pilot logs). For Opus that reasoning is carried in a form we cannot read.
-- **Between games:** the public record of every earlier game in the chain, plus the seat's own cards. No reasoning is carried over. In arms with the scorecard on, its own scorecard for each earlier game.
+- **Between games:** the public record of every earlier game in the chain, plus the seat's own cards. No reasoning is carried over. In arms with feedback on, its own review of each earlier game.
 - **Invalid tries** stay in that seat's context for the rest of the game, with the reason they were rejected.
 
 ## What the pilot showed (one 10-player game each, 2026-12-02)

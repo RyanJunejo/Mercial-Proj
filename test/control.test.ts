@@ -53,6 +53,7 @@ describe('player counts', () => {
       passes: 2,
       reviewerLine: null,
       scorecard: false,
+      feedback: false,
       seat: 'P1',
       deal,
       gameIndex: 0,
@@ -96,7 +97,7 @@ describe('Percival and Morgana', () => {
 
   it('appear in the system prompt only when switched on', () => {
     const cfg = loadConfig('controls/pilot3-percival.yaml')
-    const base = { template: cfg.prompts.system, passes: 2, reviewerLine: null, scorecard: false, seat: 'P1' as const, gameIndex: 0, past: [] }
+    const base = { template: cfg.prompts.system, passes: 2, reviewerLine: null, scorecard: false, feedback: false, seat: 'P1' as const, gameIndex: 0, past: [] }
     const on = renderSystem({ ...base, percivalAndMorganaRule: cfg.prompts.percivalAndMorganaRule, deal: dealGame('pm#game1', 10, true) })
     expect(on).toContain('6 Good players (Merlin, Percival and four Loyal Servants of Arthur) and 4 Evil players (the Assassin, Morgana and two other Minions of Mordred)')
     expect(on).toContain('Merlin knows who the Minions of Mordred are. Percival knows which two players are Merlin and Morgana, but not which of them is which. Morgana is one of the Minions of Mordred. The Loyal Servants')

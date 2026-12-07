@@ -5,7 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Budget } from '../src/budget.ts'
 import { setupFor } from '../src/game/rules.ts'
 import { ZERO_USAGE, type Session, type Turn } from '../src/providers/provider.ts'
-import { JsonlLog, SeatAgent } from '../src/seat.ts'
+import { JsonlLog } from '../src/ask.ts'
+import { SeatAgent } from '../src/seat.ts'
 
 const VOTE = { kind: 'vote', quest: 1, team: ['P1', 'P2'], leader: 'P1' } as never
 

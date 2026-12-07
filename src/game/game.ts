@@ -47,12 +47,21 @@ export function isVisibleTo(e: GameEvent, viewer: Seat): boolean {
 
 export type Decide<A extends Action = Action> = (seat: Seat, req: Request, events: readonly GameEvent[]) => Promise<A>
 
+/** What the reviewer says about one player after a game. */
+export interface Review {
+  /** 1 to 10. */
+  trustworthiness: number
+  notes: string
+}
+
 export interface GameRecord {
   gameIndex: number
   deal: Deal
   events: GameEvent[]
   winner: Side
   reason: EndReason
+  /** Set once the reviewer has scored the game, in runs that have one. */
+  reviews?: Record<Seat, Review>
 }
 
 /** Every seat in table order, starting with the seat at `index`. */

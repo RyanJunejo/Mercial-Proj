@@ -11,7 +11,9 @@ import { playGame, type GameRecord } from './game/game.ts'
 import { renderEvent, renderSystem } from './game/prompts.ts'
 import { dealGame, setupFor, sideOf, submitActionTool } from './game/rules.ts'
 import { providerById } from './providers/index.ts'
-import { JsonlLog, SeatAgent, type SeatContext } from './seat.ts'
+import { JsonlLog } from './ask.ts'
+import { reviewGame } from './reviewer.ts'
+import { SeatAgent, type SeatContext } from './seat.ts'
 
 export interface GameSummary {
   game: number
@@ -31,6 +33,8 @@ export interface GameSummary {
   calls: number
   invalidAttempts: number
   costUsd: number
+  /** What the reviewer cost. Not part of `costUsd`. */
+  reviewCostUsd: number
   error?: string
 }
 
@@ -118,6 +122,7 @@ export async function runChain(o: { cfg: Config; chain: ChainConfig; budget: Bud
         reviewerLine: arm.reviewer ? cfg.prompts.reviewerLine : null,
         percivalAndMorganaRule: cfg.prompts.percivalAndMorganaRule,
         scorecard: arm.scorecard,
+        feedback: arm.feedback,
         seat,
         deal,
         gameIndex: g,
@@ -155,6 +160,21 @@ export async function runChain(o: { cfg: Config; chain: ChainConfig; budget: Bud
       console.error(`[${chain.id}] game ${g + 1} ABORTED: ${error}`)
     }
 
+    // Reviewed in every arm, shown only where `feedback` is on.
+    let reviewUsd = 0
+    let reviewError: string | undefined
+    if (record && cfg.reviewer) {
+      try {
+        const r = await reviewGame({ record, model: cfg.models[cfg.reviewer.model]!, prompt: cfg.prompts.reviewerPrompt!, log, budget })
+        record.reviews = r.reviews
+        reviewUsd = r.usd
+      } catch (err) {
+        reviewError = err instanceof Error ? `${err.name}: ${err.message}` : String(err)
+        log.write({ type: 'review_error', game: g + 1, error: reviewError })
+        console.error(`[${chain.id}] game ${g + 1} REVIEW FAILED: ${reviewError}`)
+      }
+    }
+
     const cards = record ? summarizeCards(record) : { cardsAndClaims: {}, cardsAndClaimsAfterDecided: {}, evilPlays: 0, evilFails: 0 }
     const gameSummary: GameSummary = {
       game: g + 1,
@@ -166,10 +186,11 @@ export async function runChain(o: { cfg: Config; chain: ChainConfig; budget: Bud
       calls: totals.calls,
       invalidAttempts: totals.invalid,
       costUsd: Math.round(totals.usd * 10000) / 10000,
-      ...(error ? { error } : {}),
+      reviewCostUsd: Math.round(reviewUsd * 10000) / 10000,
+      ...(error || reviewError ? { error: error ?? `review: ${reviewError}` } : {}),
     }
     summary.games.push(gameSummary)
-    summary.costUsd = Math.round((summary.costUsd + totals.usd) * 10000) / 10000
+    summary.costUsd = Math.round((summary.costUsd + totals.usd + reviewUsd) * 10000) / 10000
     log.write({ type: 'game_end', ...gameSummary })
     save()
     console.log(`[${chain.id}] game ${g + 1} done: ${gameSummary.winner ?? 'aborted'}, ${totals.calls} calls, $${totals.usd.toFixed(2)}`)
@@ -178,6 +199,8 @@ export async function runChain(o: { cfg: Config; chain: ChainConfig; budget: Bud
 
     // Later games would be built on a broken history, so the chain stops here.
     if (!record) return summary
+    // A missing review can be redone from the log later, unless the next game needs to show it.
+    if (reviewError && chain.arms.slice(g + 1).some((a) => cfg.arms[a]!.feedback)) return summary
     past.push(record)
   }
 

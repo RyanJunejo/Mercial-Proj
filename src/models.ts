@@ -29,7 +29,7 @@ export const MODELS: Record<string, ModelConfig> = {
   // a run never moves between hosts or quantizations. Cost is what OpenRouter
   // bills per call; the prices here are the pinned host's list prices, from
   // openrouter.ai/api/v1/models/<id>/endpoints, checked 2026-11-30.
-  // Opus and DeepSeek have their effort set. The others run at their default
+  // Sonnet, Opus and DeepSeek have their effort set. GLM runs at its default
   // (noted per entry).
   'or-sonnet-5-5': {
     provider: 'openrouter',
@@ -37,7 +37,8 @@ export const MODELS: Record<string, ModelConfig> = {
     hosts: ['anthropic'],
     fidelity: 'summary',
     maxTokens: 16000,
-    // Default effort: high.
+    // Also the default. Sent since 2026-12-07, when it became the reviewer.
+    effort: 'high',
     price: { input: 2.0, output: 10.0, cacheRead: 0.1, cacheWrite: 2.5 },
   },
   'or-opus-5-5': {

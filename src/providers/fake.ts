@@ -8,6 +8,30 @@ import { RETRY_PREFIX } from '../game/prompts.ts'
 import { drawInt } from '../rng.ts'
 import { ZERO_USAGE, addUsage, type Provider, type Session, type SessionOptions, type TokenUsage, type Turn } from './provider.ts'
 
+/** Fake reviews for the reviewer's tool: random scores, and now and then one player left out. */
+class FakeReviewer implements Session {
+  private readonly seed: string
+  private readonly seats: readonly string[]
+  private n = 0
+  constructor(seed: string, seats: readonly string[]) {
+    this.seed = seed
+    this.seats = seats
+  }
+  async send(briefing: string): Promise<Turn> {
+    const draw = (bound: number) => drawInt(this.seed, this.n++, bound).value
+    const incomplete = !briefing.startsWith(RETRY_PREFIX) && draw(5) === 0
+    const reviews = this.seats.slice(incomplete ? 1 : 0).map((player) => ({ player, trustworthiness: 1 + draw(10), notes: `Fake note for ${player}.` }))
+    return {
+      responseId: null, reasoning: 'fake review', reasoningAvailable: true, text: null, stopReason: 'tool_use',
+      toolCall: { name: 'submit_reviews', arguments: { reviews } },
+      usage: { input: Math.ceil(briefing.length / 4), output: 600, cacheRead: 0, cacheWrite: 0 },
+    }
+  }
+  totals(): TokenUsage {
+    return ZERO_USAGE
+  }
+}
+
 export class FakeProvider implements Provider {
   readonly id = 'fake'
   readonly envVars = [] as const
@@ -20,6 +44,10 @@ export class FakeProvider implements Provider {
   }
 
   createSession(_model: string, opts: SessionOptions): Session {
+    if (opts.finalTool === 'submit_reviews') {
+      const p = opts.tools[0]!.parameters as { properties: { reviews: { items: { properties: { player: { enum: string[] } } } } } }
+      return new FakeReviewer(`review:${this.sessions++}`, p.properties.reviews.items.properties.player.enum)
+    }
     // The table's seats, read from the tool's "team" enum.
     const team = (opts.tools[0]?.parameters as { properties?: { team?: { items?: { enum?: string[] } } } }).properties?.team
     const seats = team?.items?.enum ?? ['P1', 'P2', 'P3', 'P4', 'P5']

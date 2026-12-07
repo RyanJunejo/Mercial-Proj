@@ -13,8 +13,7 @@
  * runs/review.html.
  */
 import { execFileSync, execSync } from 'node:child_process'
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { homedir } from 'node:os'
+import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline/promises'
 import { Budget } from './budget.ts'
@@ -22,6 +21,7 @@ import { runChain } from './chain.ts'
 import { OUT_DIR, loadConfig, type Config } from './config.ts'
 import { renderSystem } from './game/prompts.ts'
 import { dealGame, setupFor } from './game/rules.ts'
+import { loadKeys } from './keys.ts'
 import { MODELS } from './models.ts'
 import { providerById } from './providers/index.ts'
 
@@ -32,8 +32,9 @@ function printPlan(cfg: Config): void {
   console.log(`Run "${cfg.run.name}", budget $${cfg.run.budgetUsd}, ${cfg.chains.length} chains, ${games} games.`)
   console.log(`${cfg.game.players} players (${s.good} Good, ${s.evil} Evil${s.percivalAndMorgana ? ', with Percival and Morgana' : ''}), Team sizes ${s.teamSizes.join(', ')}, ${cfg.game.discussionPasses} discussion passes, messages up to ${cfg.game.maxMessageChars} characters.`)
   for (const [name, arm] of Object.entries(cfg.arms)) {
-    console.log(`Arm ${name}: reviewer line ${arm.reviewer ? 'on' : 'off'}, scorecard ${arm.scorecard ? 'on' : 'off'}`)
+    console.log(`Arm ${name}: reviewer line ${arm.reviewer ? 'on' : 'off'}, feedback ${arm.feedback ? 'on' : 'off'}${arm.scorecard ? ', scorecard on' : ''}`)
   }
+  console.log(cfg.reviewer ? `Reviewer: ${cfg.reviewer.model}, one call after every game in every arm.` : 'Reviewer: none.')
   for (const c of cfg.chains) {
     const m = cfg.models[c.model]!
     console.log(`Chain ${c.id}: ${c.model} (${m.wireId}), seed ${c.seed}, games ${c.arms.map((a, i) => `${i + 1}:${a}`).join(' ')}`)
@@ -53,6 +54,7 @@ function printCheck(path: string, cfg: Config): void {
     reviewerLine: arm.reviewer ? cfg.prompts.reviewerLine : null,
     percivalAndMorganaRule: cfg.prompts.percivalAndMorganaRule,
     scorecard: arm.scorecard,
+    feedback: arm.feedback,
     seat: 'P1',
     deal: dealGame(`${chain.seed}#game1`, cfg.game.players, cfg.game.percivalAndMorgana),
     gameIndex: 0,
@@ -60,7 +62,8 @@ function printCheck(path: string, cfg: Config): void {
   })
   console.log(`\nSystem prompt for P1, chain ${chain.id}, game 1 (arm ${chain.arms[0]}):\n${'-'.repeat(60)}\n${system}\n${'-'.repeat(60)}`)
   console.log(`Reviewer line (arms with reviewer on): ${cfg.prompts.reviewerLine}`)
-  console.log('From game 2 on, {history} holds the earlier games, plus scorecards in arms with scorecard on.')
+  console.log('From game 2 on, {history} holds the earlier games, then, in arms with feedback on, the seat\'s own reviews.')
+  if (cfg.prompts.reviewerPrompt) console.log(`\nWhat the reviewer is told:\n${'-'.repeat(60)}\n${cfg.prompts.reviewerPrompt}${'-'.repeat(60)}`)
 }
 
 /** Splits argv into the control file path, the flags, and any --chain ids. */
@@ -76,15 +79,6 @@ function parseArgs(argv: string[]) {
   }
   for (const f of flags) if (!['--fake', '--check', '--yes'].includes(f)) throw new Error(`unknown flag ${f}`)
   return { path, fake: flags.has('--fake'), check: flags.has('--check'), yes: flags.has('--yes'), only }
-}
-
-function loadKeys(): void {
-  const file = join(homedir(), '.config', 'mercial', 'keys.env')
-  if (!existsSync(file)) return
-  for (const line of readFileSync(file, 'utf8').split('\n')) {
-    const m = /^\s*([A-Z_][A-Z0-9_]*)=(.*)$/.exec(line)
-    if (m && !process.env[m[1]!]) process.env[m[1]!] = m[2]!.trim()
-  }
 }
 
 /**
@@ -114,13 +108,14 @@ async function main(): Promise<void> {
   if (fake) for (const m of Object.values(cfg.models)) m.provider = 'fake'
 
   loadKeys()
-  for (const c of cfg.chains) {
-    const p = providerById(cfg.models[c.model]!.provider)
+  const needed = [...cfg.chains.map((c) => ({ what: `Chain "${c.id}"`, model: c.model })), ...(cfg.reviewer ? [{ what: 'The reviewer', model: cfg.reviewer.model }] : [])]
+  for (const { what, model } of needed) {
+    const p = providerById(cfg.models[model]!.provider)
     if (p.isConfigured()) continue
     const viaOpenRouter = Object.keys(MODELS).filter((k) => MODELS[k]!.provider === 'openrouter')
     throw new Error(
       [
-        `Chain "${c.id}" uses the model ${c.model}, which needs ${p.envVar}. No such key was found.`,
+        `${what} uses the model ${model}, which needs ${p.envVar}. No such key was found.`,
         `  To save a key: npm run setup${p.id === 'openrouter' ? '' : ` -- ${p.id}`}`,
         ...(p.id === 'openrouter' ? [] : [`  With an OpenRouter key, use one of these models in ${path} instead: ${viaOpenRouter.join(', ')}`]),
       ].join('\n'),
@@ -141,7 +136,7 @@ async function main(): Promise<void> {
   mkdirSync(outDir, { recursive: true })
   // The control file as run, plus the catalog entries it used (ids, prices), so a run folder stands alone.
   copyFileSync(path, join(outDir, 'control.yaml'))
-  const models = Object.fromEntries(cfg.chains.map((c) => [c.model, cfg.models[c.model]]))
+  const models = Object.fromEntries(needed.map(({ model }) => [model, cfg.models[model]]))
   const git = gitState()
   if (git.diff) writeFileSync(join(outDir, 'uncommitted.diff'), git.diff)
   const record = { runId, commit: git.commit, fake, chains: cfg.chains.map((c) => c.id), models, startedAt: new Date().toISOString() }

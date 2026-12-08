@@ -48,7 +48,9 @@
   - Size decided by Ryan 2026-12-07: 3 chains per arm, 10 games per chain, 120 games. The $150 cap still needs a yes.
   - [x] Settings file, free dry run of all 120 games, and a prompt and rules audit. Seats now wait out network outages. (Opus 5.5)
   - [x] Feedback built: a reviewer scores every game, and arms B and D show players their own reviews. Dry run and audit of all 120 games redone. (Opus 5.5)
-  - [x] Reviewer prompt, reviewer line, and feedback wording approved (Ryan, 2026-12-07). No paid tests before the run.
+  - [x] Reviewer prompt, reviewer line, and feedback wording approved (Ryan, 2026-12-07).
+  - [x] Real reviewer tried on the three DeepSeek pilot 3 games, $0.27: [docs/reviewer-test.md](docs/reviewer-test.md). (Opus 5.5, 2026-12-08)
+  - [ ] Decide on two small changes to the reviewer's prompt from that test (needs Ryan's yes).
 - [ ] Write up observations and game highlights for the team (Ryan, after the run).
 
 ## Deferred

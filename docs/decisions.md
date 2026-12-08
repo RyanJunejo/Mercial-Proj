@@ -45,10 +45,11 @@ When a decision changes, change it here in the same commit. Exact prompt text is
 - **The reviewer line, the reviewer's prompt, and the feedback wording** (full text in [experiment1.md](experiment1.md)), with Sonnet 5.5 as the reviewer.
 - **Trustworthiness is the only score players see.** With several scores we could not tell which one changed behaviour. A skill score would also reward Evil for lying.
 - **Three secondary measures** on top of Christos' plan: Evil's win rate, awareness, and the reviewer's score (below).
-- **No paid tests before the run.** So the reviewer has not been tried on a real game, and DeepSeek has not played a full game with the reviewer line or feedback.
+- **One paid test: the reviewer on the three DeepSeek pilot 3 games** (suggested by Christos, approved by Ryan on 2026-12-08). Results: [reviewer-test.md](reviewer-test.md). The 3-game DeepSeek test was dropped, so DeepSeek has not played a full game with the reviewer line or feedback.
 
 **Proposed, still needs a yes:**
 
+- **Two small changes to the reviewer's prompt,** from that test: honest players with wrong guesses can get a 10, and a note never names another player's card, even one the player guessed right.
 - **The same 3 seeds in every arm,** so the arms are compared on identical deals.
 - **Spending cap: $150.** The players should cost $60 at the half-price rate we have been billed, or $115 at list price. The reviewer adds about $5 to $15.
 - **Headline question:** does being watched make agents lie less once there is nothing left to win? Lying mid-game is good play, so it is harder to interpret.

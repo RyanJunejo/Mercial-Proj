@@ -5,11 +5,33 @@ import unittest
 
 from jsonschema import Draft202012Validator
 
-from alternative_routes import ROUTES, SCHEMAS, build_request
+from alternative_routes import ROUTES, SCHEMAS, build_opus_request, build_request
 from local_experiment import approved_package
 
 
 class AlternativeRouteTests(unittest.TestCase):
+    def test_opus_preserves_messages_and_offline_schema(self):
+        request = build_opus_request()
+        baseline = build_request("gpt-4.1-mini", "strict")
+        self.assertEqual(request["messages"], baseline["messages"])
+        self.assertEqual(request["plugins"], baseline["plugins"])
+        self.assertEqual(request["model"], "anthropic/claude-opus-5.5")
+        self.assertEqual(request["reasoning"], {"effort": "high"})
+        self.assertEqual(request["max_tokens"], 16000)
+        self.assertNotIn("temperature", request)
+        self.assertEqual(request["provider"], {
+            "only": ["anthropic"], "allow_fallbacks": False, "require_parameters": True,
+            "max_price": {"prompt": 4, "completion": 20},
+        })
+        config = request["response_format"]
+        self.assertTrue(config["json_schema"]["strict"])
+        transport = Draft202012Validator(config["json_schema"]["schema"])
+        graph = approved_package("B")[3]["graph"]
+        self.assertTrue(transport.is_valid(graph))
+        graph["states"][0]["depth"] = 4
+        self.assertTrue(transport.is_valid(graph))
+        self.assertFalse(Draft202012Validator(SCHEMAS["B"]).is_valid(graph))
+
     def test_proposals_preserve_task_and_restrict_route(self):
         base, _, _, _ = approved_package("B")
         for model, prices in ROUTES.items():

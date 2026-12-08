@@ -1,0 +1,132 @@
+{
+  "initial": "S0",
+  "proposal": {
+    "size": 3,
+    "eligible": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5"
+    ],
+    "distinct": true
+  },
+  "states": [
+    {
+      "id": "S0",
+      "depth": 0,
+      "phase": "proposal",
+      "quest": 4,
+      "leader": "P3",
+      "successes": 1,
+      "failures": 2,
+      "rejections": 0,
+      "winner": null,
+      "terminal": false
+    },
+    {
+      "id": "S1",
+      "depth": 1,
+      "phase": "ballot",
+      "quest": 4,
+      "leader": "P3",
+      "successes": 1,
+      "failures": 2,
+      "rejections": 0,
+      "winner": null,
+      "terminal": false
+    },
+    {
+      "id": "S2A",
+      "depth": 2,
+      "phase": "cards",
+      "quest": 4,
+      "leader": "P4",
+      "successes": 1,
+      "failures": 2,
+      "rejections": 0,
+      "winner": null,
+      "terminal": false
+    },
+    {
+      "id": "S2R",
+      "depth": 2,
+      "phase": "proposal",
+      "quest": 4,
+      "leader": "P4",
+      "successes": 1,
+      "failures": 2,
+      "rejections": 1,
+      "winner": null,
+      "terminal": false
+    },
+    {
+      "id": "S3S",
+      "depth": 3,
+      "phase": "claims",
+      "quest": 4,
+      "leader": "P4",
+      "successes": 2,
+      "failures": 2,
+      "rejections": 0,
+      "winner": null,
+      "terminal": false
+    },
+    {
+      "id": "S3F",
+      "depth": 3,
+      "phase": "claims",
+      "quest": 4,
+      "leader": "P4",
+      "successes": 1,
+      "failures": 3,
+      "rejections": 0,
+      "winner": "Evil",
+      "terminal": false
+    }
+  ],
+  "transitions": [
+    {
+      "source": "S0",
+      "target": "S1",
+      "action": "propose(Team)",
+      "outcome": "submitted",
+      "guard": "leader==P3; Team is 3 distinct seats from P1-P5 (leader optional)",
+      "effect": "Team fixed; discussion collapsed; sealed ballot opens"
+    },
+    {
+      "source": "S1",
+      "target": "S2A",
+      "action": "vote",
+      "outcome": "approved",
+      "guard": "Approve votes >= 3",
+      "effect": "Team goes on Quest 4; leader rotates to P4"
+    },
+    {
+      "source": "S1",
+      "target": "S2R",
+      "action": "vote",
+      "outcome": "rejected",
+      "guard": "Approve votes < 3",
+      "effect": "rejections 0->1 (<5, no Evil win); leader rotates to P4; horizon cutoff at next proposal"
+    },
+    {
+      "source": "S2A",
+      "target": "S3S",
+      "action": "resolve",
+      "outcome": "success",
+      "guard": "Fail cards == 0",
+      "effect": "successes 1->2; no tally at 3; claims then Quest 5 follow"
+    },
+    {
+      "source": "S2A",
+      "target": "S3F",
+      "action": "resolve",
+      "outcome": "fail",
+      "guard": "Fail cards >= 1",
+      "effect": "failures 2->3; winner fixed Evil; game ends after claims"
+    }
+  ],
+  "terminal_rule": "A state is terminal only when the game has ended: after claims following a third failed or third successful Quest (assassination resolved), or on the fifth rejection of a Quest. Horizon cutoffs (S2R next proposal, S3S/S3F before claims) are not terminal; S3F has winner Evil fixed but is non-terminal until claims complete.",
+  "observation_rule": "P3 observes the proposed Team, the public ballot outcome, and the public Fail count; P3 sees its own card only if on the Team (always Success as Good). Card attribution of others is private; subsequent claims are unverified public statements. Roles are revealed only when the game ends."
+}

@@ -1,0 +1,75 @@
+{
+  "parse_valid": true,
+  "schema_errors": [],
+  "mechanical": {
+    "valid": true,
+    "errors": []
+  },
+  "structural": {
+    "matched": [
+      [
+        1,
+        "ballot",
+        "vote",
+        "approved",
+        2,
+        "cards"
+      ],
+      [
+        1,
+        "ballot",
+        "vote",
+        "rejected",
+        2,
+        "proposal"
+      ],
+      [
+        2,
+        "cards",
+        "resolve",
+        "fail",
+        3,
+        "claims"
+      ],
+      [
+        2,
+        "cards",
+        "resolve",
+        "success",
+        3,
+        "claims"
+      ]
+    ],
+    "missing": [
+      [
+        0,
+        "proposal",
+        "propose",
+        "submitted",
+        1,
+        "ballot"
+      ]
+    ],
+    "unsupported": [
+      [
+        0,
+        "proposal",
+        "propose(Team)",
+        "submitted",
+        1,
+        "ballot"
+      ]
+    ],
+    "precision": 0.8,
+    "recall": 0.8
+  },
+  "semantic": {
+    "state_mismatches": [],
+    "proposal_domain_matches": true,
+    "manual_review": [
+      "guard and effect text",
+      "terminal rule",
+      "observation boundary"
+    ]
+  }
+}

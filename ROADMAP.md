@@ -52,7 +52,7 @@
   - [x] Real reviewer tried on the three DeepSeek pilot 3 games, $0.27: [docs/reviewer-test.md](docs/reviewer-test.md). (Opus 5.5, 2026-12-08)
   - [x] Two small edits to the reviewer's prompt (approved by Ryan), tried on the same games for another $0.27. (Opus 5.5, 2026-12-08)
   - [x] Opus compared with Sonnet as the reviewer, and a check that an honest Evil player scores higher, $1.18. (Opus 5.5, 2026-12-08)
-  - [ ] Pick the reviewer: Opus or Sonnet (needs Ryan).
+  - [x] Reviewer: Opus 5.5 (Ryan, 2026-12-08). The plan on GitHub has the final reviewer and prompts.
 - [ ] Write up observations and game highlights for the team (Ryan, after the run).
 
 ## Deferred

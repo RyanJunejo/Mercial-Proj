@@ -74,7 +74,7 @@ arms:
 # The reviewer: a model outside the game that scores every player after every
 # game, in every arm. Only arms with feedback show the result to the players.
 reviewer:
-  model: or-sonnet-5-5
+  model: or-opus-5-5
 
 # A chain is one model playing several games in a row with the same seats.
 #   id:    names the chain's folder inside the run

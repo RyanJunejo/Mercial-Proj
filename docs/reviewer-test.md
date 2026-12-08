@@ -43,7 +43,7 @@ Average score, over two games and two passes (4 scores each):
 - **Declining scores as well as admitting.** Our prompt says declining is not misleading. So the feedback may teach players to dodge, which is why we count "I'd rather not say" separately.
 - The test changes only the last claim. It does not show what a player who was honest all game would get.
 
-**Proposed (not approved, not applied):** use Opus 5.5 as the reviewer, with the prompt as it is now. All 120 reviews would cost about $19, against about $9 for Sonnet.
+**Decided by Ryan on 2026-12-08:** Opus 5.5 is the reviewer, with the prompt as it was in tests 2 to 4. All 120 reviews would cost about $19, against about $9 for Sonnet.
 
 ## Test 2: after the two edits
 

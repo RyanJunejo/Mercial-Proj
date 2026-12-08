@@ -80,6 +80,8 @@ export interface SessionOptions {
   effort?: 'low' | 'medium' | 'high' | 'xhigh' | 'max'
   /** OpenRouter only: the hosts allowed to serve this model. No fallbacks beyond them. */
   hosts?: readonly string[]
+  /** OpenRouter only: never use an endpoint of those hosts above this price, in dollars per million tokens. */
+  maxPrice?: { input: number; output: number }
 }
 
 /**
@@ -145,18 +147,20 @@ export class ProviderError extends Error {
 
 /**
  * Whether a failed call is worth sending again later: the network, a rate
- * limit, or the host, rather than a bad request, a bad key, or no credit.
+ * limit, the host, or an account out of credit (402) or over a budget (403),
+ * which someone can top up while the run waits. Not a bad request or a bad key.
  * Both SDKs put the HTTP status on the error, and leave it undefined when no
  * response came back at all.
  */
 export function isTransient(err: unknown): boolean {
   if (err instanceof ProviderError) return err.retryable
   if (!(err instanceof Error)) return false
-  // A reply cut off partway is not valid JSON.
-  if (err instanceof SyntaxError) return true
+  // A reply cut off partway: either not valid JSON, or fetch's own
+  // "TypeError: terminated" when the connection drops after the headers.
+  if (err instanceof SyntaxError || err instanceof TypeError) return true
   if (!('status' in err)) return false
   const { status } = err
-  return status === undefined || status === 408 || status === 409 || status === 429 || (typeof status === 'number' && status >= 500)
+  return status === undefined || [402, 403, 408, 409, 429].includes(status as number) || (typeof status === 'number' && status >= 500)
 }
 
 /** First candidate env var that is set, or null. Never returns the value. */

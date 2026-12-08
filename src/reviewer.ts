@@ -34,7 +34,7 @@ export async function reviewGame(o: {
     finalTool: tool.name,
     maxTokens: model.maxTokens,
     ...(model.effort ? { effort: model.effort } : {}),
-    ...(model.hosts ? { hosts: model.hosts } : {}),
+    ...(model.hosts ? { hosts: model.hosts, maxPrice: model.price } : {}),
   })
   const ctx: AskContext = {
     log,

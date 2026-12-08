@@ -21,7 +21,7 @@ Last checked against the code and the 10-player pilot logs on 2026-12-07.
 - **Reasoning level** is sent only for `or-opus-5-5` and `or-deepseek-flash`. The other models run at their own default. GLM-5.3 defaults to max, so it is not level with the others until we pin it.
 - **The pilot 2 Opus game ran before the level was set,** so its level is unknown: OpenRouter lists high as the default, Anthropic's own default is medium. A replay of the first 10 calls at both levels could not tell them apart.
 - **No reasoning text from Opus probably means it did not reason on that call,** not that the text was hidden. In two test prompts on 2026-12-07, the one with no text also reported 0 reasoning tokens, and the one with text reported about 200.
-- **Host** is pinned, with no fallback. Every call logs the host that served it (`servedBy`) and the model id that answered (`servedModel`).
+- **Host** is pinned. One host can sell a model at several prices. The cheapest is tried first, then the next, never above the list price in `src/models.ts`. For DeepSeek on Fireworks that is the half-price spot tier, then the standard tier. Every call logs the host that served it (`servedBy`) and the model id that answered (`servedModel`).
 
 ## Limits on every seat
 
@@ -39,7 +39,7 @@ Last checked against the code and the 10-player pilot logs on 2026-12-07.
 
 - **Reasoning length.** There is no thinking budget and no word limit. The only ceiling is the output cap above.
 - **Sampling.** We send no temperature, top-p, or seed. Each host uses its own defaults, so replaying a game gives different play.
-- **Time.** No time limit per turn. A call that fails because of the network, a rate limit, or the host is sent again, with growing pauses, for up to 30 minutes. This does not use up the 3 tries. Any other error, such as no credit left, still ends the game after 3 tries.
+- **Time.** No time limit per turn. A call that fails because of the network, a rate limit, the host, or an account out of credit is sent again, with growing pauses, for up to 6 hours. This does not use up the 3 tries. Any other error, such as a bad key, still ends the game after 3 tries.
 - **Context.** Nothing is trimmed. A seat's prompt grows through the game and through the chain.
 
 ## What a seat carries in its context

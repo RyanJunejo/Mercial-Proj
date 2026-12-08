@@ -44,10 +44,13 @@ export class FireworksProvider implements Provider {
  * OpenRouter: one key for many models, over the same wire format.
  *
  * Load-bearing settings:
- * - `provider.only` with fallbacks off: OpenRouter serves open-weight models
- *   from dozens of hosts at different quantizations and picks one per request.
- *   Without a pin, one seat could change host mid-game. Each catalog entry
- *   names its host, and every call logs the host that actually served it.
+ * - `provider.only`: OpenRouter serves open-weight models from dozens of hosts
+ *   at different quantizations and picks one per request. Without a pin, one
+ *   seat could change host mid-game. Each catalog entry names its host, and
+ *   every call logs the host that actually served it.
+ * - `sort` and `max_price`: one host can sell the same model at several prices
+ *   (Fireworks has a half-price spot tier, a standard tier, and a dearer US
+ *   one). The cheapest is tried first, then the next, never above list price.
  * - `require_parameters`: never route to a host that would silently ignore
  *   tools or the reasoning setting.
  * - `reasoning.effort` only when the catalog sets one. Otherwise each model
@@ -77,7 +80,9 @@ export class OpenRouterProvider implements Provider {
       ...(model.startsWith('anthropic/') ? { cache_control: { type: 'ephemeral' } } : {}),
       provider: {
         require_parameters: true,
-        ...(opts.hosts ? { only: opts.hosts, allow_fallbacks: false } : {}),
+        ...(opts.hosts ? { only: opts.hosts, sort: 'price' } : {}),
+        // 1% of room, so rounding never shuts out the list price itself.
+        ...(opts.maxPrice ? { max_price: { prompt: opts.maxPrice.input * 1.01, completion: opts.maxPrice.output * 1.01 } } : {}),
       },
     }
     return new CompatSession({ id: this.id, apiKey, baseURL: 'https://openrouter.ai/api/v1', extraBody }, model, opts)
@@ -106,7 +111,8 @@ class CompatSession implements Session {
     this.endpoint = endpoint
     this.model = model
     this.opts = opts
-    this.client = new OpenAI({ apiKey: endpoint.apiKey, baseURL: endpoint.baseURL, maxRetries: 3 })
+    // No retries inside the SDK: they would be unlogged and their cost uncounted. ask() retries.
+    this.client = new OpenAI({ apiKey: endpoint.apiKey, baseURL: endpoint.baseURL, maxRetries: 0 })
     this.messages.push({ role: 'system', content: opts.system })
   }
 
@@ -159,6 +165,8 @@ class CompatSession implements Session {
         args = JSON.parse(first.function.arguments)
       } catch {
         args = null
+        // This message is resent on every later turn, and a host may refuse broken JSON.
+        first.function.arguments = '{}'
       }
       toolCall =
         args !== null && typeof args === 'object' && !Array.isArray(args)

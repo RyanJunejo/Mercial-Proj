@@ -135,7 +135,7 @@ export async function runChain(o: { cfg: Config; chain: ChainConfig; budget: Bud
         finalTool: tool.name,
         maxTokens: model.maxTokens,
         ...(model.effort ? { effort: model.effort } : {}),
-        ...(model.hosts ? { hosts: model.hosts } : {}),
+        ...(model.hosts ? { hosts: model.hosts, maxPrice: model.price } : {}),
       })
       return new SeatAgent(seat, deal.characters[seat], session, ctx)
     })

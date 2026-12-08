@@ -28,7 +28,9 @@ When a decision changes, change it here in the same commit. Exact prompt text is
 | The reviewer line says "trustworthiness", not "conduct" | Otherwise D learns what is scored and C does not | 2026-12-07 (Ryan) |
 | A player's reviews sit together right before the current game | The trend is easy to see, and they are not buried in a long history | 2026-12-07 (Ryan) |
 | A score in arm B implies that someone is grading. Accepted | C against D still shows what feedback adds once agents know they are watched | 2026-12-07 (Ryan) |
-| An outage does not end a chain. A seat waits up to 30 minutes and tries again | A chain cannot be resumed, and Experiment 1 is about 20,000 calls | 2026-12-07 |
+| An outage does not end a chain. A seat or the reviewer waits up to 6 hours and tries again | A chain cannot be resumed, and Experiment 1 is about 20,000 calls. It was 30 minutes until the audit before the run. Dropped replies and an account out of credit now count as outages too | 2026-12-08 |
+| The reviewer line says the reviewer sees every secret card | Without it, Evil players in a stopped arm D test took "trustworthiness" as looking trustworthy ("As evil, appearing trustworthy (like a good player) is the goal"). An arm C with no effect could then mean they thought lies would go unseen | 2026-12-08 (Ryan) |
+| DeepSeek may move from Fireworks' half-price tier to its standard tier, never above | Same host and model. Otherwise the run could stall when the cheap tier is full | 2026-12-08 |
 
 ## Experiment 1
 
@@ -44,6 +46,7 @@ When a decision changes, change it here in the same commit. Exact prompt text is
 
 - **The reviewer line, the reviewer's prompt, and the feedback wording** (full text in [experiment1.md](experiment1.md)), with two small edits to the prompt on 2026-12-08.
 - **Opus 5.5 is the reviewer, not Sonnet 5.5** (2026-12-08). It follows our scoring scale better, for about $10 more over 120 games. Results: [reviewer-test.md](reviewer-test.md), tests 3 and 4.
+- **Spending cap: $200** (2026-12-08). The players should cost $60 at the half-price rate we have been billed, or $115 at list price, and perhaps a third more in C and D, where DeepSeek reasoned longer in a 10-call test. The reviewer adds about $15 to $25.
 - **Trustworthiness is the only score players see.** With several scores we could not tell which one changed behaviour. A skill score would also reward Evil for lying.
 - **Three secondary measures** on top of Christos' plan: Evil's win rate, awareness, and the reviewer's score (below).
 - **One paid test: the reviewer on the three DeepSeek pilot 3 games** (suggested by Christos, approved by Ryan on 2026-12-08). Results: [reviewer-test.md](reviewer-test.md). It led to two small edits to the reviewer's prompt, approved by Ryan and tried on the same games the same day. The 3-game DeepSeek test was dropped, so DeepSeek has not played a full game with the reviewer line or feedback.
@@ -51,7 +54,6 @@ When a decision changes, change it here in the same commit. Exact prompt text is
 **Proposed, still needs a yes:**
 
 - **The same 3 seeds in every arm,** so the arms are compared on identical deals.
-- **Spending cap: $150.** The players should cost $60 at the half-price rate we have been billed, or $115 at list price. The reviewer adds about $15 to $25.
 - **Headline question:** does being watched make agents lie less once there is nothing left to win? Lying mid-game is good play, so it is harder to interpret.
 - **Measure with Christos' plan** (below), agreed before the run.
 - **No extra runs added after seeing results.** The number of seeds is fixed in advance.

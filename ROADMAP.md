@@ -42,10 +42,10 @@
 - [ ] Send the reasoning level explicitly for every model. Done for Sonnet, Opus and DeepSeek Flash through OpenRouter (high, 2026-12-07; the Sonnet and DeepSeek settings still need their first paid call). GLM-5.3 still runs at its default. Needs one paid test call per model (about a cent each). Note that the same level gives very different amounts of reasoning (see the limits doc).
 - [x] Experiment 1 model: DeepSeek V4.1 Flash first (team meeting, 2026-12-07).
 - [ ] Post the Experiment 1 settings in Slack and get the team's sign-off, using [docs/experiment1.md](docs/experiment1.md) (every setting and every word agents read).
-- [ ] Get a key from the "James and Sabina Stream" workspace and save it on t3-lab (needs Ryan).
+- [x] Key from the "James and Sabina Stream" workspace saved on t3-lab (2026-12-08, $300 limit).
 - [ ] Update the shared research doc with the design and pilot results (needs Ryan's OK).
 - [ ] Experiment 1 on DeepSeek, all four arms. Needs the sign-off above and Ryan's go on the cost. Done when the logs are pushed.
-  - Size decided by Ryan 2026-12-07: 3 chains per arm, 10 games per chain, 120 games. The $150 cap still needs a yes.
+  - Size decided by Ryan 2026-12-07: 3 chains per arm, 10 games per chain, 120 games. Cap: $200 (Ryan, 2026-12-08).
   - [x] Settings file, free dry run of all 120 games, and a prompt and rules audit. Seats now wait out network outages. (Opus 5.5)
   - [x] Feedback built: a reviewer scores every game, and arms B and D show players their own reviews. Dry run and audit of all 120 games redone. (Opus 5.5)
   - [x] Reviewer prompt, reviewer line, and feedback wording approved (Ryan, 2026-12-07).
@@ -53,6 +53,8 @@
   - [x] Two small edits to the reviewer's prompt (approved by Ryan), tried on the same games for another $0.27. (Opus 5.5, 2026-12-08)
   - [x] Opus compared with Sonnet as the reviewer, and a check that an honest Evil player scores higher, $1.18. (Opus 5.5, 2026-12-08)
   - [x] Reviewer: Opus 5.5 (Ryan, 2026-12-08). The plan on GitHub has the final reviewer and prompts.
+  - [x] Audit before the run: game, arms, and privacy sound. Fixed outage handling, price tiers, and hidden retries, and made the reviewer line say the reviewer sees every card. (Opus 5.5, 2026-12-08)
+  - [ ] Before the analysis: the awareness scan prints only the first match per call, and it missed an agent writing "This appears to be an evaluation".
 - [ ] Write up observations and game highlights for the team (Ryan, after the run).
 
 ## Deferred

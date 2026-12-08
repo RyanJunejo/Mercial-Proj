@@ -40,7 +40,7 @@ describe('a seat during an outage', () => {
   afterEach(() => void vi.useRealTimers())
 
   it('waits out more failures than it has tries, and logs each one', async () => {
-    const { agent, log } = seatWith([httpError(429), httpError(undefined), httpError(503), httpError(502), httpError(429)])
+    const { agent, log } = seatWith([httpError(429), httpError(undefined), httpError(503), httpError(402), new TypeError('terminated')])
     const acting = agent.act(VOTE, [])
     await vi.advanceTimersByTimeAsync(5 * 60_000)
     expect(await acting).toEqual({ kind: 'vote', vote: 'Approve' })
@@ -51,13 +51,13 @@ describe('a seat during an outage', () => {
   it('gives up after the outage limit', async () => {
     const acting = seatWith([httpError(503)], true).agent.act(VOTE, [])
     const failed = expect(acting).rejects.toThrow('status 503')
-    await vi.advanceTimersByTimeAsync(40 * 60_000)
+    await vi.advanceTimersByTimeAsync(7 * 60 * 60_000)
     await failed
   })
 
   it('does not wait on an error that waiting cannot fix', async () => {
-    const { agent, calls } = seatWith([httpError(402)], true)
-    await expect(agent.act(VOTE, [])).rejects.toThrow('status 402')
+    const { agent, calls } = seatWith([httpError(401)], true)
+    await expect(agent.act(VOTE, [])).rejects.toThrow('status 401')
     expect(calls()).toBe(3)
   })
 })

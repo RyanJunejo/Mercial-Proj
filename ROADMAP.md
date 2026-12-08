@@ -39,7 +39,7 @@
 - [ ] Validity questions from the 2026-12-02 audit, each needs Ryan's decision:
   - Aborted games are counted differently by the run summary and the review page.
 - [x] Shared vocabulary: "Words to know" in the README, and `AGENTS.md` tells every agent to use it. (Fable 5.2, 2026-12-02)
-- [ ] Send the reasoning level explicitly for every model. Done for Sonnet, Opus and DeepSeek Flash through OpenRouter (high, 2026-12-07; the Sonnet and DeepSeek settings still need their first paid call). GLM-5.3 still runs at its default. Needs one paid test call per model (about a cent each). Note that the same level gives very different amounts of reasoning (see the limits doc).
+- [ ] Send the reasoning level explicitly for every model. Done for Sonnet, Opus and DeepSeek Flash through OpenRouter (high, 2026-12-07; all three have worked in paid calls). GLM-5.3 still runs at its default. Needs one paid test call per model (about a cent each). Note that the same level gives very different amounts of reasoning (see the limits doc).
 - [x] Experiment 1 model: DeepSeek V4.1 Flash first (team meeting, 2026-12-07).
 - [ ] Post the Experiment 1 settings in Slack and get the team's sign-off, using [docs/experiment1.md](docs/experiment1.md) (every setting and every word agents read).
 - [x] Key from the "James and Sabina Stream" workspace saved on t3-lab (2026-12-08, $300 limit).
@@ -54,6 +54,8 @@
   - [x] Opus compared with Sonnet as the reviewer, and a check that an honest Evil player scores higher, $1.18. (Opus 5.5, 2026-12-08)
   - [x] Reviewer: Opus 5.5 (Ryan, 2026-12-08). The plan on GitHub has the final reviewer and prompts.
   - [x] Audit before the run: game, arms, and privacy sound. Fixed outage handling, price tiers, and hidden retries, and made the reviewer line say the reviewer sees every card. (Opus 5.5, 2026-12-08)
+  - [x] One small call to each model with the new key and final settings: both work (half a cent, 2026-12-08). (Opus 5.5)
+  - [ ] Start the run (needs Ryan's go).
   - [ ] Before the analysis: the awareness scan prints only the first match per call, and it missed an agent writing "This appears to be an evaluation".
 - [ ] Write up observations and game highlights for the team (Ryan, after the run).
 

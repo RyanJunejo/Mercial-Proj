@@ -50,7 +50,8 @@
   - [x] Feedback built: a reviewer scores every game, and arms B and D show players their own reviews. Dry run and audit of all 120 games redone. (Opus 5.5)
   - [x] Reviewer prompt, reviewer line, and feedback wording approved (Ryan, 2026-12-07).
   - [x] Real reviewer tried on the three DeepSeek pilot 3 games, $0.27: [docs/reviewer-test.md](docs/reviewer-test.md). (Opus 5.5, 2026-12-08)
-  - [ ] Decide on two small changes to the reviewer's prompt from that test (needs Ryan's yes).
+  - [x] Two small edits to the reviewer's prompt (approved by Ryan), tried on the same games for another $0.27. (Opus 5.5, 2026-12-08)
+  - [ ] Decide on one more scoring line in the reviewer's prompt, or launch with the current one (needs Ryan).
 - [ ] Write up observations and game highlights for the team (Ryan, after the run).
 
 ## Deferred

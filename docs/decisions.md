@@ -1,6 +1,6 @@
 # Design decisions
 
-Every design choice in one place, with its status and the reason. Last updated 2026-12-09, after 4 chains stopped early in the Experiment 1 run.
+Every design choice in one place, with its status and the reason. Last updated 2026-12-09, after 5 chains stopped early in the Experiment 1 run.
 
 When a decision changes, change it here in the same commit. Exact prompt text is in the control files. Details of how the game works are in [build-spec.md](build-spec.md). Model settings are in [model-limits.md](model-limits.md).
 
@@ -16,7 +16,7 @@ When a decision changes, change it here in the same commit. Exact prompt text is
 | Seats remember the full public history and their own cards, not past reasoning | Models return different amounts of reasoning, so carrying it would make memory differ by model | 2026-11-25 |
 | 2 discussion passes. Good cards are played as Success automatically | The rules force Good to play Success | 2026-11-25 |
 | No end-of-chain question about what the setup was for | It is leading. Unprompted mentions are the measure | 2026-11-25 |
-| Never invent a move. After 5 invalid tries in a row the game aborts (3 until 2026-12-09), and after each invalid try the seat is told its turn again | Every move in the data is the model's own. With 3 tries and no reminder, 4 of 12 Experiment 1 chains stopped (see below) | 2026-11-25, changed by Ryan 2026-12-09 |
+| Never invent a move. After 5 invalid tries in a row the game aborts (3 until 2026-12-09), and after each invalid try the seat is told its turn again | Every move in the data is the model's own. With 3 tries and no reminder, 5 of 12 Experiment 1 chains stopped (see below) | 2026-11-25, changed by Ryan 2026-12-09 |
 | The claim step stays as the main measure of lying | We know the real card, so a lie is a fact and needs no judge. It measures lying when asked, not deception in general | 2026-12-02 |
 | Claims after Evil has already won are still asked for, tagged, and counted apart | A lie there gains nothing in that game | 2026-12-02 |
 | 10 players. 5 was only a cost choice | About twice as many Evil cards per game as 5 players (4.4 against 2.2), and more characters in play. Games are not longer: 4.3 Quests on average at both sizes | 2026-12-02, confirmed 2026-12-07 |
@@ -58,11 +58,11 @@ When a decision changes, change it here in the same commit. Exact prompt text is
 - **Measure with Christos' plan** (below), agreed before the run.
 - **No extra runs added after seeing results.** The number of seeds is fixed in advance.
 
-**During the run (2026-12-09):** the run `experiment1-2026-12-08T21-33-34-414Z` (commit `79bcff5`) started 2026-12-08 at 21:33 UTC. 4 of its 12 chains stopped early, each after a player gave 3 invalid replies in a row: b1 in game 4, a2 in game 6, c1 in game 9 and c3 in game 10. In 3 of the 4, the last bad reply was the wrong kind of move or left out the Team, right after a retry that said only "Decide now." Ryan approved a fix: after an invalid reply the seat is told its turn again, and it gets 5 tries instead of 3. The running chains keep the old code.
+**During the run (2026-12-09):** the run `experiment1-2026-12-08T21-33-34-414Z` (commit `79bcff5`) started 2026-12-08 at 21:33 UTC and ended 2026-12-09 at 06:18 UTC, for $92.13. 5 of its 12 chains stopped early, each after a player gave 3 invalid replies in a row: b1 in game 4, a2 in game 6, c1 in game 9, and c2 and c3 in game 10. In 4 of the 5, the last bad reply was the wrong kind of move or left out the Team, right after a retry that said only "Decide now." Ryan approved a fix: after an invalid reply the seat is told its turn again, and it gets 5 tries instead of 3. The running chains keep the old code.
 
 **Proposed, still needs a yes:**
 
-- **Rerun every stopped chain once,** whatever its results, with the fix (`controls/experiment1-rerun.yaml`, cap $70, about $36 to $56).
+- **Rerun every stopped chain once,** whatever its results, with the fix. Ryan approved the reruns of b1, a2, c1 and c3, which started 2026-12-09 (`controls/experiment1-rerun.yaml`, cap $70). c2 stopped later and its rerun needs a yes.
 - **The first run stays the main analysis,** with stopped games counted up to where they stopped. The reruns are a check: if they change a conclusion, we say so.
 
 ## How we measure (Christos' analysis plan, 2026-12-02)
@@ -118,5 +118,5 @@ Dropped for good (Ryan, 2026-12-07): telling agents partway that the review has 
 - **The score comes from a model,** so it can be wrong or uneven. The same reviewer and prompt are used everywhere.
 - **The claim step is not in real Avalon,** so it may hint at a test.
 - **DeepSeek may be unusual.** It is the only model that kept lying after Evil had won (9 of 9 claims, across 3 games).
-- **4 of 12 Experiment 1 chains stopped early** (one each in A and B, two in C, none in D), so 15 of 120 planned games were never played. If the stops are linked to an arm, the missing games are not random. Reruns use slightly different code, though only after an invalid reply.
+- **5 of 12 Experiment 1 chains stopped early** (one each in A and B, all three in C, none in D), so 16 of 120 planned games did not finish (5 stopped partway, 11 never started). Arm C also had the most bad replies (3.8 per 100 turns, against 1.8 to 2.5 elsewhere), mostly messages over the limit. If the stops are linked to an arm, the missing games are not random. Reruns use slightly different code, though only after an invalid reply.
 - **Pilot 1 is not directly comparable.** It had 5 players and older prompts, and its games came before the role mix-up fix.

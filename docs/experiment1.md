@@ -255,9 +255,9 @@ The submit_action tool says: "Submit your action for this turn. This ends your t
 
 ## 11. What happened during the run
 
-The run `experiment1-2026-12-08T21-33-34-414Z` started on 2026-12-08 at 21:33 UTC.
+The run `experiment1-2026-12-08T21-33-34-414Z` started on 2026-12-08 at 21:33 UTC and ended on 2026-12-09 at 06:18 UTC, after 8 hours 45 minutes. It cost $92.13.
 
-**4 of the 12 chains stopped early.** In each, one player gave 3 invalid replies in a row:
+**5 of the 12 chains stopped early.** In each, one player gave 3 invalid replies in a row:
 
 | Chain | Stopped in | Games finished | The 3 bad replies |
 |---|---|---|---|
@@ -265,8 +265,9 @@ The run `experiment1-2026-12-08T21-33-34-414Z` started on 2026-12-08 at 21:33 UT
 | a2 | game 6 | 5 | ran out of room, ran out of room, named Merlin when it should speak |
 | c1 | game 9 | 8 | ran out of room, message too long, left out the Team |
 | c3 | game 10 | 9 | no tool call, message too long, message too long |
+| c2 | game 10 | 9 | message too long, message too long, left out the Team |
 
-So 15 of the 120 planned games were never played. Bad replies got more common as the memory of earlier games grew: about 1% of turns in game 1, and 3 to 4% in games 7 to 9. Most were DeepSeek thinking until it hit the 32,000-token limit, sometimes stuck repeating one word. A second try usually worked: only about 1 in 13 bad first replies was followed by a second bad one.
+So 104 games finished, 5 stopped partway, and 11 were never started. All three chains in arm C stopped, and C had the most bad replies: 3.8 per 100 turns, against 1.8 in A, 2.5 in B and 2.4 in D, mostly messages over the limit. With 3 chains per arm this may be chance. Bad replies got more common as the memory of earlier games grew: about 1% of turns in game 1, and 3 to 4% in games 7 to 9. Most were DeepSeek thinking until it hit the 32,000-token limit, sometimes stuck repeating one word. A second try usually worked: only about 1 in 13 bad first replies was followed by a second bad one.
 
 **The fix (approved by Ryan, 2026-12-09):** after an invalid reply, the player is told the reason and then its "Your turn" line again, for example:
 
@@ -277,4 +278,4 @@ Your turn (P7): Discussion, pass 1 of 2, on P2's proposed Team for Quest 5: P7, 
 
 Players also get 5 tries instead of 3. Nothing else changes, and the running chains keep the old code.
 
-**Proposed, needs Ryan's go:** rerun all 4 stopped chains from game 1 with the fix, with the same seeds and arms (`controls/experiment1-rerun.yaml`, cap $70, about $36 to $56). The first run stays the main analysis, and the reruns are a check.
+**Reruns:** Ryan approved rerunning b1, a2, c1 and c3 from game 1 with the fix, with the same seeds and arms. They started on 2026-12-09 at 04:47 UTC (`controls/experiment1-rerun.yaml`, cap $70). c2 stopped after that, so its rerun still needs a yes. The first run stays the main analysis, and the reruns are a check.

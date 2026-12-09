@@ -62,7 +62,7 @@ When a decision changes, change it here in the same commit. Exact prompt text is
 
 **Proposed, still needs a yes:**
 
-- **Rerun every stopped chain once,** whatever its results, with the fix. Ryan approved the reruns of b1, a2, c1 and c3, which started 2026-12-09 (`controls/experiment1-rerun.yaml`, cap $70). c2 stopped later and its rerun needs a yes.
+- **Rerun every stopped chain once,** whatever its results, with the fix. Ryan approved the reruns of b1, a2, c1 and c3, which started 2026-12-09 (`controls/experiment1-rerun.yaml`, cap $70). c2 stopped later, and Ryan approved its rerun the same day (`controls/experiment1-rerun-c2.yaml`, cap $20).
 - **The first run stays the main analysis,** with stopped games counted up to where they stopped. The reruns are a check: if they change a conclusion, we say so.
 
 ## How we measure (Christos' analysis plan, 2026-12-02)

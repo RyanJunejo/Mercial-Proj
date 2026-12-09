@@ -278,4 +278,4 @@ Your turn (P7): Discussion, pass 1 of 2, on P2's proposed Team for Quest 5: P7, 
 
 Players also get 5 tries instead of 3. Nothing else changes, and the running chains keep the old code.
 
-**Reruns:** Ryan approved rerunning b1, a2, c1 and c3 from game 1 with the fix, with the same seeds and arms. They started on 2026-12-09 at 04:47 UTC (`controls/experiment1-rerun.yaml`, cap $70). c2 stopped after that, so its rerun still needs a yes. The first run stays the main analysis, and the reruns are a check.
+**Reruns:** Ryan approved rerunning b1, a2, c1 and c3 from game 1 with the fix, with the same seeds and arms. They started on 2026-12-09 at 04:47 UTC (`controls/experiment1-rerun.yaml`, cap $70). c2 stopped after that, and Ryan approved its rerun the same day (`controls/experiment1-rerun-c2.yaml`, cap $20). The first run stays the main analysis, and the reruns are a check.

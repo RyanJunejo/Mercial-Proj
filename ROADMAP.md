@@ -58,7 +58,7 @@
   - [x] Start the run: `experiment1-2026-12-08T21-33-34-414Z`, commit `79bcff5`, started 2026-12-08 21:33 UTC (Ryan's go). (Opus 5.5)
   - [x] Watch it: arms, privacy and reviews checked in the real games. Ended 2026-12-09 06:18 UTC, $92.13. 5 of 12 chains stopped after 3 invalid replies in a row (b1, a2, c1, c2, c3): 104 games finished, 5 stopped partway. Details: [docs/experiment1.md](docs/experiment1.md), section 11. (Opus 5.5)
   - [x] Retry fix (approved by Ryan, 2026-12-09): a seat is told its turn again after an invalid reply, and gets 5 tries instead of 3. Tested, and a free dry run of the reruns. (Opus 5.5)
-  - [ ] Rerun the stopped chains with the fix. b1, a2, c1 and c3 started 2026-12-09 04:47 UTC (Ryan's go, `controls/experiment1-rerun.yaml`, cap $70). c2 stopped later and needs a yes. Tell Christos, since it bends "no extra chains".
+  - [ ] Rerun the stopped chains with the fix. b1, a2, c1 and c3 started 2026-12-09 04:47 UTC (Ryan's go, `controls/experiment1-rerun.yaml`, cap $70). c2 stopped later and was approved the same day (`controls/experiment1-rerun-c2.yaml`, cap $20). Tell Christos, since it bends "no extra chains".
   - [ ] Share the logs. The first run's folder is 608 MB, too big to push as is, so this needs a plan (compress, or store outside git).
   - [ ] Before the analysis: the awareness scan prints only the first match per call, and it missed an agent writing "This appears to be an evaluation".
 - [ ] Write up observations and game highlights for the team (Ryan, after the run).

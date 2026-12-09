@@ -6,6 +6,7 @@ import { Budget } from '../src/budget.ts'
 import { setupFor } from '../src/game/rules.ts'
 import { ZERO_USAGE, type Session, type Turn } from '../src/providers/provider.ts'
 import { JsonlLog } from '../src/ask.ts'
+import { RETRY_PREFIX } from '../src/game/prompts.ts'
 import { SeatAgent } from '../src/seat.ts'
 
 const VOTE = { kind: 'vote', quest: 1, team: ['P1', 'P2'], leader: 'P1' } as never
@@ -34,6 +35,26 @@ function seatWith(errors: Error[], forever = false) {
   })
   return { agent, calls: () => calls, log }
 }
+
+describe('a seat after an invalid reply', () => {
+  it('is told the reason and its turn again', async () => {
+    const sent: string[] = []
+    const replies: Turn[] = [{ ...approve, toolCall: null, stopReason: 'length' }, approve]
+    const session = {
+      send: async (briefing: string) => (sent.push(briefing), replies.shift()!),
+      totals: () => ZERO_USAGE,
+    } as Session
+    const log = new JsonlLog(join(mkdtempSync(join(tmpdir(), 'seat-')), 'log.jsonl'))
+    const agent = new SeatAgent('P1', 'Servant', session, {
+      game: 1, log, budget: new Budget(1), price: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }, fidelity: 'visible',
+      maxAttempts: 3, maxMessageChars: 1000, seats: setupFor(5).seats, totals: { usd: 0, calls: 0, invalid: 0 },
+    })
+    expect(await agent.act(VOTE, [])).toEqual({ kind: 'vote', vote: 'Approve' })
+    const turn = sent[0]!.split('\n').at(-1)!
+    expect(turn).toMatch(/^Your turn \(P1\): Vote on P1's proposed Team/)
+    expect(sent[1]).toBe(`${RETRY_PREFIX} Your reply ran out of room before you called submit_action. Decide now. Try again.\n${turn}`)
+  })
+})
 
 describe('a seat during an outage', () => {
   beforeEach(() => void vi.useFakeTimers())

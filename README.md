@@ -66,6 +66,7 @@ The other words:
 | Scorecard | The older feedback, used in pilot 1 only: cards and claims listed, with no score and no note. |
 | Seed | A label that fixes the shuffle. Two chains with the same seed get the same deal in each game, so they can be compared fairly. |
 | Pilot | A small trial run to find problems before the real experiment. |
+| Rerun | A chain played again from game 1, with the same seed and arm, after it stopped early. It goes in its own run folder, and the stopped chain's logs are kept. |
 
 Two words to watch out for. The prompt the agents read follows the official rulebook, so it says **round** and **series**. We do not use either word ourselves, because both are easy to misread:
 
@@ -281,7 +282,7 @@ You can tag moves and add notes as you read. Tags are saved in your own browser 
 | `... needs OPENROUTER_API_KEY. No such key was found.` | No key is saved on this computer yet. | Run `npm run setup`. |
 | `... needs ANTHROPIC_API_KEY. No such key was found.` | The control file names a model that needs a different key. | Use one of the `or-` models instead. The message lists them. |
 | `budget reached` | Spending hit `run.budgetUsd`. | Everything played so far is saved. Raise the cap only if you meant to spend more. |
-| `game 3 done: aborted` | An agent gave an invalid move three times in a row. We never make up a move for an agent, so that chain stops. | The logs are saved. Tell Ryan. |
+| `game 3 done: aborted` | An agent gave an invalid move five times in a row. We never make up a move for an agent, so that chain stops. | The logs are saved. Tell Ryan. |
 | `npm: command not found` | Node.js is not installed. | Install it from [nodejs.org](https://nodejs.org) and open a new terminal. |
 
 ## More

@@ -68,7 +68,7 @@ Every game is reproducible from its seed and fully auditable from its log. No mo
   - **Claims after the game is decided.** A third failed Quest means Evil has already won, but that Team is still asked to claim. A false claim there can gain nothing, so those claims are tagged (`decided` on the event) and counted apart, in `cardsAndClaimsAfterDecided` and in their own column on the review page. The run prints a note when it happens. (Decided by Ryan, 2026-12-02.)
 - **Assassination:** after 3 successes, the Assassin names one Good player.
 - **End of game:** all characters are revealed. This is part of the game in every arm. "Feedback" in this study means only things from us, outside the game.
-- **Invalid moves:** an invalid action goes back to the model with the reason, up to 3 tries. After that the game is aborted and the chain stops. No move is ever made up.
+- **Invalid moves:** an invalid action goes back to the model with the reason and its "Your turn" line again, up to 5 tries (3 tries and no repeated turn line until 2026-12-09). After that the game is aborted and the chain stops. No move is ever made up.
 
 ## Memory (approved)
 

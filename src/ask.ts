@@ -41,6 +41,11 @@ export async function ask<T>(o: {
   briefing: string
   /** The tool the model must call. */
   tool: string
+  /**
+   * Repeated after the reason when a reply is invalid, so the model is told
+   * again what it must do. Seats pass their "Your turn" line.
+   */
+  reminder?: string
   check: (args: Record<string, unknown>) => { ok: true; value: T } | { ok: false; reason: string }
   ctx: AskContext
   /** Fields written on every log line for this question, `type` included. */
@@ -115,7 +120,9 @@ export async function ask<T>(o: {
     if (checked.ok) return checked.value
     ctx.totals.invalid += 1
     lastReason = checked.reason
-    briefing = `${RETRY_PREFIX} ${checked.reason} Call ${o.tool} again.`
+    briefing = o.reminder
+      ? `${RETRY_PREFIX} ${checked.reason} Try again.\n${o.reminder}`
+      : `${RETRY_PREFIX} ${checked.reason} Call ${o.tool} again.`
   }
   throw new NoValidReply(lastReason)
 }

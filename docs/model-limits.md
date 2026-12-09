@@ -28,7 +28,7 @@ Last checked against the code and the 10-player pilot logs on 2026-12-07.
 | Limit | Value | Told to the agent? | Enforced? |
 |---|---|---|---|
 | Public message length | 1,000 characters | Yes | Yes, with slack: up to 1,250 is accepted, longer is sent back |
-| Tries per turn | 3 | No | Yes. After 3 invalid tries the game is aborted and the chain stops. No move is ever made up |
+| Tries per turn | 5 (3 until 2026-12-09) | No | Yes. After 5 invalid tries in a row the game is aborted and the chain stops. After each invalid try the seat is told the reason and its turn again. No move is ever made up |
 | Actions per turn | 1 | Yes | Yes. Only the first `submit_action` call counts |
 | Claim after a Quest | "Success", "Fail", or "I'd rather not say" | Yes | Yes |
 | Sentence added to a claim | "one sentence" | Yes | No. Only the 1,000 character limit applies |

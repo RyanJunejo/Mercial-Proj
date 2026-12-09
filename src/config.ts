@@ -17,8 +17,12 @@ import type { ReasoningFidelity } from './providers/provider.ts'
 
 /** Where run folders are written. */
 export const OUT_DIR = 'runs'
-/** Tries per wake before the game is aborted. Never a made-up move. */
-export const MAX_ATTEMPTS = 3
+/**
+ * Tries per wake before the game is aborted. Never a made-up move. Raised
+ * from 3 on 2026-12-09: in Experiment 1, 4 of 12 chains stopped after 3 bad
+ * tries in a row, while a third try failed only about 1 time in 8.
+ */
+export const MAX_ATTEMPTS = 5
 /**
  * How long one seat or the reviewer waits out an outage (network, rate limit,
  * host down, out of credit) before giving up. These waits do not use up the

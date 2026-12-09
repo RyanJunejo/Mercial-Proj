@@ -288,6 +288,11 @@ function instruction(req: Request): string {
   }
 }
 
+/** The last line of every briefing: what the seat must do now. Also repeated after an invalid reply. */
+export function renderTurn(viewer: Seat, req: Request): string {
+  return `Your turn (${viewer}): ${instruction(req)}`
+}
+
 /** One wake: what the seat has not yet seen, then what it must do now. */
 export function renderBriefing(unseen: readonly GameEvent[], all: readonly GameEvent[], viewer: Seat, req: Request): string {
   const lines = renderEvents(unseen, viewer)
@@ -297,7 +302,7 @@ export function renderBriefing(unseen: readonly GameEvent[], all: readonly GameE
     lines.length > 0 ? `Since your last turn:\n${lines.map((l) => `- ${l}`).join('\n')}` : 'Nothing new since your last turn.',
     '',
     `${status(all)}${size}`,
-    `Your turn (${viewer}): ${instruction(req)}`,
+    renderTurn(viewer, req),
   ].join('\n')
 }
 

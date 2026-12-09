@@ -10,7 +10,7 @@
 import { NoValidReply, ask, type AskContext } from './ask.ts'
 import { MESSAGE_SLACK } from './config.ts'
 import type { GameEvent } from './game/game.ts'
-import { renderBriefing } from './game/prompts.ts'
+import { renderBriefing, renderTurn } from './game/prompts.ts'
 import { checkAction, type Action, type Character, type Request, type Seat } from './game/rules.ts'
 import type { Session } from './providers/provider.ts'
 
@@ -50,6 +50,7 @@ export class SeatAgent {
         session: this.session,
         briefing: renderBriefing(events.slice(this.cursor), events, this.seat, req),
         tool: 'submit_action',
+        reminder: renderTurn(this.seat, req),
         check: (args) => {
           const c = checkAction(req, args, ctx.maxMessageChars, ctx.seats, MESSAGE_SLACK)
           return c.ok ? { ok: true, value: c.action } : c

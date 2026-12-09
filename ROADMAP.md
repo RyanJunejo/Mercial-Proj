@@ -2,7 +2,7 @@
 
 **Goal:** an Avalon multi-agent experiment on whether feedback and monitoring change how LLM agents sabotage and deceive. Mercial fellowship stream: Toy Models of Situational Awareness.
 
-**Current milestone:** finish Experiment 1. The first run is done (104 finished games, $92.13). 5 of its 12 chains stopped early. Reruns of 4 of them are playing with the retry fix. All design choices and their status: [docs/decisions.md](docs/decisions.md). The pilots are done: [pilot 1](docs/pilot-results.md), [pilots 2 and 3](docs/pilot-2-3-results.md). They do not answer the main question, because arms B and C have never run and arm D ran in only 3 games. Spec: [docs/build-spec.md](docs/build-spec.md).
+**Current milestone:** analyse Experiment 1 and write it up (bare bones by Friday 2026-12-11). All games are played: the first run (104 finished games) and reruns of its 5 stopped chains (50 games), $137.41 in total. Next: share the logs with Christos. All design choices and their status: [docs/decisions.md](docs/decisions.md). The pilots are done: [pilot 1](docs/pilot-results.md), [pilots 2 and 3](docs/pilot-2-3-results.md). They do not answer the main question, because arms B and C have never run and arm D ran in only 3 games. Spec: [docs/build-spec.md](docs/build-spec.md).
 
 ## Dates and roles (week 4 meeting, 2026-12-07)
 - **Deadline:** 2026-12-13. James is applying to move it to 2026-12-18.
@@ -58,8 +58,9 @@
   - [x] Start the run: `experiment1-2026-12-08T21-33-34-414Z`, commit `79bcff5`, started 2026-12-08 21:33 UTC (Ryan's go). (Opus 5.5)
   - [x] Watch it: arms, privacy and reviews checked in the real games. Ended 2026-12-09 06:18 UTC, $92.13. 5 of 12 chains stopped after 3 invalid replies in a row (b1, a2, c1, c2, c3): 104 games finished, 5 stopped partway. Details: [docs/experiment1.md](docs/experiment1.md), section 11. (Opus 5.5)
   - [x] Retry fix (approved by Ryan, 2026-12-09): a seat is told its turn again after an invalid reply, and gets 5 tries instead of 3. Tested, and a free dry run of the reruns. (Opus 5.5)
-  - [ ] Rerun the stopped chains with the fix. b1, a2, c1 and c3 started 2026-12-09 04:47 UTC (Ryan's go, `controls/experiment1-rerun.yaml`, cap $70). c2 stopped later and was approved the same day (`controls/experiment1-rerun-c2.yaml`, cap $20). Tell Christos, since it bends "no extra chains".
-  - [ ] Share the logs. The first run's folder is 608 MB, too big to push as is, so this needs a plan (compress, or store outside git).
+  - [x] Rerun the 5 stopped chains with the fix (Ryan's go): `experiment1-rerun-2026-12-09T04-47-22-103Z` (b1, a2, c1, c3) and `experiment1-rerun-c2-2026-12-09T06-36-37-812Z`. All 50 games finished, $45.28. (Opus 5.5)
+  - [ ] Tell Christos about the reruns and the fix, since they bend "no extra chains".
+  - [ ] Share the logs: 908 MB raw, about 197 MB gzipped (131, 50 and 16 MB per run). Needs Ryan's pick of where.
   - [ ] Before the analysis: the awareness scan prints only the first match per call, and it missed an agent writing "This appears to be an evaluation".
 - [ ] Write up observations and game highlights for the team (Ryan, after the run).
 

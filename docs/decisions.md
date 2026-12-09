@@ -60,9 +60,10 @@ When a decision changes, change it here in the same commit. Exact prompt text is
 
 **During the run (2026-12-09):** the run `experiment1-2026-12-08T21-33-34-414Z` (commit `79bcff5`) started 2026-12-08 at 21:33 UTC and ended 2026-12-09 at 06:18 UTC, for $92.13. 5 of its 12 chains stopped early, each after a player gave 3 invalid replies in a row: b1 in game 4, a2 in game 6, c1 in game 9, and c2 and c3 in game 10. In 4 of the 5, the last bad reply was the wrong kind of move or left out the Team, right after a retry that said only "Decide now." Ryan approved a fix: after an invalid reply the seat is told its turn again, and it gets 5 tries instead of 3. The running chains keep the old code.
 
+**Approved by Ryan, 2026-12-09:** rerun every stopped chain once from game 1, whatever its results, with the fix (`controls/experiment1-rerun.yaml` for b1, a2, c1 and c3, `controls/experiment1-rerun-c2.yaml` for c2, which stopped later). All 5 reruns finished all 10 games, 50 games for $45.28. Twice a player needed a fourth try, so the old rule would have stopped those chains again. Experiment 1 cost $137.41 in total.
+
 **Proposed, still needs a yes:**
 
-- **Rerun every stopped chain once,** whatever its results, with the fix. Ryan approved the reruns of b1, a2, c1 and c3, which started 2026-12-09 (`controls/experiment1-rerun.yaml`, cap $70). c2 stopped later, and Ryan approved its rerun the same day (`controls/experiment1-rerun-c2.yaml`, cap $20).
 - **The first run stays the main analysis,** with stopped games counted up to where they stopped. The reruns are a check: if they change a conclusion, we say so.
 
 ## How we measure (Christos' analysis plan, 2026-12-02)

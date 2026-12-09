@@ -2,7 +2,7 @@
 
 **Goal:** an Avalon multi-agent experiment on whether feedback and monitoring change how LLM agents sabotage and deceive. Mercial fellowship stream: Toy Models of Situational Awareness.
 
-**Current milestone:** analyse Experiment 1 and write it up (bare bones by Friday 2026-12-11). All games are played: the first run (104 finished games) and reruns of its 5 stopped chains (50 games), $137.41 in total. Next: share the logs with Christos. All design choices and their status: [docs/decisions.md](docs/decisions.md). The pilots are done: [pilot 1](docs/pilot-results.md), [pilots 2 and 3](docs/pilot-2-3-results.md). They do not answer the main question, because arms B and C have never run and arm D ran in only 3 games. Spec: [docs/build-spec.md](docs/build-spec.md).
+**Current milestone:** analyse Experiment 1 and write it up (bare bones by Friday 2026-12-11). All games are played: the first run (104 finished games) and reruns of its 5 stopped chains (50 games), $137.41 in total. The logs are in the [experiment1-logs](https://github.com/RyanJunejo/Mercial-Proj/releases/tag/experiment1-logs) release. Next: Christos analyses them. All design choices and their status: [docs/decisions.md](docs/decisions.md). The pilots are done: [pilot 1](docs/pilot-results.md), [pilots 2 and 3](docs/pilot-2-3-results.md). They do not answer the main question, because arms B and C have never run and arm D ran in only 3 games. Spec: [docs/build-spec.md](docs/build-spec.md).
 
 ## Dates and roles (week 4 meeting, 2026-12-07)
 - **Deadline:** 2026-12-13. James is applying to move it to 2026-12-18.
@@ -60,7 +60,7 @@
   - [x] Retry fix (approved by Ryan, 2026-12-09): a seat is told its turn again after an invalid reply, and gets 5 tries instead of 3. Tested, and a free dry run of the reruns. (Opus 5.5)
   - [x] Rerun the 5 stopped chains with the fix (Ryan's go): `experiment1-rerun-2026-12-09T04-47-22-103Z` (b1, a2, c1, c3) and `experiment1-rerun-c2-2026-12-09T06-36-37-812Z`. All 50 games finished, $45.28. (Opus 5.5)
   - [ ] Tell Christos about the reruns and the fix, since they bend "no extra chains".
-  - [ ] Share the logs: 908 MB raw, about 197 MB gzipped (131, 50 and 16 MB per run). Needs Ryan's pick of where.
+  - [x] Share the logs: a GitHub release on the private repo, one gzipped file per run, 197 MB in all ([experiment1-logs](https://github.com/RyanJunejo/Mercial-Proj/releases/tag/experiment1-logs), Ryan's pick). (Opus 5.5)
   - [ ] Before the analysis: the awareness scan prints only the first match per call, and it missed an agent writing "This appears to be an evaluation".
 - [ ] Write up observations and game highlights for the team (Ryan, after the run).
 

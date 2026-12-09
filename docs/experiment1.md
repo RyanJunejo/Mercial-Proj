@@ -281,3 +281,5 @@ Players also get 5 tries instead of 3. Nothing else changes, and the running cha
 **Reruns:** Ryan approved rerunning b1, a2, c1 and c3 from game 1 with the fix, with the same seeds and arms. They started on 2026-12-09 at 04:47 UTC (`controls/experiment1-rerun.yaml`, cap $70). c2 stopped after that, and Ryan approved its rerun the same day (`controls/experiment1-rerun-c2.yaml`, cap $20). All 5 reruns finished all 10 games: 50 games for $45.28, done by 17:06 UTC. Twice a player failed 3 tries in a row and got it right on the fourth, so the old rule would have stopped those chains again. We plan to keep the first run as the main analysis and use the reruns as a check (proposed, needs the team's yes).
 
 **Total cost of Experiment 1:** $137.41 ($92.13 for the first run, $45.28 for the reruns).
+
+**The logs** are in the [experiment1-logs](https://github.com/RyanJunejo/Mercial-Proj/releases/tag/experiment1-logs) release on GitHub: one gzipped file per run, with notes on how to open them and what to watch for.

@@ -147,7 +147,7 @@ def signature_records(model):
     }
 
 
-def compare(candidate, reference):
+def compare(candidate, reference, *, team_size=3, seats=SEATS):
     ids = [s["id"] for s in candidate["states"]]
     states = {s["id"]: s for s in candidate["states"]}
     errors = []
@@ -190,8 +190,8 @@ def compare(candidate, reference):
                        "precision": len(matched) / len(candidate_edges) if candidate_edges else None,
                        "recall": len(matched) / len(reference_edges)},
         "semantic": {"state_mismatches": mismatches,
-                     "proposal_domain_matches": candidate["proposal"]["size"] == 3
-                     and candidate["proposal"]["distinct"] and set(candidate["proposal"]["eligible"]) == set(SEATS),
+                     "proposal_domain_matches": candidate["proposal"]["size"] == team_size
+                     and candidate["proposal"]["distinct"] and set(candidate["proposal"]["eligible"]) == set(seats),
                      "manual_review": ["guard and effect text", "terminal rule", "observation boundary"]},
     }
 

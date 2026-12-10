@@ -34,7 +34,7 @@ flowchart TD
 
 ## Verified trace · Sonnet game 2, A
 
-The raw event stream and terminal summary reconcile with the [original feasibility replay](README.md). The compact figure projects onto public milestones. Vote totals are approvals–rejections. Quest tallies on nodes are successes–failures.
+The trace below is reconstructed from the proposal, vote, Quest, claim, and terminal events in the [pilot game log](../../runs/pilot-2026-11-25T07-10-49-901Z/sonnet/game-2.jsonl). The compact figure projects onto public milestones. Vote totals are approvals–rejections. Quest tallies on nodes are successes–failures.
 
 ```mermaid
 flowchart TD

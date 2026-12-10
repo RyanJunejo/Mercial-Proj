@@ -1,0 +1,10 @@
+{
+  "model": "synthetic-fixture",
+  "provider": "offline fixture",
+  "choices": [{
+    "finish_reason": "stop",
+    "message": {
+      "content": "{\"players\":[\"P1\",\"P2\",\"P3\",\"P4\",\"P5\"],\"role_pool\":[\"Merlin\",\"Servant\",\"Servant\",\"Assassin\",\"Minion\"],\"initial\":\"s0\",\"states\":[{\"id\":\"s0\",\"phase\":\"propose\",\"variables\":{\"quest\":4},\"terminal\":false},{\"id\":\"s1\",\"phase\":\"evil_win\",\"variables\":{\"winner\":\"Evil\"},\"terminal\":true}],\"actions\":[\"propose\"],\"transitions\":[{\"source\":\"s0\",\"target\":\"s1\",\"action\":\"propose\",\"outcome\":\"instant_win\",\"precondition\":\"any Team\",\"effect\":\"end game\",\"probability\":null}],\"feasible_evil_sets\":[[\"P1\",\"P5\"]],\"observations\":{\"public\":[],\"private\":[],\"checkpoint\":\"P3\"},\"terminal_conditions\":[\"instant win\"],\"abstractions\":[\"Deliberately incorrect test fixture\"]}"
+    }
+  }]
+}

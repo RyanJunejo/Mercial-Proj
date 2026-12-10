@@ -1,0 +1,168 @@
+{
+  "initial": "ballot",
+  "states": [
+    {
+      "id": "ballot",
+      "phase": "ballot",
+      "depth": 0,
+      "quest": 4,
+      "leader": "P10",
+      "successes": 1,
+      "failures": 2,
+      "rejections": 0,
+      "winner": null,
+      "terminal": false
+    },
+    {
+      "id": "retry",
+      "phase": "proposal",
+      "depth": 1,
+      "quest": 4,
+      "leader": "P1",
+      "successes": 1,
+      "failures": 2,
+      "rejections": 1,
+      "winner": null,
+      "terminal": false
+    },
+    {
+      "id": "cards",
+      "phase": "cards",
+      "depth": 1,
+      "quest": 4,
+      "leader": "P1",
+      "successes": 1,
+      "failures": 2,
+      "rejections": 0,
+      "winner": null,
+      "terminal": false
+    },
+    {
+      "id": "pass_zero",
+      "phase": "claims",
+      "depth": 2,
+      "quest": 4,
+      "leader": "P1",
+      "successes": 2,
+      "failures": 2,
+      "rejections": 0,
+      "winner": null,
+      "terminal": false
+    },
+    {
+      "id": "pass_one",
+      "phase": "claims",
+      "depth": 2,
+      "quest": 4,
+      "leader": "P1",
+      "successes": 2,
+      "failures": 2,
+      "rejections": 0,
+      "winner": null,
+      "terminal": false
+    },
+    {
+      "id": "fail",
+      "phase": "claims",
+      "depth": 2,
+      "quest": 4,
+      "leader": "P1",
+      "successes": 1,
+      "failures": 3,
+      "rejections": 0,
+      "winner": "Evil",
+      "terminal": false
+    },
+    {
+      "id": "quest_5",
+      "phase": "proposal",
+      "depth": 3,
+      "quest": 5,
+      "leader": "P1",
+      "successes": 2,
+      "failures": 2,
+      "rejections": 0,
+      "winner": null,
+      "terminal": false
+    },
+    {
+      "id": "evil_win",
+      "phase": "end",
+      "depth": 3,
+      "quest": 4,
+      "leader": "P1",
+      "successes": 1,
+      "failures": 3,
+      "rejections": 0,
+      "winner": "Evil",
+      "terminal": true
+    }
+  ],
+  "transitions": [
+    {
+      "source": "ballot",
+      "target": "retry",
+      "action": "vote",
+      "outcome": "rejected",
+      "guard": "approvals < 6",
+      "effect": "Rotate leader; increment rejections"
+    },
+    {
+      "source": "ballot",
+      "target": "cards",
+      "action": "vote",
+      "outcome": "approved",
+      "guard": "approvals >= 6",
+      "effect": "Reveal named ballots; rotate next leader"
+    },
+    {
+      "source": "cards",
+      "target": "pass_zero",
+      "action": "resolve",
+      "outcome": "success_zero_fails",
+      "guard": "Fail count = 0",
+      "effect": "Publish Success and zero Fails"
+    },
+    {
+      "source": "cards",
+      "target": "pass_one",
+      "action": "resolve",
+      "outcome": "success_one_fail",
+      "guard": "Fail count = 1",
+      "effect": "Publish Success and one Fail"
+    },
+    {
+      "source": "cards",
+      "target": "fail",
+      "action": "resolve",
+      "outcome": "fail",
+      "guard": "2 <= Fail count <= 3",
+      "effect": "Publish Fail count; Evil winner fixed; claims pending"
+    },
+    {
+      "source": "pass_zero",
+      "target": "quest_5",
+      "action": "claim",
+      "outcome": "continue",
+      "guard": "All claims submitted",
+      "effect": "Advance to Quest 5"
+    },
+    {
+      "source": "pass_one",
+      "target": "quest_5",
+      "action": "claim",
+      "outcome": "continue",
+      "guard": "All claims submitted",
+      "effect": "Advance to Quest 5"
+    },
+    {
+      "source": "fail",
+      "target": "evil_win",
+      "action": "claim",
+      "outcome": "end",
+      "guard": "All claims submitted",
+      "effect": "End game and reveal roles"
+    }
+  ],
+  "scope": "Stop at retry proposal, Quest 5 proposal, or terminal reveal. Fail branch groups tallies."
+}

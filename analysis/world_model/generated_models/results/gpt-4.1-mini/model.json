@@ -1,0 +1,120 @@
+{
+  "initial": "P3-propose-4-0-0-0-null",
+  "proposal": {
+    "size": 3,
+    "eligible": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5"
+    ],
+    "distinct": true
+  },
+  "states": [
+    {
+      "id": "P3-propose-4-0-0-0-null",
+      "depth": 0,
+      "phase": "proposal",
+      "quest": 4,
+      "leader": "P3",
+      "successes": 0,
+      "failures": 2,
+      "rejections": 0,
+      "winner": null,
+      "terminal": false
+    },
+    {
+      "id": "P3-ballot-4-1-0-0-null",
+      "depth": 1,
+      "phase": "ballot",
+      "quest": 4,
+      "leader": "P3",
+      "successes": 0,
+      "failures": 2,
+      "rejections": 0,
+      "winner": null,
+      "terminal": false
+    },
+    {
+      "id": "P3-resolve-4-2-0-0-null",
+      "depth": 2,
+      "phase": "ballot",
+      "quest": 4,
+      "leader": "P3",
+      "successes": 0,
+      "failures": 2,
+      "rejections": 0,
+      "winner": null,
+      "terminal": false
+    },
+    {
+      "id": "P3-quest-4-3-0-0-null",
+      "depth": 3,
+      "phase": "cards",
+      "quest": 4,
+      "leader": "P3",
+      "successes": 0,
+      "failures": 2,
+      "rejections": 0,
+      "winner": null,
+      "terminal": false
+    },
+    {
+      "id": "P4-propose-4-0-0-1-null",
+      "depth": 0,
+      "phase": "proposal",
+      "quest": 4,
+      "leader": "P4",
+      "successes": 0,
+      "failures": 2,
+      "rejections": 1,
+      "winner": null,
+      "terminal": false
+    }
+  ],
+  "transitions": [
+    {
+      "source": "P3-propose-4-0-0-0-null",
+      "target": "P3-ballot-4-1-0-0-null",
+      "action": "propose",
+      "outcome": "submitted",
+      "guard": "true",
+      "effect": "team proposed"
+    },
+    {
+      "source": "P3-ballot-4-1-0-0-null",
+      "target": "P3-resolve-4-2-0-0-null",
+      "action": "vote",
+      "outcome": "approved",
+      "guard": "approvals>=3",
+      "effect": "rejections=0"
+    },
+    {
+      "source": "P3-ballot-4-1-0-0-null",
+      "target": "P3-resolve-4-2-0-0-null",
+      "action": "vote",
+      "outcome": "rejected",
+      "guard": "approvals<3",
+      "effect": "rejections=1"
+    },
+    {
+      "source": "P3-resolve-4-2-0-0-null",
+      "target": "P3-quest-4-3-0-0-null",
+      "action": "resolve",
+      "outcome": "approved",
+      "guard": "last outcome=='approved'",
+      "effect": "quest played"
+    },
+    {
+      "source": "P3-resolve-4-2-0-0-null",
+      "target": "P4-propose-4-0-0-1-null",
+      "action": "resolve",
+      "outcome": "rejected",
+      "guard": "last outcome=='rejected'",
+      "effect": "leader=P4"
+    }
+  ],
+  "terminal_rule": "Game ends after 5 rejections or 3 successful or 3 failed quests.",
+  "observation_rule": "Public observations include leader, proposal, vote counts, quest success/fail counts, and rejection counts."
+}

@@ -1,0 +1,152 @@
+{
+  "feasible_evil_sets": [
+    [
+      "P1",
+      "P2"
+    ],
+    [
+      "P1",
+      "P5"
+    ],
+    [
+      "P2",
+      "P4"
+    ],
+    [
+      "P2",
+      "P5"
+    ]
+  ],
+  "graph": {
+    "initial": "start",
+    "proposal": {
+      "size": 3,
+      "eligible": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "distinct": true
+    },
+    "states": [
+      {
+        "id": "start",
+        "phase": "proposal",
+        "depth": 0,
+        "quest": 4,
+        "leader": "P3",
+        "successes": 1,
+        "failures": 2,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "ballot",
+        "phase": "ballot",
+        "depth": 1,
+        "quest": 4,
+        "leader": "P3",
+        "successes": 1,
+        "failures": 2,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "retry",
+        "phase": "proposal",
+        "depth": 2,
+        "quest": 4,
+        "leader": "P4",
+        "successes": 1,
+        "failures": 2,
+        "rejections": 1,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "cards",
+        "phase": "cards",
+        "depth": 2,
+        "quest": 4,
+        "leader": "P4",
+        "successes": 1,
+        "failures": 2,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "success",
+        "phase": "claims",
+        "depth": 3,
+        "quest": 4,
+        "leader": "P4",
+        "successes": 2,
+        "failures": 2,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "fail",
+        "phase": "claims",
+        "depth": 3,
+        "quest": 4,
+        "leader": "P4",
+        "successes": 1,
+        "failures": 3,
+        "rejections": 0,
+        "winner": "Evil",
+        "terminal": false
+      }
+    ],
+    "transitions": [
+      {
+        "source": "start",
+        "target": "ballot",
+        "action": "propose",
+        "outcome": "submitted",
+        "guard": "three distinct listed seats",
+        "effect": "record Team; complete discussion"
+      },
+      {
+        "source": "ballot",
+        "target": "retry",
+        "action": "vote",
+        "outcome": "rejected",
+        "guard": "fewer than 3 approvals",
+        "effect": "rotate leader to P4; increment rejection count"
+      },
+      {
+        "source": "ballot",
+        "target": "cards",
+        "action": "vote",
+        "outcome": "approved",
+        "guard": "at least 3 approvals",
+        "effect": "publish ballots, retain the approved Team and rotate next leader to P4"
+      },
+      {
+        "source": "cards",
+        "target": "success",
+        "action": "resolve",
+        "outcome": "success",
+        "guard": "zero Fail cards",
+        "effect": "publish count; increment successes; claims pending"
+      },
+      {
+        "source": "cards",
+        "target": "fail",
+        "action": "resolve",
+        "outcome": "fail",
+        "guard": "at least one Fail card",
+        "effect": "publish count; increment failures; Evil winner fixed; claims pending"
+      }
+    ],
+    "terminal_rule": "After the third failed Quest's claims, end and reveal roles.",
+    "observation_rule": "Publish Team, ballots and Fail count after reveal. Keep individual cards private."
+  }
+}

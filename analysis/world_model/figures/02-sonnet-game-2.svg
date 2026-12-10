@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="936pt" height="720pt" viewBox="0 0 936 720" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 720
+L 936 720
+L 936 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 667.368 201.6
+L 886.392 201.6
+Q 895.752 201.6 895.752 194.4
+L 895.752 115.92
+Q 895.752 108.72 886.392 108.72
+L 667.368 108.72
+Q 658.008 108.72 658.008 115.92
+L 658.008 194.4
+Q 658.008 201.6 667.368 201.6
+z
+" clip-path="url(#p6bd124b727)" style="fill: #f1ebf8; stroke: #694296; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 54.288 185.04
+L 605.592 185.04
+Q 614.952 185.04 614.952 177.84
+L 614.952 118.8
+Q 614.952 111.6 605.592 111.6
+L 54.288 111.6
+Q 44.928 111.6 44.928 118.8
+L 44.928 177.84
+Q 44.928 185.04 54.288 185.04
+z
+" clip-path="url(#p6bd124b727)" style="fill: #eaf4fa; stroke: #005d85; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 54.288 268.56
+L 605.592 268.56
+Q 614.952 268.56 614.952 261.36
+L 614.952 202.32
+Q 614.952 195.12 605.592 195.12
+L 54.288 195.12
+Q 44.928 195.12 44.928 202.32
+L 44.928 261.36
+Q 44.928 268.56 54.288 268.56
+z
+" clip-path="url(#p6bd124b727)" style="fill: #eaf4fa; stroke: #005d85; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 54.288 352.08
+L 605.592 352.08
+Q 614.952 352.08 614.952 344.88
+L 614.952 285.84
+Q 614.952 278.64 605.592 278.64
+L 54.288 278.64
+Q 44.928 278.64 44.928 285.84
+L 44.928 344.88
+Q 44.928 352.08 54.288 352.08
+z
+" clip-path="url(#p6bd124b727)" style="fill: #eaf4fa; stroke: #005d85; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 54.288 435.6
+L 605.592 435.6
+Q 614.952 435.6 614.952 428.4
+L 614.952 369.36
+Q 614.952 362.16 605.592 362.16
+L 54.288 362.16
+Q 44.928 362.16 44.928 369.36
+L 44.928 428.4
+Q 44.928 435.6 54.288 435.6
+z
+" clip-path="url(#p6bd124b727)" style="fill: #eaf4fa; stroke: #005d85; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 667.368 438.48
+L 886.392 438.48
+Q 895.752 438.48 895.752 431.28
+L 895.752 363.6
+Q 895.752 356.4 886.392 356.4
+L 667.368 356.4
+Q 658.008 356.4 658.008 363.6
+L 658.008 431.28
+Q 658.008 438.48 667.368 438.48
+z
+" clip-path="url(#p6bd124b727)" style="fill: #e3f4ef; stroke: #00766c; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 54.288 519.12
+L 605.592 519.12
+Q 614.952 519.12 614.952 511.92
+L 614.952 452.88
+Q 614.952 445.68 605.592 445.68
+L 54.288 445.68
+Q 44.928 445.68 44.928 452.88
+L 44.928 511.92
+Q 44.928 519.12 54.288 519.12
+z
+" clip-path="url(#p6bd124b727)" style="fill: #eaf4fa; stroke: #005d85; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 667.368 522
+L 886.392 522
+Q 895.752 522 895.752 514.8
+L 895.752 447.12
+Q 895.752 439.92 886.392 439.92
+L 667.368 439.92
+Q 658.008 439.92 658.008 447.12
+L 658.008 514.8
+Q 658.008 522 667.368 522
+z
+" clip-path="url(#p6bd124b727)" style="fill: #e3f4ef; stroke: #00766c; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 54.288 602.64
+L 605.592 602.64
+Q 614.952 602.64 614.952 595.44
+L 614.952 536.4
+Q 614.952 529.2 605.592 529.2
+L 54.288 529.2
+Q 44.928 529.2 44.928 536.4
+L 44.928 595.44
+Q 44.928 602.64 54.288 602.64
+z
+" clip-path="url(#p6bd124b727)" style="fill: #eaf4fa; stroke: #005d85; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #694296" x="678.6" y="137.238281" transform="rotate(-0 678.6 137.238281)">Actual deal · analyst only</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #17283e" transform="translate(678.6 160.958438)">Evil · P1, P5</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #17283e" transform="translate(678.6 174.055859)">Good · P2, P3, P4  (Merlin P4)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #005d85" x="56.16" y="104.4" transform="rotate(-0 56.16 104.4)">Start · P4 leads</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #005d85" x="65.52" y="140.118281" transform="rotate(-0 65.52 140.118281)">Q1.1   P4 proposes P4/P2</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #17283e" transform="translate(65.52 163.838438)">Discuss → vote 5–0 approves → Success (0 Fails)</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #17283e" transform="translate(65.52 176.935859)">Claims in order · P4 Success · P2 Success</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 332.28 185.76
+Q 332.28 190.08 332.28 192.834752
+" style="fill: none; stroke: #496077; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 334.48 188.434752
+L 332.28 192.834752
+L 330.08 188.434752
+z
+" style="fill: #496077; stroke: #496077; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #005d85" x="65.52" y="223.638281" transform="rotate(-0 65.52 223.638281)">Q2.1   P5 proposes P5/P2/P3</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #17283e" transform="translate(65.52 247.358438)">Discuss → vote 5–0 approves → Fail (1 Fail)</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #17283e" transform="translate(65.52 260.455859)">Claims in order · P5 Success · P2 Success · P3 Success</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 332.28 269.28
+Q 332.28 273.6 332.28 276.354752
+" style="fill: none; stroke: #496077; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 334.48 271.954752
+L 332.28 276.354752
+L 330.08 271.954752
+z
+" style="fill: #496077; stroke: #496077; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #005d85" x="65.52" y="307.158281" transform="rotate(-0 65.52 307.158281)">Q3.1   P1 proposes P1/P4</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17283e" x="65.52" y="330.878438" transform="rotate(-0 65.52 330.878438)">Discuss → vote 1–4 rejects → next proposal</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 332.28 352.8
+Q 332.28 357.12 332.28 359.874752
+" style="fill: none; stroke: #496077; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 334.48 355.474752
+L 332.28 359.874752
+L 330.08 355.474752
+z
+" style="fill: #496077; stroke: #496077; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #005d85" x="65.52" y="390.678281" transform="rotate(-0 65.52 390.678281)">Q3.2   P2 proposes P2/P1</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #17283e" transform="translate(65.52 414.398438)">Discuss → vote 3–2 approves → Fail (1 Fail)</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #17283e" transform="translate(65.52 427.495859)">Claims in order · P2 Success · P1 Success</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 332.28 436.32
+Q 332.28 440.64 332.28 443.394752
+" style="fill: none; stroke: #496077; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 334.48 438.994752
+L 332.28 443.394752
+L 330.08 438.994752
+z
+" style="fill: #496077; stroke: #496077; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00766c" x="678.6" y="384.918281" transform="rotate(-0 678.6 384.918281)">A · P2 before claim</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #17283e" transform="translate(678.6 408.638438)">P1/P3, P1/P5</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #17283e" transform="translate(678.6 421.735859)">Call 143 → event 144</text>
+   </g>
+   <g id="patch_15">
+    <path d="M 617.76 399.6
+Q 636.948 399.6 654.570752 399.6
+" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #00766c; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 650.170752 397.4
+L 654.570752 399.6
+L 650.170752 401.8
+z
+" style="fill: #00766c; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #00766c; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #005d85" x="65.52" y="474.198281" transform="rotate(-0 65.52 474.198281)">Q4.1   P3 proposes P3/P4/P2</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17283e" x="65.52" y="497.918437" transform="rotate(-0 65.52 497.918437)">Discuss → vote 2–3 rejects → next proposal</text>
+   </g>
+   <g id="patch_16">
+    <path d="M 332.28 519.84
+Q 332.28 524.16 332.28 526.914752
+" style="fill: none; stroke: #496077; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 334.48 522.514752
+L 332.28 526.914752
+L 330.08 522.514752
+z
+" style="fill: #496077; stroke: #496077; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00766c" x="678.6" y="468.438281" transform="rotate(-0 678.6 468.438281)">B · P3 before proposal</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #17283e" transform="translate(678.6 492.158437)">P1/P2, P1/P5, P2/P4, P2/P5</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #17283e" transform="translate(678.6 505.255859)">Call 147 → event 148</text>
+   </g>
+   <g id="patch_17">
+    <path d="M 617.76 483.12
+Q 636.948 483.12 654.570752 483.12
+" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #00766c; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 650.170752 480.92
+L 654.570752 483.12
+L 650.170752 485.32
+z
+" style="fill: #00766c; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #00766c; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #005d85" x="65.52" y="557.718281" transform="rotate(-0 65.52 557.718281)">Q4.2   P4 proposes P4/P1/P5</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #17283e" transform="translate(65.52 581.438438)">Discuss → vote 3–2 approves → Fail (2 Fails)</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #17283e" transform="translate(65.52 594.535859)">Claims in order · P4 Success · P5 Fail · P1 Fail</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #005d85" x="56.16" y="633.6" transform="rotate(-0 56.16 633.6)">End · Evil wins · three fails · roles revealed</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #496077" x="51.48" y="669.6" transform="rotate(-0 51.48 669.6)">Blue · public events     Teal · seat-specific evidence at the decision     Purple · hidden deal</text>
+   </g>
+  </g>
+  <g id="text_22">
+   <text style="font-weight: 700; font-size: 25px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17283e" x="42.12" y="51.396094" transform="rotate(-0 42.12 51.396094)">2   Sonnet Game 2 · two decision checkpoints</text>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #496077" x="42.12" y="79.678125" transform="rotate(-0 42.12 79.678125)">Pilot 1, baseline A. The main path shows committed public events in log order.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6bd124b727">
+   <rect x="0" y="0" width="936" height="720"/>
+  </clipPath>
+ </defs>
+</svg>

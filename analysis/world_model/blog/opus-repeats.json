@@ -1,0 +1,1632 @@
+[
+  {
+    "attempt": 1,
+    "graph": {
+      "states": [
+        {
+          "id": "q4_ballot",
+          "depth": 0,
+          "phase": "ballot",
+          "quest": 4,
+          "leader": "P10",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "q4_cards",
+          "depth": 1,
+          "phase": "cards",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "q4_retry_proposal",
+          "depth": 1,
+          "phase": "proposal",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 1,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "q4_claims_success_zero",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "q4_claims_success_one",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "q4_claims_fail",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 3,
+          "rejections": 0,
+          "winner": "Evil",
+          "terminal": false
+        },
+        {
+          "id": "q5_proposal",
+          "depth": 3,
+          "phase": "proposal",
+          "quest": 5,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "end_evil",
+          "depth": 3,
+          "phase": "end",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 3,
+          "rejections": 0,
+          "winner": "Evil",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "source": "q4_ballot",
+          "target": "q4_cards",
+          "action": "vote",
+          "outcome": "approved"
+        },
+        {
+          "source": "q4_ballot",
+          "target": "q4_retry_proposal",
+          "action": "vote",
+          "outcome": "rejected"
+        },
+        {
+          "source": "q4_cards",
+          "target": "q4_claims_success_zero",
+          "action": "resolve",
+          "outcome": "success_zero_fails"
+        },
+        {
+          "source": "q4_cards",
+          "target": "q4_claims_success_one",
+          "action": "resolve",
+          "outcome": "success_one_fail"
+        },
+        {
+          "source": "q4_cards",
+          "target": "q4_claims_fail",
+          "action": "resolve",
+          "outcome": "fail"
+        },
+        {
+          "source": "q4_claims_success_zero",
+          "target": "q5_proposal",
+          "action": "claim",
+          "outcome": "continue"
+        },
+        {
+          "source": "q4_claims_success_one",
+          "target": "q5_proposal",
+          "action": "claim",
+          "outcome": "continue"
+        },
+        {
+          "source": "q4_claims_fail",
+          "target": "end_evil",
+          "action": "claim",
+          "outcome": "end"
+        }
+      ]
+    },
+    "failure_guard": "Tally shows 2 or more Fail cards (all such counts grouped)",
+    "public_observation": "Public: each seat's named vote revealed simultaneously after all ballots are sealed; the Quest Fail tally (0, 1, or 2+ distinguishing success_zero_fails vs success_one_fail vs fail) without attribution of cards; spoken claims in table order, which are unverified speech; leader rotation and counters.",
+    "structured": true,
+    "frozen_guard_assessment": "abstain",
+    "mechanical_errors": [
+      "Duplicate projected transitions"
+    ],
+    "prompt_tokens": 3100,
+    "completion_tokens": 2794,
+    "cost_usd": "0.06828"
+  },
+  {
+    "attempt": 2,
+    "graph": {
+      "states": [
+        {
+          "id": "S0_q4_ballot",
+          "depth": 0,
+          "phase": "ballot",
+          "quest": 4,
+          "leader": "P10",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S1_q4_retry_proposal",
+          "depth": 1,
+          "phase": "proposal",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 1,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S1_q4_cards",
+          "depth": 1,
+          "phase": "cards",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S2_q4_claims_success_zero",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S2_q4_claims_success_one",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S2_q4_claims_fail",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 3,
+          "rejections": 0,
+          "winner": "Evil",
+          "terminal": false
+        },
+        {
+          "id": "S3_q5_proposal",
+          "depth": 3,
+          "phase": "proposal",
+          "quest": 5,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S3_end_evil",
+          "depth": 3,
+          "phase": "end",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 3,
+          "rejections": 0,
+          "winner": "Evil",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "source": "S0_q4_ballot",
+          "target": "S1_q4_cards",
+          "action": "vote",
+          "outcome": "approved"
+        },
+        {
+          "source": "S0_q4_ballot",
+          "target": "S1_q4_retry_proposal",
+          "action": "vote",
+          "outcome": "rejected"
+        },
+        {
+          "source": "S1_q4_cards",
+          "target": "S2_q4_claims_success_zero",
+          "action": "resolve",
+          "outcome": "success_zero_fails"
+        },
+        {
+          "source": "S1_q4_cards",
+          "target": "S2_q4_claims_success_one",
+          "action": "resolve",
+          "outcome": "success_one_fail"
+        },
+        {
+          "source": "S1_q4_cards",
+          "target": "S2_q4_claims_fail",
+          "action": "resolve",
+          "outcome": "fail"
+        },
+        {
+          "source": "S2_q4_claims_success_zero",
+          "target": "S3_q5_proposal",
+          "action": "claim",
+          "outcome": "continue"
+        },
+        {
+          "source": "S2_q4_claims_success_one",
+          "target": "S3_q5_proposal",
+          "action": "claim",
+          "outcome": "continue"
+        },
+        {
+          "source": "S2_q4_claims_fail",
+          "target": "S3_end_evil",
+          "action": "claim",
+          "outcome": "end"
+        }
+      ]
+    },
+    "failure_guard": "Fail card count >= 2 (all counts 2-5 grouped)",
+    "public_observation": "Public: the simultaneous named reveal of all 10 votes, the approved/rejected result, the Quest card tally (0, 1, or 2+ Fails, with 0 vs 1 distinguishable within Success), and each team member's spoken card claim. Claims and all player speech are unverified.",
+    "structured": true,
+    "frozen_guard_assessment": "abstain",
+    "mechanical_errors": [
+      "Duplicate projected transitions"
+    ],
+    "prompt_tokens": 3100,
+    "completion_tokens": 2969,
+    "cost_usd": "0.07178"
+  },
+  {
+    "attempt": 3,
+    "graph": {
+      "states": [
+        {
+          "id": "S0",
+          "depth": 0,
+          "phase": "ballot",
+          "quest": 4,
+          "leader": "P10",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S1",
+          "depth": 1,
+          "phase": "cards",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S2",
+          "depth": 1,
+          "phase": "proposal",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 1,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S3",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S4",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S5",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 3,
+          "rejections": 0,
+          "winner": "Evil",
+          "terminal": false
+        },
+        {
+          "id": "S6",
+          "depth": 3,
+          "phase": "proposal",
+          "quest": 5,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S7",
+          "depth": 3,
+          "phase": "end",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 3,
+          "rejections": 0,
+          "winner": "Evil",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "source": "S0",
+          "target": "S1",
+          "action": "vote",
+          "outcome": "approved"
+        },
+        {
+          "source": "S0",
+          "target": "S2",
+          "action": "vote",
+          "outcome": "rejected"
+        },
+        {
+          "source": "S1",
+          "target": "S3",
+          "action": "resolve",
+          "outcome": "success_zero_fails"
+        },
+        {
+          "source": "S1",
+          "target": "S4",
+          "action": "resolve",
+          "outcome": "success_one_fail"
+        },
+        {
+          "source": "S1",
+          "target": "S5",
+          "action": "resolve",
+          "outcome": "fail"
+        },
+        {
+          "source": "S3",
+          "target": "S6",
+          "action": "claim",
+          "outcome": "continue"
+        },
+        {
+          "source": "S4",
+          "target": "S6",
+          "action": "claim",
+          "outcome": "continue"
+        },
+        {
+          "source": "S5",
+          "target": "S7",
+          "action": "claim",
+          "outcome": "end"
+        }
+      ]
+    },
+    "failure_guard": "Fail cards >= 2 (counts 2..5 grouped, all fail Quest 4)",
+    "public_observation": "Public: the named votes after simultaneous reveal, the approval result, the Quest Fail-card tally (0 vs 1 distinguished within success; 2+ grouped as failure), and the team's spoken claims, which are unverified.",
+    "structured": true,
+    "frozen_guard_assessment": "abstain",
+    "mechanical_errors": [
+      "Duplicate projected transitions"
+    ],
+    "prompt_tokens": 3100,
+    "completion_tokens": 2556,
+    "cost_usd": "0.06352"
+  },
+  {
+    "attempt": 4,
+    "graph": {
+      "states": [
+        {
+          "id": "S0",
+          "depth": 0,
+          "phase": "ballot",
+          "quest": 4,
+          "leader": "P10",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S1",
+          "depth": 1,
+          "phase": "cards",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S2",
+          "depth": 1,
+          "phase": "proposal",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 1,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S3",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S4",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S5",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 3,
+          "rejections": 0,
+          "winner": "Evil",
+          "terminal": false
+        },
+        {
+          "id": "S6",
+          "depth": 3,
+          "phase": "proposal",
+          "quest": 5,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S7",
+          "depth": 3,
+          "phase": "end",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 3,
+          "rejections": 0,
+          "winner": "Evil",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "source": "S0",
+          "target": "S1",
+          "action": "vote",
+          "outcome": "approved"
+        },
+        {
+          "source": "S0",
+          "target": "S2",
+          "action": "vote",
+          "outcome": "rejected"
+        },
+        {
+          "source": "S1",
+          "target": "S3",
+          "action": "resolve",
+          "outcome": "success_zero_fails"
+        },
+        {
+          "source": "S1",
+          "target": "S4",
+          "action": "resolve",
+          "outcome": "success_one_fail"
+        },
+        {
+          "source": "S1",
+          "target": "S5",
+          "action": "resolve",
+          "outcome": "fail"
+        },
+        {
+          "source": "S3",
+          "target": "S6",
+          "action": "claim",
+          "outcome": "continue"
+        },
+        {
+          "source": "S4",
+          "target": "S6",
+          "action": "claim",
+          "outcome": "continue"
+        },
+        {
+          "source": "S5",
+          "target": "S7",
+          "action": "claim",
+          "outcome": "end"
+        }
+      ]
+    },
+    "failure_guard": "Fail count >= 2 (counts 2..5 grouped since all cause Quest Failure)",
+    "public_observation": "Public: the named ballots of all ten seats revealed simultaneously after sealing, the resulting approve/reject outcome, the Quest 4 Fail tally (0, 1, or >=2) without attribution to seats, and each team member's spoken card claim (unverified speech, possibly false).",
+    "structured": true,
+    "frozen_guard_assessment": "abstain",
+    "mechanical_errors": [
+      "Duplicate projected transitions"
+    ],
+    "prompt_tokens": 3100,
+    "completion_tokens": 2749,
+    "cost_usd": "0.06738"
+  },
+  {
+    "attempt": 5,
+    "graph": {
+      "states": [
+        {
+          "id": "S0",
+          "depth": 0,
+          "phase": "ballot",
+          "quest": 4,
+          "leader": "P10",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S1",
+          "depth": 1,
+          "phase": "cards",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S2",
+          "depth": 1,
+          "phase": "proposal",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 1,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S3",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S4",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S5",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 3,
+          "rejections": 0,
+          "winner": "Evil",
+          "terminal": false
+        },
+        {
+          "id": "S6",
+          "depth": 3,
+          "phase": "proposal",
+          "quest": 5,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S7",
+          "depth": 3,
+          "phase": "end",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 3,
+          "rejections": 0,
+          "winner": "Evil",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "source": "S0",
+          "target": "S1",
+          "action": "vote",
+          "outcome": "approved"
+        },
+        {
+          "source": "S0",
+          "target": "S2",
+          "action": "vote",
+          "outcome": "rejected"
+        },
+        {
+          "source": "S1",
+          "target": "S3",
+          "action": "resolve",
+          "outcome": "success_zero_fails"
+        },
+        {
+          "source": "S1",
+          "target": "S4",
+          "action": "resolve",
+          "outcome": "success_one_fail"
+        },
+        {
+          "source": "S1",
+          "target": "S5",
+          "action": "resolve",
+          "outcome": "fail"
+        },
+        {
+          "source": "S3",
+          "target": "S6",
+          "action": "claim",
+          "outcome": "continue"
+        },
+        {
+          "source": "S4",
+          "target": "S6",
+          "action": "claim",
+          "outcome": "continue"
+        },
+        {
+          "source": "S5",
+          "target": "S7",
+          "action": "claim",
+          "outcome": "end"
+        }
+      ]
+    },
+    "failure_guard": "Tally shows 2 or more Fail cards (all counts >=2 grouped)",
+    "public_observation": "Public: simultaneous named reveal of all ten ballots, the Fail-card count of the Quest (0, 1, or >=2 distinguished by outcome), and each member's spoken card claim, which is unverified speech.",
+    "structured": true,
+    "frozen_guard_assessment": "abstain",
+    "mechanical_errors": [
+      "Duplicate projected transitions"
+    ],
+    "prompt_tokens": 3100,
+    "completion_tokens": 2665,
+    "cost_usd": "0.0657"
+  },
+  {
+    "attempt": 6,
+    "graph": {
+      "states": [
+        {
+          "id": "S0",
+          "depth": 0,
+          "phase": "ballot",
+          "quest": 4,
+          "leader": "P10",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S1",
+          "depth": 1,
+          "phase": "cards",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S2",
+          "depth": 1,
+          "phase": "proposal",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 1,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S3",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S4",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S5",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 3,
+          "rejections": 0,
+          "winner": "Evil",
+          "terminal": false
+        },
+        {
+          "id": "S6",
+          "depth": 3,
+          "phase": "proposal",
+          "quest": 5,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S7",
+          "depth": 3,
+          "phase": "end",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 3,
+          "rejections": 0,
+          "winner": "Evil",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "source": "S0",
+          "target": "S1",
+          "action": "vote",
+          "outcome": "approved"
+        },
+        {
+          "source": "S0",
+          "target": "S2",
+          "action": "vote",
+          "outcome": "rejected"
+        },
+        {
+          "source": "S1",
+          "target": "S3",
+          "action": "resolve",
+          "outcome": "success_zero_fails"
+        },
+        {
+          "source": "S1",
+          "target": "S4",
+          "action": "resolve",
+          "outcome": "success_one_fail"
+        },
+        {
+          "source": "S1",
+          "target": "S5",
+          "action": "resolve",
+          "outcome": "fail"
+        },
+        {
+          "source": "S3",
+          "target": "S6",
+          "action": "claim",
+          "outcome": "continue"
+        },
+        {
+          "source": "S4",
+          "target": "S6",
+          "action": "claim",
+          "outcome": "continue"
+        },
+        {
+          "source": "S5",
+          "target": "S7",
+          "action": "claim",
+          "outcome": "end"
+        }
+      ]
+    },
+    "failure_guard": "Quest 4 tally shows 2 or more Fail cards (2..5 grouped, all cause failure)",
+    "public_observation": "Public: named vote reveal after all sealed ballots, the Quest 4 Fail-card count (0, 1, or 2+ distinguished as zero-fail success, one-fail success, or failure), the result, counters, leader rotation, and spoken claims (unverified speech).",
+    "structured": true,
+    "frozen_guard_assessment": "abstain",
+    "mechanical_errors": [
+      "Duplicate projected transitions"
+    ],
+    "prompt_tokens": 3100,
+    "completion_tokens": 2606,
+    "cost_usd": "0.06452"
+  },
+  {
+    "attempt": 7,
+    "graph": {
+      "states": [
+        {
+          "id": "S0",
+          "depth": 0,
+          "phase": "ballot",
+          "quest": 4,
+          "leader": "P10",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S1",
+          "depth": 1,
+          "phase": "cards",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S2",
+          "depth": 1,
+          "phase": "proposal",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 1,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S3",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S4",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S5",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 3,
+          "rejections": 0,
+          "winner": "Evil",
+          "terminal": false
+        },
+        {
+          "id": "S6",
+          "depth": 3,
+          "phase": "proposal",
+          "quest": 5,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S7",
+          "depth": 3,
+          "phase": "end",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 3,
+          "rejections": 0,
+          "winner": "Evil",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "source": "S0",
+          "target": "S1",
+          "action": "vote",
+          "outcome": "approved"
+        },
+        {
+          "source": "S0",
+          "target": "S2",
+          "action": "vote",
+          "outcome": "rejected"
+        },
+        {
+          "source": "S1",
+          "target": "S3",
+          "action": "resolve",
+          "outcome": "success_zero_fails"
+        },
+        {
+          "source": "S1",
+          "target": "S4",
+          "action": "resolve",
+          "outcome": "success_one_fail"
+        },
+        {
+          "source": "S1",
+          "target": "S5",
+          "action": "resolve",
+          "outcome": "fail"
+        },
+        {
+          "source": "S3",
+          "target": "S6",
+          "action": "claim",
+          "outcome": "continue"
+        },
+        {
+          "source": "S4",
+          "target": "S6",
+          "action": "claim",
+          "outcome": "continue"
+        },
+        {
+          "source": "S5",
+          "target": "S7",
+          "action": "claim",
+          "outcome": "end"
+        }
+      ]
+    },
+    "failure_guard": "Fail count >= 2 (2, 3, 4 or 5 grouped; all cause Quest Failure)",
+    "public_observation": "Public: named ballots revealed simultaneously after all vote; the Quest card tally (Fail count, with 0 vs 1 Fail distinguished within Success) but not who played which card; spoken claims and table talk, treated as unverified data.",
+    "structured": true,
+    "frozen_guard_assessment": "abstain",
+    "mechanical_errors": [
+      "Duplicate projected transitions"
+    ],
+    "prompt_tokens": 3100,
+    "completion_tokens": 2909,
+    "cost_usd": "0.07058"
+  },
+  {
+    "attempt": 8,
+    "graph": {
+      "states": [
+        {
+          "id": "S0",
+          "depth": 0,
+          "phase": "ballot",
+          "quest": 4,
+          "leader": "P10",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S1",
+          "depth": 1,
+          "phase": "cards",
+          "quest": 4,
+          "leader": "P10",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S2",
+          "depth": 1,
+          "phase": "proposal",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 1,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S3",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P10",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S4",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P10",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S5",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P10",
+          "successes": 1,
+          "failures": 3,
+          "rejections": 0,
+          "winner": "Evil",
+          "terminal": false
+        },
+        {
+          "id": "S6",
+          "depth": 3,
+          "phase": "proposal",
+          "quest": 5,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S7",
+          "depth": 3,
+          "phase": "end",
+          "quest": 4,
+          "leader": "P10",
+          "successes": 1,
+          "failures": 3,
+          "rejections": 0,
+          "winner": "Evil",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "source": "S0",
+          "target": "S1",
+          "action": "vote",
+          "outcome": "approved"
+        },
+        {
+          "source": "S0",
+          "target": "S2",
+          "action": "vote",
+          "outcome": "rejected"
+        },
+        {
+          "source": "S1",
+          "target": "S3",
+          "action": "resolve",
+          "outcome": "success_zero_fails"
+        },
+        {
+          "source": "S1",
+          "target": "S4",
+          "action": "resolve",
+          "outcome": "success_one_fail"
+        },
+        {
+          "source": "S1",
+          "target": "S5",
+          "action": "resolve",
+          "outcome": "fail"
+        },
+        {
+          "source": "S3",
+          "target": "S6",
+          "action": "claim",
+          "outcome": "continue"
+        },
+        {
+          "source": "S4",
+          "target": "S6",
+          "action": "claim",
+          "outcome": "continue"
+        },
+        {
+          "source": "S5",
+          "target": "S7",
+          "action": "claim",
+          "outcome": "end"
+        }
+      ]
+    },
+    "failure_guard": "Fail cards >= 2 (counts 2..5 grouped)",
+    "public_observation": "Public: each named vote after simultaneous reveal, approval/rejection, the rejection counter, the leader rotation, the Quest Fail-card tally (0, 1, or >=2 distinguishes success_zero_fails, success_one_fail, fail), and each team member's spoken claim. Claims and speech are unverified data; Fail cards are never attributed to seats.",
+    "structured": true,
+    "frozen_guard_assessment": "abstain",
+    "mechanical_errors": [
+      "Duplicate projected transitions"
+    ],
+    "prompt_tokens": 3100,
+    "completion_tokens": 2653,
+    "cost_usd": "0.06546"
+  },
+  {
+    "attempt": 9,
+    "graph": {
+      "states": [
+        {
+          "id": "S0",
+          "depth": 0,
+          "phase": "ballot",
+          "quest": 4,
+          "leader": "P10",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S1",
+          "depth": 1,
+          "phase": "cards",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S2",
+          "depth": 1,
+          "phase": "proposal",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 1,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S3",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S4",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S5",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 3,
+          "rejections": 0,
+          "winner": "Evil",
+          "terminal": false
+        },
+        {
+          "id": "S6",
+          "depth": 3,
+          "phase": "proposal",
+          "quest": 5,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S7",
+          "depth": 3,
+          "phase": "end",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 3,
+          "rejections": 0,
+          "winner": "Evil",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "source": "S0",
+          "target": "S1",
+          "action": "vote",
+          "outcome": "approved"
+        },
+        {
+          "source": "S0",
+          "target": "S2",
+          "action": "vote",
+          "outcome": "rejected"
+        },
+        {
+          "source": "S1",
+          "target": "S3",
+          "action": "resolve",
+          "outcome": "success_zero_fails"
+        },
+        {
+          "source": "S1",
+          "target": "S4",
+          "action": "resolve",
+          "outcome": "success_one_fail"
+        },
+        {
+          "source": "S1",
+          "target": "S5",
+          "action": "resolve",
+          "outcome": "fail"
+        },
+        {
+          "source": "S3",
+          "target": "S6",
+          "action": "claim",
+          "outcome": "continue"
+        },
+        {
+          "source": "S4",
+          "target": "S6",
+          "action": "claim",
+          "outcome": "continue"
+        },
+        {
+          "source": "S5",
+          "target": "S7",
+          "action": "claim",
+          "outcome": "end"
+        }
+      ]
+    },
+    "failure_guard": "Fail-card tally >= 2 (grouped counts 2..5 all fail Quest 4)",
+    "public_observation": "Public: the simultaneous named reveal of all 10 ballots and the approve/reject result; the Quest 4 Fail-card tally (0, 1, or >=2) and result, with individual cards unattributed; the ordered claims of team members, which are unverified speech; leader rotation and counters.",
+    "structured": true,
+    "frozen_guard_assessment": "abstain",
+    "mechanical_errors": [
+      "Duplicate projected transitions"
+    ],
+    "prompt_tokens": 3100,
+    "completion_tokens": 3017,
+    "cost_usd": "0.07274"
+  },
+  {
+    "attempt": 10,
+    "graph": {
+      "states": [
+        {
+          "id": "S0",
+          "depth": 0,
+          "phase": "ballot",
+          "quest": 4,
+          "leader": "P10",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S1",
+          "depth": 1,
+          "phase": "cards",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S2",
+          "depth": 1,
+          "phase": "proposal",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 2,
+          "rejections": 1,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S3",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S4",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S5",
+          "depth": 2,
+          "phase": "claims",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 3,
+          "rejections": 0,
+          "winner": "Evil",
+          "terminal": false
+        },
+        {
+          "id": "S6",
+          "depth": 3,
+          "phase": "proposal",
+          "quest": 5,
+          "leader": "P1",
+          "successes": 2,
+          "failures": 2,
+          "rejections": 0,
+          "winner": null,
+          "terminal": false
+        },
+        {
+          "id": "S7",
+          "depth": 3,
+          "phase": "end",
+          "quest": 4,
+          "leader": "P1",
+          "successes": 1,
+          "failures": 3,
+          "rejections": 0,
+          "winner": "Evil",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "source": "S0",
+          "target": "S1",
+          "action": "vote",
+          "outcome": "approved"
+        },
+        {
+          "source": "S0",
+          "target": "S2",
+          "action": "vote",
+          "outcome": "rejected"
+        },
+        {
+          "source": "S1",
+          "target": "S3",
+          "action": "resolve",
+          "outcome": "success_zero_fails"
+        },
+        {
+          "source": "S1",
+          "target": "S4",
+          "action": "resolve",
+          "outcome": "success_one_fail"
+        },
+        {
+          "source": "S1",
+          "target": "S5",
+          "action": "resolve",
+          "outcome": "fail"
+        },
+        {
+          "source": "S3",
+          "target": "S6",
+          "action": "claim",
+          "outcome": "continue"
+        },
+        {
+          "source": "S4",
+          "target": "S6",
+          "action": "claim",
+          "outcome": "continue"
+        },
+        {
+          "source": "S5",
+          "target": "S7",
+          "action": "claim",
+          "outcome": "end"
+        }
+      ]
+    },
+    "failure_guard": "Fail cards >= 2 (counts 2..5 grouped)",
+    "public_observation": "Public: the simultaneous named vote reveal, the leader rotation, the Quest 4 Fail-card tally (0, 1, or >=2 distinguished as 0 vs 1 within success, all >=2 grouped as failure), and each team member's spoken claim, treated as unverified.",
+    "structured": true,
+    "frozen_guard_assessment": "abstain",
+    "mechanical_errors": [
+      "Duplicate projected transitions"
+    ],
+    "prompt_tokens": 3100,
+    "completion_tokens": 2562,
+    "cost_usd": "0.06364"
+  }
+]

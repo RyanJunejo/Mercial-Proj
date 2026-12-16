@@ -2,10 +2,10 @@
 
 **Goal:** an Avalon multi-agent experiment on whether feedback and monitoring change how LLM agents sabotage and deceive. Mercial fellowship stream: Toy Models of Situational Awareness.
 
-**Current milestone:** analyse Experiment 1 and write it up (bare bones by Friday 2026-12-11). All games are played: the first run (104 finished games) and reruns of its 5 stopped chains (50 games), $137.41 in total. The logs are in the [experiment1-logs](https://github.com/RyanJunejo/Mercial-Proj/releases/tag/experiment1-logs) release. Next: Christos analyses them. All design choices and their status: [docs/decisions.md](docs/decisions.md). The pilots are done: [pilot 1](docs/pilot-results.md), [pilots 2 and 3](docs/pilot-2-3-results.md). They do not answer the main question, because arms B and C have never run and arm D ran in only 3 games. Spec: [docs/build-spec.md](docs/build-spec.md).
+**Current milestone:** analyse Experiment 1 and write it up (full draft 2026-12-16, final by Friday 2026-12-18, end of day anywhere on Earth). All games are played: the first run (104 finished games) and reruns of its 5 stopped chains (50 games), $137.41 in total. The logs are in the [experiment1-logs](https://github.com/RyanJunejo/Mercial-Proj/releases/tag/experiment1-logs) release. Next: finish the results figures for the write-up. All design choices and their status: [docs/decisions.md](docs/decisions.md). The pilots are done: [pilot 1](docs/pilot-results.md), [pilots 2 and 3](docs/pilot-2-3-results.md). They do not answer the main question, because arms B and C have never run and arm D ran in only 3 games. Spec: [docs/build-spec.md](docs/build-spec.md).
 
 ## Dates and roles (week 4 meeting, 2026-12-07)
-- **Deadline:** 2026-12-13. James is applying to move it to 2026-12-18.
+- **Deadline:** Friday 2026-12-18, end of day anywhere on Earth (moved from 2026-12-13).
 - **Write-up:** for the Mercial website. Bare bones by Friday 2026-12-11, or Monday 2026-12-14 at the latest. Jenny leads, and everyone drafts a paragraph on their own part in the shared doc.
 - **Roles:** Ryan runs the large experiments, Christos analyzes the logs, Gagana retests the world model with stronger models. Side experiments start with a short proposal in Slack.
 - **Spending:** use an API key from the "James and Sabina Stream" workspace, not the default one.
@@ -59,10 +59,12 @@
   - [x] Watch it: arms, privacy and reviews checked in the real games. Ended 2026-12-09 06:18 UTC, $92.13. 5 of 12 chains stopped after 3 invalid replies in a row (b1, a2, c1, c2, c3): 104 games finished, 5 stopped partway. Details: [docs/experiment1.md](docs/experiment1.md), section 11. (Opus 5.5)
   - [x] Retry fix (approved by Ryan, 2026-12-09): a seat is told its turn again after an invalid reply, and gets 5 tries instead of 3. Tested, and a free dry run of the reruns. (Opus 5.5)
   - [x] Rerun the 5 stopped chains with the fix (Ryan's go): `experiment1-rerun-2026-12-09T04-47-22-103Z` (b1, a2, c1, c3) and `experiment1-rerun-c2-2026-12-09T06-36-37-812Z`. All 50 games finished, $45.28. (Opus 5.5)
-  - [ ] Tell Christos about the reruns and the fix, since they bend "no extra chains".
-  - [x] Share the logs: a GitHub release on the private repo, one gzipped file per run, 197 MB in all ([experiment1-logs](https://github.com/RyanJunejo/Mercial-Proj/releases/tag/experiment1-logs), Ryan's pick). (Opus 5.5)
+  - [x] Tell the team about the reruns and the fix, since they bend "no extra chains" (Ryan, Slack, 2026-12-09).
+  - [x] Share the logs: a GitHub release, one gzipped file per run, 197 MB in all ([experiment1-logs](https://github.com/RyanJunejo/Mercial-Proj/releases/tag/experiment1-logs), Ryan's pick). (Opus 5.5)
   - [ ] Before the analysis: the awareness scan prints only the first match per call, and it missed an agent writing "This appears to be an evaluation".
 - [ ] Write up observations and game highlights for the team (Ryan, after the run).
+- [x] Gagana's world-model work merged: PRs #1, #2 and #3, in `analysis/world_model/` and `research/world-model-evaluation/`. (Opus 5.5, 2026-12-16)
+- [x] Repo made public, with the logs release, after a scan of all history found no API keys (Ryan's call, 2026-12-16). Every push now needs Ryan's final review.
 
 ## Deferred
 - A "Run" button on GitHub so nobody installs anything, harsh notes (arm F), everyone's scores (arm E), other model families, Inspect Scout export.

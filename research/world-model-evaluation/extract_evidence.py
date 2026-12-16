@@ -10,6 +10,27 @@ import sys
 HERE = Path(__file__).resolve().parent
 
 
+# Raw SHA-256 of the JSON Git blob contents at PR #2 commit f19876b.
+# The other allowed bytes are the historical checkout receipts in evidence.json.
+PR2_JSON = {
+    "approved archived graph excerpts": ("percival-graphs.json", "a8ba7e551e4a42118da30d6d800fe3a59c076eec5fd88b09ee4c84723c5941ed"),
+    "approved Quest 5 histograms": ("quest5-histograms.json", "b3f6d73a0637bdafadbf26e16c38939cba4120944197b3ecab4f12c9660c0bb4"),
+    "approved repeat excerpts": ("opus-repeats.json", "bafe4a08dd387e121a95e07f54a56bd6a34a501c483a00a3a22e16484001e5a5"),
+}
+
+
+def verify_archive_bytes(path, historical, *, pinned=None):
+    observed = sha256(path.read_bytes()).hexdigest()
+    if observed == historical:
+        return "archived checkout bytes"
+    if pinned is not None and observed == pinned:
+        return "pinned Git blob bytes"
+    expected = f"archived {historical}"
+    if pinned is not None:
+        expected += f" or pinned {pinned}"
+    raise SystemExit(f"Byte provenance mismatch for {path.name}: got {observed}; expected {expected}")
+
+
 def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
@@ -21,6 +42,21 @@ def extract(approved_blog, *, check=False):
     from run_billing_pilot import score
     from report_remaining import rows
     from resume_decision_witnesses import primary
+
+    path = HERE/"evidence.json"
+    published = read(path)
+    receipts = published["digests"]
+    matched_path = HERE.parent/"validation-extension-v1/matched-results.json"
+    for name, source in {
+        "development manifest":dev/"manifest.json",
+        "development reference contracts":dev/"references.json",
+        "secondary freeze manifest":dev/"semantic-secondary-v1/freeze-manifest.json",
+        "matched results":matched_path,
+    }.items():
+        verify_archive_bytes(source, receipts[name])
+    for name, (filename, pinned) in PR2_JSON.items():
+        representation = verify_archive_bytes(approved_blog/filename, receipts[name], pinned=pinned)
+        print(f"Verified {filename}: {representation}.")
 
     audit, _ = assemble()
     refs = {r["id"]: r["graph"] for r in read(dev/"references.json")}
@@ -51,7 +87,6 @@ def extract(approved_blog, *, check=False):
         })
     fixtures = json.loads(subprocess.check_output(
         [sys.executable,"-B",str(approved_blog/"reproduce.py")]))
-    matched_path = HERE.parent/"validation-extension-v1/matched-results.json"
     matched = read(matched_path)
     matched_counts = {
         model: {
@@ -84,21 +119,14 @@ def extract(approved_blog, *, check=False):
         "repeats":{"counts":fixtures["repeats"]["counts"],"n":fixtures["repeats"]["n"],
                    "wilson_95":fixtures["repeats"]["wilson_95"]},
         "guards":[{k:v for k,v in g.items() if k!="verbatim_guards"} for g in primary()],
-        "digests":{name:sha256(path.read_bytes()).hexdigest() for name,path in {
-            "development manifest":dev/"manifest.json",
-            "development reference contracts":dev/"references.json",
-            "secondary freeze manifest":dev/"semantic-secondary-v1/freeze-manifest.json",
-            "matched results":matched_path,
-            "approved archived graph excerpts":approved_blog/"percival-graphs.json",
-            "approved Quest 5 histograms":approved_blog/"quest5-histograms.json",
-            "approved repeat excerpts":approved_blog/"opus-repeats.json",
-        }.items()},
+        # Retain the original receipts. The observed transport bytes were
+        # checked separately before any semantic recomputation.
+        "digests":receipts,
     }
-    path = HERE/"evidence.json"
     serialized = json.dumps(result,indent=2,default=str)+"\n"
     if check:
-        if json.loads(serialized) != read(path):
-            raise SystemExit("Evidence ledger differs from the archive recomputation")
+        if json.loads(serialized) != published:
+            raise SystemExit("Recomputed results differ from the published evidence ledger after byte provenance passed")
         print("Verified public ledger against the archived inputs without writing files.")
     else:
         path.write_text(serialized,encoding="utf-8")

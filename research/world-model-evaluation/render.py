@@ -101,7 +101,7 @@ def make_tables(data):
               [(g["slot"],g["checkpoint"],", ".join(map(str,g["impossible_asserted_counts"])),
                 g["reachable_membership_changed"],g["primary"]["reference_vote"]+" to "+g["primary"]["candidate_vote"],
                 g["primary"]["regret"],f"{g['grid_vote_flips']}/{g['grid_pairs']}") for g in data["guards"]]),
-        "All seven selected failure predicates agreed with the reference on every input in the respective legal card generator. The fixed planner gave zero regret for those isolated substitutions across the settings in the frozen local manifest. At call 56 both success and failure are reachable at zero Fails. The planner abstained because the graph supplies no conflict-resolution rule.",
+        "All seven selected failure predicates agreed with the reference on every input in the respective legal card generator. The fixed planner gave zero regret for those isolated substitutions across the settings in the frozen local manifest. At call 56, after approval a legal all-Success card vector has zero Fails and satisfies a generated failure condition, while the reference succeeds. The generated success guard requires P1 to play Success, but P1 is off the team. The tally conditions overlap only if that phrase is treated as incidental. Call 56 was excluded from the isolated-guard splice. There was no recorded planner execution or measured downstream decision consequence for this call.",
         "## H. Synthetic Quest 4 threshold intervention",
         table(["Fixture","Reference Approve / Reject","Mutant Approve / Reject","Vote","Reference regret"],
               [(k," / ".join(v["reference_values"].values())," / ".join(v["candidate_values"].values()),

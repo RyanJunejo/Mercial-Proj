@@ -2,7 +2,7 @@
   "checkpoint": "D03",
   "slot": 56,
   "review_status": "preliminary, independent review pending",
-  "explanation": "At legal tallies of zero or one Fail, the success and failure clauses can both apply. No conflict-resolution rule was specified, so the fixed planner abstains.",
+  "explanation": "At call 56, after approval a legal all-Success card vector has zero Fails and satisfies a generated failure condition, while the reference succeeds. The generated success guard requires P1 to play Success, but P1 is off the team. The tally conditions overlap only if that phrase is treated as incidental. Call 56 was excluded from the isolated-guard splice. There was no recorded planner execution or measured downstream decision consequence for this call.",
   "transitions": [
     {
       "source": "n1",

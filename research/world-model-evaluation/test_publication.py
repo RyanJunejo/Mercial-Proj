@@ -1,4 +1,7 @@
 import json
+from hashlib import sha256
+from tempfile import TemporaryDirectory
+from extract_evidence import verify_archive_bytes
 from pathlib import Path
 import re
 import unittest
@@ -44,3 +47,18 @@ class PublicationTests(unittest.TestCase):
         for name in ("01-archived-opus","02-d01-local-equivalence",
                      "03-d01-undefined-endpoints","06-reachability"):
             self.assertRegex(readme,rf"!\[[^]]+\]\(figures/{name}\.svg\)")
+
+    def test_distinct_byte_receipts_and_real_mismatch(self):
+        blob = b'{"value":1}' + bytes([10])
+        checkout = b'{"value":1}' + bytes([13,10])
+        historical, pinned = (sha256(x).hexdigest() for x in (checkout,blob))
+        with TemporaryDirectory() as temp:
+            source = Path(temp)/"fixture.json"
+            for raw,status in ((checkout,"archived checkout bytes"),(blob,"pinned Git blob bytes")):
+                source.write_bytes(raw)
+                self.assertEqual(verify_archive_bytes(source,historical,pinned=pinned),status)
+                self.assertEqual(source.read_bytes(),raw)
+            for raw in (b'{"value":2}', b'{ "value":1 }' + bytes([10])):
+                source.write_bytes(raw)
+                with self.assertRaisesRegex(SystemExit,"Byte provenance mismatch for fixture.json"):
+                    verify_archive_bytes(source,historical,pinned=pinned)

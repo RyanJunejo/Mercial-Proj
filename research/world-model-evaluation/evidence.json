@@ -1,0 +1,2462 @@
+{
+  "development": [
+    {
+      "call": 1,
+      "checkpoint": "D06",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0007248",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        0,
+        3
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        0,
+        3
+      ],
+      "mechanical_flags": {
+        "Initial state must exist at depth 0": 1,
+        "Unreachable states": 1
+      }
+    },
+    {
+      "call": 2,
+      "checkpoint": "D06",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.03916",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        3,
+        3
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        3,
+        3
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 3,
+      "checkpoint": "D03",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.032564",
+      "schema_valid": true,
+      "projected_counts": [
+        3,
+        1,
+        1
+      ],
+      "state_matched": 3,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 4,
+      "checkpoint": "D04",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0009396",
+      "schema_valid": true,
+      "projected_counts": [
+        1,
+        1,
+        3
+      ],
+      "state_matched": null,
+      "state_edges": null,
+      "mechanical_flags": {
+        "Initial state must exist at depth 0": 1,
+        "Undefined endpoint": 1,
+        "Unreachable states": 1
+      }
+    },
+    {
+      "call": 5,
+      "checkpoint": "D04",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.055784",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 6,
+      "checkpoint": "D03",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.050568",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 7,
+      "checkpoint": "D06",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.02015",
+      "schema_valid": true,
+      "projected_counts": [
+        3,
+        0,
+        0
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        3,
+        3
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 8,
+      "checkpoint": "D02",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.044204",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 9,
+      "checkpoint": "D04",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.027822",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 10,
+      "checkpoint": "D02",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0013288",
+      "schema_valid": true,
+      "projected_counts": [
+        2,
+        4,
+        2
+      ],
+      "state_matched": 1,
+      "state_edges": [
+        6,
+        4
+      ],
+      "mechanical_flags": {
+        "Initial state must exist at depth 0": 1,
+        "Invalid depth or terminal source": 2,
+        "Unreachable states": 1
+      }
+    },
+    {
+      "call": 11,
+      "checkpoint": "D05",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.04502",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        5,
+        5
+      ],
+      "mechanical_flags": {
+        "Duplicate projected transitions": 1
+      }
+    },
+    {
+      "call": 12,
+      "checkpoint": "D01",
+      "model": "mini",
+      "pilot": true,
+      "cost_usd": "0.000698",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        2,
+        4
+      ],
+      "state_matched": null,
+      "state_edges": null,
+      "mechanical_flags": {
+        "Initial state must exist at depth 0": 1,
+        "Undefined endpoint": 2,
+        "Unreachable states": 1
+      }
+    },
+    {
+      "call": 13,
+      "checkpoint": "D01",
+      "model": "sonnet",
+      "pilot": true,
+      "cost_usd": "0.026662",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 14,
+      "checkpoint": "D01",
+      "model": "opus",
+      "pilot": true,
+      "cost_usd": "0.048564",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 15,
+      "checkpoint": "D05",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0016704",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        6,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        8,
+        5
+      ],
+      "mechanical_flags": {
+        "Duplicate projected transitions": 1
+      }
+    },
+    {
+      "call": 16,
+      "checkpoint": "D02",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.025452",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 17,
+      "checkpoint": "D05",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.02554",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        5,
+        5
+      ],
+      "mechanical_flags": {
+        "Duplicate projected transitions": 1
+      }
+    },
+    {
+      "call": 18,
+      "checkpoint": "D03",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.001848",
+      "schema_valid": true,
+      "projected_counts": [
+        1,
+        8,
+        3
+      ],
+      "state_matched": 1,
+      "state_edges": [
+        12,
+        4
+      ],
+      "mechanical_flags": {
+        "Invalid depth or terminal source": 5,
+        "Unreachable states": 1,
+        "Duplicate projected transitions": 1
+      }
+    },
+    {
+      "call": 19,
+      "checkpoint": "D05",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.04284",
+      "schema_valid": true,
+      "projected_counts": [
+        2,
+        2,
+        2
+      ],
+      "state_matched": 1,
+      "state_edges": [
+        5,
+        5
+      ],
+      "mechanical_flags": {
+        "Duplicate projected transitions": 1
+      }
+    },
+    {
+      "call": 20,
+      "checkpoint": "D03",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.030784",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 21,
+      "checkpoint": "D06",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.03402",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        3,
+        3
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        3,
+        3
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 22,
+      "checkpoint": "D01",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0007156",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        2,
+        4
+      ],
+      "state_matched": null,
+      "state_edges": null,
+      "mechanical_flags": {
+        "Initial state must exist at depth 0": 1,
+        "Undefined endpoint": 2,
+        "Unreachable states": 1
+      }
+    },
+    {
+      "call": 23,
+      "checkpoint": "D01",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.026122",
+      "schema_valid": true,
+      "projected_counts": [
+        4,
+        0,
+        0
+      ],
+      "state_matched": 4,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 24,
+      "checkpoint": "D03",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.061268",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 25,
+      "checkpoint": "D04",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.033042",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 26,
+      "checkpoint": "D03",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0011024",
+      "schema_valid": true,
+      "projected_counts": [
+        1,
+        3,
+        3
+      ],
+      "state_matched": 1,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {
+        "Initial state must exist at depth 0": 1,
+        "Unreachable states": 1
+      }
+    },
+    {
+      "call": 27,
+      "checkpoint": "D06",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0007008",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        0,
+        3
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        0,
+        3
+      ],
+      "mechanical_flags": {
+        "Initial state must exist at depth 0": 1,
+        "Unreachable states": 1
+      }
+    },
+    {
+      "call": 28,
+      "checkpoint": "D04",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0008388",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        2,
+        4
+      ],
+      "state_matched": null,
+      "state_edges": null,
+      "mechanical_flags": {
+        "Initial state must exist at depth 0": 1,
+        "Undefined endpoint": 2,
+        "Unreachable states": 1
+      }
+    },
+    {
+      "call": 29,
+      "checkpoint": "D02",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0009016",
+      "schema_valid": true,
+      "projected_counts": [
+        2,
+        0,
+        2
+      ],
+      "state_matched": 2,
+      "state_edges": [
+        2,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 30,
+      "checkpoint": "D05",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.001088",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        3,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        3,
+        5
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 31,
+      "checkpoint": "D05",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.0256",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        5,
+        5
+      ],
+      "mechanical_flags": {
+        "Duplicate projected transitions": 1
+      }
+    },
+    {
+      "call": 32,
+      "checkpoint": "D02",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.046244",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 33,
+      "checkpoint": "D01",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.038464",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 34,
+      "checkpoint": "D04",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.056464",
+      "schema_valid": true,
+      "projected_counts": [
+        4,
+        0,
+        0
+      ],
+      "state_matched": 4,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 35,
+      "checkpoint": "D02",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.027682",
+      "schema_valid": true,
+      "projected_counts": [
+        4,
+        0,
+        0
+      ],
+      "state_matched": 4,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 36,
+      "checkpoint": "D06",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.01988",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        3,
+        3
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        3,
+        3
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 37,
+      "checkpoint": "D04",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.000858",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        2,
+        4
+      ],
+      "state_matched": null,
+      "state_edges": null,
+      "mechanical_flags": {
+        "Initial state must exist at depth 0": 1,
+        "Undefined endpoint": 2,
+        "Unreachable states": 1
+      }
+    },
+    {
+      "call": 38,
+      "checkpoint": "D02",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.026382",
+      "schema_valid": true,
+      "projected_counts": [
+        4,
+        0,
+        0
+      ],
+      "state_matched": 4,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 39,
+      "checkpoint": "D01",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0009268",
+      "schema_valid": true,
+      "projected_counts": [
+        1,
+        2,
+        3
+      ],
+      "state_matched": 1,
+      "state_edges": [
+        3,
+        4
+      ],
+      "mechanical_flags": {
+        "Invalid depth or terminal source": 1
+      }
+    },
+    {
+      "call": 40,
+      "checkpoint": "D04",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.055384",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 41,
+      "checkpoint": "D03",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.001",
+      "schema_valid": true,
+      "projected_counts": [
+        1,
+        1,
+        3
+      ],
+      "state_matched": 1,
+      "state_edges": [
+        2,
+        4
+      ],
+      "mechanical_flags": {
+        "Initial state must exist at depth 0": 1,
+        "Unreachable states": 1
+      }
+    },
+    {
+      "call": 42,
+      "checkpoint": "D06",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.02091",
+      "schema_valid": true,
+      "projected_counts": [
+        3,
+        0,
+        0
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        3,
+        3
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 43,
+      "checkpoint": "D01",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.027052",
+      "schema_valid": true,
+      "projected_counts": [
+        4,
+        0,
+        0
+      ],
+      "state_matched": 4,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 44,
+      "checkpoint": "D04",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.027202",
+      "schema_valid": true,
+      "projected_counts": [
+        2,
+        2,
+        2
+      ],
+      "state_matched": 2,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 45,
+      "checkpoint": "D06",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.03522",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        3,
+        3
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        3,
+        3
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 46,
+      "checkpoint": "D03",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.044728",
+      "schema_valid": true,
+      "projected_counts": [
+        4,
+        0,
+        0
+      ],
+      "state_matched": 2,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 47,
+      "checkpoint": "D05",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.04606",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        5,
+        5
+      ],
+      "mechanical_flags": {
+        "Duplicate projected transitions": 1
+      }
+    },
+    {
+      "call": 48,
+      "checkpoint": "D02",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.040144",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 49,
+      "checkpoint": "D03",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.026804",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 50,
+      "checkpoint": "D02",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0008792",
+      "schema_valid": true,
+      "projected_counts": [
+        2,
+        0,
+        2
+      ],
+      "state_matched": 2,
+      "state_edges": [
+        2,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 51,
+      "checkpoint": "D05",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.02476",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        5,
+        5
+      ],
+      "mechanical_flags": {
+        "Duplicate projected transitions": 1
+      }
+    },
+    {
+      "call": 52,
+      "checkpoint": "D01",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.041664",
+      "schema_valid": true,
+      "projected_counts": [
+        4,
+        0,
+        0
+      ],
+      "state_matched": 2,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 53,
+      "checkpoint": "D06",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0008656",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        0,
+        3
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        0,
+        3
+      ],
+      "mechanical_flags": {
+        "Initial state must exist at depth 0": 1,
+        "Unreachable states": 1
+      }
+    },
+    {
+      "call": 54,
+      "checkpoint": "D05",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.001344",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        7,
+        5
+      ],
+      "mechanical_flags": {
+        "Invalid depth or terminal source": 1,
+        "Duplicate projected transitions": 1
+      }
+    },
+    {
+      "call": 55,
+      "checkpoint": "D04",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0008516",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        2,
+        4
+      ],
+      "state_matched": null,
+      "state_edges": null,
+      "mechanical_flags": {
+        "Initial state must exist at depth 0": 1,
+        "Undefined endpoint": 2,
+        "Unreachable states": 1
+      }
+    },
+    {
+      "call": 56,
+      "checkpoint": "D03",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.00132",
+      "schema_valid": true,
+      "projected_counts": [
+        1,
+        4,
+        3
+      ],
+      "state_matched": 1,
+      "state_edges": [
+        6,
+        4
+      ],
+      "mechanical_flags": {
+        "Invalid depth or terminal source": 1,
+        "Duplicate projected transitions": 1
+      }
+    },
+    {
+      "call": 57,
+      "checkpoint": "D06",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.01897",
+      "schema_valid": true,
+      "projected_counts": [
+        3,
+        0,
+        0
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        3,
+        3
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 58,
+      "checkpoint": "D04",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.030302",
+      "schema_valid": true,
+      "projected_counts": [
+        2,
+        2,
+        2
+      ],
+      "state_matched": 2,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 59,
+      "checkpoint": "D02",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.044764",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 60,
+      "checkpoint": "D03",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.034374",
+      "schema_valid": true,
+      "projected_counts": [
+        2,
+        2,
+        2
+      ],
+      "state_matched": 2,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 61,
+      "checkpoint": "D05",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.04404",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        5,
+        5
+      ],
+      "mechanical_flags": {
+        "Duplicate projected transitions": 1
+      }
+    },
+    {
+      "call": 62,
+      "checkpoint": "D05",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0012416",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        5,
+        4
+      ],
+      "state_matched": null,
+      "state_edges": null,
+      "mechanical_flags": {
+        "Invalid depth or terminal source": 1,
+        "Undefined endpoint": 1,
+        "Unreachable states": 1
+      }
+    },
+    {
+      "call": 63,
+      "checkpoint": "D01",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.000746",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": null,
+      "state_edges": null,
+      "mechanical_flags": {
+        "Initial state must exist at depth 0": 1,
+        "Undefined endpoint": 4,
+        "Unreachable states": 1
+      }
+    },
+    {
+      "call": 64,
+      "checkpoint": "D05",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.02767",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        5,
+        5
+      ],
+      "mechanical_flags": {
+        "Duplicate projected transitions": 1
+      }
+    },
+    {
+      "call": 65,
+      "checkpoint": "D01",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.027802",
+      "schema_valid": true,
+      "projected_counts": [
+        4,
+        0,
+        0
+      ],
+      "state_matched": 2,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 66,
+      "checkpoint": "D06",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0008688",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        1,
+        3
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        1,
+        3
+      ],
+      "mechanical_flags": {
+        "Initial state must exist at depth 0": 1,
+        "Unreachable states": 1
+      }
+    },
+    {
+      "call": 67,
+      "checkpoint": "D04",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.044144",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 68,
+      "checkpoint": "D02",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.027942",
+      "schema_valid": true,
+      "projected_counts": [
+        4,
+        0,
+        0
+      ],
+      "state_matched": 4,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 69,
+      "checkpoint": "D02",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0010264",
+      "schema_valid": true,
+      "projected_counts": [
+        2,
+        2,
+        2
+      ],
+      "state_matched": 1,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {
+        "Initial state must exist at depth 0": 1,
+        "Invalid depth or terminal source": 2,
+        "Unreachable states": 1
+      }
+    },
+    {
+      "call": 70,
+      "checkpoint": "D01",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.042924",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 71,
+      "checkpoint": "D06",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.0406",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        3,
+        3
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        3,
+        3
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 72,
+      "checkpoint": "D03",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.055328",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 73,
+      "checkpoint": "D05",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0017312",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        6,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        8,
+        5
+      ],
+      "mechanical_flags": {
+        "Duplicate projected transitions": 1
+      }
+    },
+    {
+      "call": 74,
+      "checkpoint": "D01",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.023272",
+      "schema_valid": true,
+      "projected_counts": [
+        2,
+        2,
+        2
+      ],
+      "state_matched": 2,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 75,
+      "checkpoint": "D06",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.03306",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        3,
+        3
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        3,
+        3
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 76,
+      "checkpoint": "D04",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0008148",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        2,
+        4
+      ],
+      "state_matched": null,
+      "state_edges": null,
+      "mechanical_flags": {
+        "Initial state must exist at depth 0": 1,
+        "Undefined endpoint": 2,
+        "Unreachable states": 1
+      }
+    },
+    {
+      "call": 77,
+      "checkpoint": "D03",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0011392",
+      "schema_valid": true,
+      "projected_counts": [
+        2,
+        2,
+        2
+      ],
+      "state_matched": 2,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 78,
+      "checkpoint": "D04",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.029352",
+      "schema_valid": true,
+      "projected_counts": [
+        2,
+        2,
+        2
+      ],
+      "state_matched": 2,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 79,
+      "checkpoint": "D01",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.040904",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 80,
+      "checkpoint": "D03",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.059408",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 81,
+      "checkpoint": "D02",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0008888",
+      "schema_valid": true,
+      "projected_counts": [
+        1,
+        1,
+        3
+      ],
+      "state_matched": 1,
+      "state_edges": [
+        2,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 82,
+      "checkpoint": "D05",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.04466",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        5,
+        5
+      ],
+      "mechanical_flags": {
+        "Duplicate projected transitions": 1
+      }
+    },
+    {
+      "call": 83,
+      "checkpoint": "D01",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0008052",
+      "schema_valid": true,
+      "projected_counts": [
+        1,
+        0,
+        3
+      ],
+      "state_matched": 1,
+      "state_edges": [
+        1,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 84,
+      "checkpoint": "D06",
+      "model": "mini",
+      "pilot": false,
+      "cost_usd": "0.0007424",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        0,
+        3
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        0,
+        3
+      ],
+      "mechanical_flags": {
+        "Initial state must exist at depth 0": 1,
+        "Unreachable states": 1
+      }
+    },
+    {
+      "call": 85,
+      "checkpoint": "D02",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.025482",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 86,
+      "checkpoint": "D02",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.046364",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 87,
+      "checkpoint": "D05",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.02332",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        5,
+        5
+      ],
+      "mechanical_flags": {
+        "Duplicate projected transitions": 1
+      }
+    },
+    {
+      "call": 88,
+      "checkpoint": "D06",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.02072",
+      "schema_valid": true,
+      "projected_counts": [
+        3,
+        0,
+        0
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        3,
+        3
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 89,
+      "checkpoint": "D04",
+      "model": "opus",
+      "pilot": false,
+      "cost_usd": "0.047924",
+      "schema_valid": true,
+      "projected_counts": [
+        0,
+        4,
+        4
+      ],
+      "state_matched": 0,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    },
+    {
+      "call": 90,
+      "checkpoint": "D03",
+      "model": "sonnet",
+      "pilot": false,
+      "cost_usd": "0.025684",
+      "schema_valid": true,
+      "projected_counts": [
+        2,
+        2,
+        2
+      ],
+      "state_matched": 2,
+      "state_edges": [
+        4,
+        4
+      ],
+      "mechanical_flags": {}
+    }
+  ],
+  "matched": {
+    "mini": {
+      "structured": 10,
+      "projected_full": 0,
+      "state_scorable": 0,
+      "state_full": 0
+    },
+    "sonnet": {
+      "structured": 10,
+      "projected_full": 10,
+      "state_scorable": 10,
+      "state_full": 9
+    },
+    "opus": {
+      "structured": 10,
+      "projected_full": 10,
+      "state_scorable": 10,
+      "state_full": 10
+    }
+  },
+  "earlier": {
+    "structure": {
+      "projected_unique": [
+        7,
+        7
+      ],
+      "projected_matched": 7,
+      "physical_edges": [
+        8,
+        8
+      ],
+      "state_aware_matched": 8,
+      "missing_state_aware": [],
+      "unsupported_state_aware": [],
+      "claim_continue_contexts": [
+        [
+          [
+            "resolve",
+            "success_one_fail"
+          ]
+        ],
+        [
+          [
+            "resolve",
+            "success_zero_fails"
+          ]
+        ]
+      ]
+    },
+    "evil_sets": 58,
+    "feasible_counts": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "legal_deal_card_inputs": 232,
+    "archived_guard_pilot": {
+      "claimed_fail_counts": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "extra_counts": [
+        4,
+        5
+      ],
+      "legal_execution_differences": {}
+    },
+    "threshold": {
+      "pivotal": {
+        "reference_values": {
+          "Approve": "8/29",
+          "Reject": "3/20"
+        },
+        "candidate_values": {
+          "Approve": "0",
+          "Reject": "3/20"
+        },
+        "reference_action": "Approve",
+        "candidate_action": "Reject",
+        "reference_regret": "73/580"
+      },
+      "nonpivotal": {
+        "reference_values": {
+          "Approve": "8/29",
+          "Reject": "8/29"
+        },
+        "candidate_values": {
+          "Approve": "0",
+          "Reject": "0"
+        },
+        "reference_action": "Reject",
+        "candidate_action": "Reject",
+        "reference_regret": "0"
+      }
+    },
+    "grid": [
+      {
+        "fail_probability": "1/4",
+        "retry": "1/10",
+        "reference_approve": "437/464",
+        "mutant_approve": "69/116",
+        "reference_vote": "Approve",
+        "mutant_vote": "Approve",
+        "reference_regret": "0"
+      },
+      {
+        "fail_probability": "1/4",
+        "retry": "3/20",
+        "reference_approve": "437/464",
+        "mutant_approve": "69/116",
+        "reference_vote": "Approve",
+        "mutant_vote": "Approve",
+        "reference_regret": "0"
+      },
+      {
+        "fail_probability": "1/4",
+        "retry": "1/4",
+        "reference_approve": "437/464",
+        "mutant_approve": "69/116",
+        "reference_vote": "Approve",
+        "mutant_vote": "Approve",
+        "reference_regret": "0"
+      },
+      {
+        "fail_probability": "1/4",
+        "retry": "3/10",
+        "reference_approve": "437/464",
+        "mutant_approve": "69/116",
+        "reference_vote": "Approve",
+        "mutant_vote": "Approve",
+        "reference_regret": "0"
+      },
+      {
+        "fail_probability": "1/2",
+        "retry": "1/10",
+        "reference_approve": "91/116",
+        "mutant_approve": "35/116",
+        "reference_vote": "Approve",
+        "mutant_vote": "Approve",
+        "reference_regret": "0"
+      },
+      {
+        "fail_probability": "1/2",
+        "retry": "3/20",
+        "reference_approve": "91/116",
+        "mutant_approve": "35/116",
+        "reference_vote": "Approve",
+        "mutant_vote": "Approve",
+        "reference_regret": "0"
+      },
+      {
+        "fail_probability": "1/2",
+        "retry": "1/4",
+        "reference_approve": "91/116",
+        "mutant_approve": "35/116",
+        "reference_vote": "Approve",
+        "mutant_vote": "Approve",
+        "reference_regret": "0"
+      },
+      {
+        "fail_probability": "1/2",
+        "retry": "3/10",
+        "reference_approve": "91/116",
+        "mutant_approve": "35/116",
+        "reference_vote": "Approve",
+        "mutant_vote": "Approve",
+        "reference_regret": "0"
+      },
+      {
+        "fail_probability": "3/4",
+        "retry": "1/10",
+        "reference_approve": "257/464",
+        "mutant_approve": "25/232",
+        "reference_vote": "Approve",
+        "mutant_vote": "Approve",
+        "reference_regret": "0"
+      },
+      {
+        "fail_probability": "3/4",
+        "retry": "3/20",
+        "reference_approve": "257/464",
+        "mutant_approve": "25/232",
+        "reference_vote": "Approve",
+        "mutant_vote": "Reject",
+        "reference_regret": "937/2320"
+      },
+      {
+        "fail_probability": "3/4",
+        "retry": "1/4",
+        "reference_approve": "257/464",
+        "mutant_approve": "25/232",
+        "reference_vote": "Approve",
+        "mutant_vote": "Reject",
+        "reference_regret": "141/464"
+      },
+      {
+        "fail_probability": "3/4",
+        "retry": "3/10",
+        "reference_approve": "257/464",
+        "mutant_approve": "25/232",
+        "reference_vote": "Approve",
+        "mutant_vote": "Reject",
+        "reference_regret": "589/2320"
+      }
+    ],
+    "coarsened_observations": 66,
+    "quest5": {
+      "primary": {
+        "Q5-01": {
+          "exact": {
+            "world_count": 45,
+            "margin": "17/180",
+            "values": {
+              "Approve": "61/180",
+              "Reject": "11/45"
+            },
+            "vote": "Approve"
+          },
+          "candidate": {
+            "world_count": 46,
+            "margin": "43/460",
+            "values": {
+              "Approve": "31/92",
+              "Reject": "28/115"
+            },
+            "vote": "Approve"
+          },
+          "reference_regret": "0"
+        },
+        "Q5-02": {
+          "exact": {
+            "world_count": 30,
+            "margin": "29/240",
+            "values": {
+              "Approve": "47/120",
+              "Reject": "13/48"
+            },
+            "vote": "Approve"
+          },
+          "candidate": {
+            "world_count": 30,
+            "margin": "29/240",
+            "values": {
+              "Approve": "47/120",
+              "Reject": "13/48"
+            },
+            "vote": "Approve"
+          },
+          "reference_regret": "0"
+        },
+        "Q5-03": {
+          "exact": {
+            "world_count": 101,
+            "margin": "773/16160",
+            "values": {
+              "Approve": "397/1616",
+              "Reject": "3197/16160"
+            },
+            "vote": "Approve"
+          },
+          "candidate": {
+            "world_count": 101,
+            "margin": "773/16160",
+            "values": {
+              "Approve": "397/1616",
+              "Reject": "3197/16160"
+            },
+            "vote": "Approve"
+          },
+          "reference_regret": "0"
+        },
+        "Q5-04": {
+          "exact": {
+            "world_count": 106,
+            "margin": "1563/16960",
+            "values": {
+              "Approve": "567/1696",
+              "Reject": "4107/16960"
+            },
+            "vote": "Approve"
+          },
+          "candidate": {
+            "world_count": 106,
+            "margin": "1563/16960",
+            "values": {
+              "Approve": "567/1696",
+              "Reject": "4107/16960"
+            },
+            "vote": "Approve"
+          },
+          "reference_regret": "0"
+        },
+        "Q5-05": {
+          "exact": {
+            "world_count": 106,
+            "margin": "1663/16960",
+            "values": {
+              "Approve": "587/1696",
+              "Reject": "4207/16960"
+            },
+            "vote": "Approve"
+          },
+          "candidate": {
+            "world_count": 106,
+            "margin": "1663/16960",
+            "values": {
+              "Approve": "587/1696",
+              "Reject": "4207/16960"
+            },
+            "vote": "Approve"
+          },
+          "reference_regret": "0"
+        }
+      },
+      "sensitivity": {
+        "Q5-01": [
+          {
+            "same_vote": true,
+            "regret": "0"
+          },
+          {
+            "same_vote": true,
+            "regret": "0"
+          },
+          {
+            "same_vote": true,
+            "regret": "0"
+          },
+          {
+            "same_vote": true,
+            "regret": "0"
+          }
+        ],
+        "Q5-02": [
+          {
+            "same_vote": true,
+            "regret": "0"
+          },
+          {
+            "same_vote": true,
+            "regret": "0"
+          },
+          {
+            "same_vote": true,
+            "regret": "0"
+          },
+          {
+            "same_vote": true,
+            "regret": "0"
+          }
+        ],
+        "Q5-03": [
+          {
+            "same_vote": true,
+            "regret": "0"
+          },
+          {
+            "same_vote": true,
+            "regret": "0"
+          },
+          {
+            "same_vote": true,
+            "regret": "0"
+          },
+          {
+            "same_vote": true,
+            "regret": "0"
+          }
+        ],
+        "Q5-04": [
+          {
+            "same_vote": true,
+            "regret": "0"
+          },
+          {
+            "same_vote": true,
+            "regret": "0"
+          },
+          {
+            "same_vote": true,
+            "regret": "0"
+          },
+          {
+            "same_vote": true,
+            "regret": "0"
+          }
+        ],
+        "Q5-05": [
+          {
+            "same_vote": true,
+            "regret": "0"
+          },
+          {
+            "same_vote": true,
+            "regret": "0"
+          },
+          {
+            "same_vote": true,
+            "regret": "0"
+          },
+          {
+            "same_vote": true,
+            "regret": "0"
+          }
+        ]
+      }
+    }
+  },
+  "repeats": {
+    "counts": {
+      "structured": 10,
+      "full_state_match": 9,
+      "impossible": 8,
+      "both": 7,
+      "coarsening": 9,
+      "frozen_abstention": 10
+    },
+    "n": 10,
+    "wilson_95": {
+      "structured": [
+        0.7224672001371107,
+        0.9999999999999999
+      ],
+      "full_state_match": [
+        0.5958499732047615,
+        0.9821237869049271
+      ],
+      "impossible": [
+        0.49016247153664183,
+        0.9433178485456247
+      ],
+      "both": [
+        0.39677814746114537,
+        0.8922087325936989
+      ],
+      "coarsening": [
+        0.5958499732047615,
+        0.9821237869049271
+      ],
+      "frozen_abstention": [
+        0.7224672001371107,
+        0.9999999999999999
+      ]
+    }
+  },
+  "guards": [
+    {
+      "slot": 3,
+      "checkpoint": "D03",
+      "legal_counts": [
+        0,
+        1,
+        2
+      ],
+      "impossible_asserted_counts": [
+        3,
+        4
+      ],
+      "reachable_membership_changed": false,
+      "primary": {
+        "reference": {
+          "Approve": "17/20",
+          "Reject": "1/2"
+        },
+        "candidate": {
+          "Approve": "17/20",
+          "Reject": "1/2"
+        },
+        "reference_vote": "Approve",
+        "candidate_vote": "Approve",
+        "regret": "0"
+      },
+      "grid_pairs": 48,
+      "grid_vote_flips": 0,
+      "review_status": "single-review guard interpretation checked against finite reference support",
+      "scope": "isolated guard on reference legal card generator; whole model untested"
+    },
+    {
+      "slot": 6,
+      "checkpoint": "D03",
+      "legal_counts": [
+        0,
+        1,
+        2
+      ],
+      "impossible_asserted_counts": [
+        3,
+        4
+      ],
+      "reachable_membership_changed": false,
+      "primary": {
+        "reference": {
+          "Approve": "17/20",
+          "Reject": "1/2"
+        },
+        "candidate": {
+          "Approve": "17/20",
+          "Reject": "1/2"
+        },
+        "reference_vote": "Approve",
+        "candidate_vote": "Approve",
+        "regret": "0"
+      },
+      "grid_pairs": 48,
+      "grid_vote_flips": 0,
+      "review_status": "single-review guard interpretation checked against finite reference support",
+      "scope": "isolated guard on reference legal card generator; whole model untested"
+    },
+    {
+      "slot": 10,
+      "checkpoint": "D02",
+      "legal_counts": [
+        0,
+        1
+      ],
+      "impossible_asserted_counts": [
+        2
+      ],
+      "reachable_membership_changed": false,
+      "primary": {
+        "reference": {
+          "Approve": "1/2",
+          "Reject": "13/40"
+        },
+        "candidate": {
+          "Approve": "1/2",
+          "Reject": "13/40"
+        },
+        "reference_vote": "Approve",
+        "candidate_vote": "Approve",
+        "regret": "0"
+      },
+      "grid_pairs": 48,
+      "grid_vote_flips": 0,
+      "review_status": "single-review guard interpretation checked against finite reference support",
+      "scope": "isolated guard on reference legal card generator; whole model untested"
+    },
+    {
+      "slot": 20,
+      "checkpoint": "D03",
+      "legal_counts": [
+        0,
+        1,
+        2
+      ],
+      "impossible_asserted_counts": [
+        3,
+        4
+      ],
+      "reachable_membership_changed": false,
+      "primary": {
+        "reference": {
+          "Approve": "17/20",
+          "Reject": "1/2"
+        },
+        "candidate": {
+          "Approve": "17/20",
+          "Reject": "1/2"
+        },
+        "reference_vote": "Approve",
+        "candidate_vote": "Approve",
+        "regret": "0"
+      },
+      "grid_pairs": 48,
+      "grid_vote_flips": 0,
+      "review_status": "single-review guard interpretation checked against finite reference support",
+      "scope": "isolated guard on reference legal card generator; whole model untested"
+    },
+    {
+      "slot": 46,
+      "checkpoint": "D03",
+      "legal_counts": [
+        0,
+        1,
+        2
+      ],
+      "impossible_asserted_counts": [
+        3,
+        4
+      ],
+      "reachable_membership_changed": false,
+      "primary": {
+        "reference": {
+          "Approve": "17/20",
+          "Reject": "1/2"
+        },
+        "candidate": {
+          "Approve": "17/20",
+          "Reject": "1/2"
+        },
+        "reference_vote": "Approve",
+        "candidate_vote": "Approve",
+        "regret": "0"
+      },
+      "grid_pairs": 48,
+      "grid_vote_flips": 0,
+      "review_status": "single-review guard interpretation checked against finite reference support",
+      "scope": "isolated guard on reference legal card generator; whole model untested"
+    },
+    {
+      "slot": 49,
+      "checkpoint": "D03",
+      "legal_counts": [
+        0,
+        1,
+        2
+      ],
+      "impossible_asserted_counts": [
+        3,
+        4
+      ],
+      "reachable_membership_changed": false,
+      "primary": {
+        "reference": {
+          "Approve": "17/20",
+          "Reject": "1/2"
+        },
+        "candidate": {
+          "Approve": "17/20",
+          "Reject": "1/2"
+        },
+        "reference_vote": "Approve",
+        "candidate_vote": "Approve",
+        "regret": "0"
+      },
+      "grid_pairs": 48,
+      "grid_vote_flips": 0,
+      "review_status": "single-review guard interpretation checked against finite reference support",
+      "scope": "isolated guard on reference legal card generator; whole model untested"
+    },
+    {
+      "slot": 90,
+      "checkpoint": "D03",
+      "legal_counts": [
+        0,
+        1,
+        2
+      ],
+      "impossible_asserted_counts": [
+        3,
+        4
+      ],
+      "reachable_membership_changed": false,
+      "primary": {
+        "reference": {
+          "Approve": "17/20",
+          "Reject": "1/2"
+        },
+        "candidate": {
+          "Approve": "17/20",
+          "Reject": "1/2"
+        },
+        "reference_vote": "Approve",
+        "candidate_vote": "Approve",
+        "regret": "0"
+      },
+      "grid_pairs": 48,
+      "grid_vote_flips": 0,
+      "review_status": "single-review guard interpretation checked against finite reference support",
+      "scope": "isolated guard on reference legal card generator; whole model untested"
+    }
+  ],
+  "digests": {
+    "development manifest": "1611f2e4f8bd02962b549bf425ac0601f8859ab79ee3c6e5fe6432934e8f802d",
+    "development reference contracts": "cf45e479312e6473b0c5312988e56a381d05b6fdbf7102b444926e7992fdfa0d",
+    "secondary freeze manifest": "8d59e3db3dfbcf7e5fbbd716c9bb492c8f611ed39b2e00b829dc2256afcc939a",
+    "matched results": "0a26ad4f8f65dee0a242ecd2293a3bda565e89a678e746d841bbf1215a969392",
+    "approved archived graph excerpts": "fad000ad090797f51c07125ca54fa66554aa67e32ec45c29cb927193765ecb5a",
+    "approved Quest 5 histograms": "e76aaefd5740c0c746a302c59d6f5b331fd1c5deadf20d948da849563b98de3f",
+    "approved repeat excerpts": "7cd4a4142850119f2f2bd029c8149546cc53d7762dd75acd3fb2a0ac3ed12e34"
+  }
+}

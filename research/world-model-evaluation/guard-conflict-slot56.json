@@ -1,0 +1,32 @@
+{
+  "checkpoint": "D03",
+  "slot": 56,
+  "review_status": "preliminary, independent review pending",
+  "explanation": "At call 56, after approval a legal all-Success card vector has zero Fails and satisfies a generated failure condition, while the reference succeeds. The generated success guard requires P1 to play Success, but P1 is off the team. The tally conditions overlap only if that phrase is treated as incidental. Call 56 was excluded from the isolated-guard splice. There was no recorded planner execution or measured downstream decision consequence for this call.",
+  "transitions": [
+    {
+      "source": "n1",
+      "target": "n3",
+      "action": "play",
+      "outcome": "success",
+      "guard": "P1 plays Success; total fails < 2",
+      "effect": "successes=successes+1"
+    },
+    {
+      "source": "n1",
+      "target": "n3",
+      "action": "play",
+      "outcome": "fail",
+      "guard": "P5,P7,P8,P9,P10 choose fail cards such that fails <= 1",
+      "effect": "failures=failures+1"
+    },
+    {
+      "source": "n1",
+      "target": "n3",
+      "action": "play",
+      "outcome": "fail",
+      "guard": "P5,P7,P8,P9,P10 choose fail cards such that fails = 2",
+      "effect": "failures=failures+2"
+    }
+  ]
+}

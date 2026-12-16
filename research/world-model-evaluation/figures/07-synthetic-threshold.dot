@@ -1,0 +1,4 @@
+digraph G { graph [bgcolor="white", pad=.20, nodesep=.38, ranksep=.5];
+node [shape=box, style="rounded,filled", fillcolor="#e8f1f9", color="#235789", fontname="Arial", fontsize=13, margin=".18,.12"]; edge [color="#36566b", fontname="Arial", fontsize=12];
+node [shape=plain]; table [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8"><TR><TD BGCOLOR="#dbeaf7"><B>Quest 4 card policy</B></TD><TD BGCOLOR="#dbeaf7"><B>Two-Fail reference</B></TD><TD BGCOLOR="#dbeaf7"><B>One-Fail mutant</B></TD><TD BGCOLOR="#dbeaf7"><B>Reference regret</B></TD></TR><TR><TD ALIGN="LEFT">Deterministic cap-two</TD><TD ALIGN="LEFT">Approve</TD><TD ALIGN="LEFT">Reject</TD><TD ALIGN="LEFT">73/580</TD></TR><TR><TD ALIGN="LEFT">Independent Fail probability 1/2</TD><TD ALIGN="LEFT">Approve</TD><TD ALIGN="LEFT">Approve</TD><TD ALIGN="LEFT">0</TD></TR></TABLE>>];
+}

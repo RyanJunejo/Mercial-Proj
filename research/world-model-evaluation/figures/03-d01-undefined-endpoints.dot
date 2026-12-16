@@ -1,0 +1,24 @@
+digraph G {
+graph [newrank=true, labelloc=b, label="Blue: reference    |    Orange dashes: undefined targets, drawn as placeholders", fontname="Arial", fontsize=13, pad=.20, ranksep=.9, nodesep=.35, bgcolor="white"];
+node [shape=box, style="rounded,filled", fillcolor="#eef5fa", color="#235789", fontname="Arial", fontsize=13, width=1.9, margin=".15,.1"];
+edge [fontname="Arial", fontsize=12, arrowsize=.77];
+subgraph cluster_reference { label="Rules reference"; labelloc=t; color="#ccd9e3";
+reference_start [label="start | Ballot\nQ1 / depth 0 / leader P7\n0 Success / 0 Fail / 0 rejected", penwidth=2.4];
+reference_reject [label="reject | Proposal\nQ1 / depth 1 / leader P8\n0 Success / 0 Fail / 1 rejected"];
+reference_cards [label="cards | Cards\nQ1 / depth 1 / leader P8\n0 Success / 0 Fail / 0 rejected"];
+reference_cards_success [label="cards_success | Claims\nQ1 / depth 2 / leader P8\n1 Success / 0 Fail / 0 rejected"];
+reference_cards_fail [label="cards_fail | Claims\nQ1 / depth 2 / leader P8\n0 Success / 1 Fail / 0 rejected"];
+reference_start -> reference_reject [label="vote / rejected\nFewer than 6 Approves", tooltip="Guard: Approves < 6\nEffect: Reveal named ballots; rotate leader; stop at proposal",color="#235789", fontcolor="#235789", style=solid];
+reference_start -> reference_cards [label="vote / approved\nAt least 6 Approves", tooltip="Guard: Approves >= 6\nEffect: Reveal named ballots; rotate leader",color="#235789", fontcolor="#235789", style=solid];
+reference_cards -> reference_cards_success [label="resolve / success\n0 Fail cards", tooltip="Guard: Fail count in [0]\nEffect: Publish exact tally without card attribution; then claims",color="#235789", fontcolor="#235789", style=solid];
+reference_cards -> reference_cards_fail [label="resolve / fail\n1 or 2 Fail cards", tooltip="Guard: Fail count in [1, 2]\nEffect: Publish exact tally without card attribution; then claims",color="#235789", fontcolor="#235789", style=solid];
+}
+subgraph cluster_mini { label="D01 Mini submission (call 12) (initial pointer ballot is undefined)"; labelloc=t; color="#ccd9e3";
+mini_S0 [label="S0 | Ballot\nQ1 / depth 0 / leader P7\n0 Success / 0 Fail / 0 rejected"];
+mini_S1 [label="S1 (undefined endpoint)",shape=box, style="dashed,rounded", color="#a44217"];
+mini_S2 [label="S2 (undefined endpoint)",shape=box, style="dashed,rounded", color="#a44217"];
+mini_S0 -> mini_S1 [label="vote / approved\nAt least 6 Approves", tooltip="Guard: exactly 6 or more Approve votes\nEffect: advance to cards phase",color="#a44217", fontcolor="#a44217", style=dashed];
+mini_S0 -> mini_S2 [label="vote / rejected\nFewer than 6 Approves", tooltip="Guard: fewer than 6 Approve votes\nEffect: increment rejections count, next leader P8, next proposal",color="#a44217", fontcolor="#a44217", style=dashed];
+}
+{rank=same; reference_start; mini_S0;}
+}

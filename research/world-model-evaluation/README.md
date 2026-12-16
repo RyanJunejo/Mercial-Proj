@@ -53,6 +53,24 @@ In the separate P5 Quest 5 pilot, removing the exact prior tally broadened suppo
 
 ## Figures
 
+![Side-by-side Percival state graphs, with the impossible Opus guard highlighted in red](figures/01-archived-opus.svg)
+
+**A. Archived Percival Opus.** The red arrow preserves the generated failure guard, including counts 4 and 5. Neither count is attainable at this checkpoint.
+
+![D01 reference and Sonnet state graphs, with their different transition labels](figures/02-d01-local-equivalence.svg)
+
+**B. D01 Sonnet.** Teal marks exact-label differences with preliminary local equivalence. Edge labels summarize the branch conditions. The DOT and SVG tooltips preserve verbatim guards and effects.
+
+![D01 Mini state graph beside the rules reference, with two dashed undefined endpoints](figures/03-d01-undefined-endpoints.svg)
+
+**C. D01 Mini.** The dashed boxes are references to undefined destinations. The submitted initial pointer also fails to resolve. The reference shows the resolution edges absent from the generated graph.
+
+![Reachability diagram contrasting impossible guard outcomes and reachable tally changes](figures/06-reachability.svg)
+
+**D. Reachability and decision effects.** The archived guard's extra counts are unreachable. Tally coarsening changes reachable observations, and the next claim has no objective in the fixed ballot planner.
+
+### Figure index
+
 | Figure | Interpretation | Exports |
 | --- | --- | --- |
 | 1. Archived Opus | Eight exact state-aware edges with an impossible 4–5 Fail clause highlighted. | [DOT](figures/01-archived-opus.dot) · [SVG](figures/01-archived-opus.svg) · [PNG](figures/01-archived-opus.png) |
@@ -66,15 +84,14 @@ In the separate P5 Quest 5 pilot, removing the exact prior tally broadened suppo
 
 ## Reproduce the package
 
-The public [ledger](evidence.json) gives per-call counts, scoped planner values and source checksums without original prompts, logs, billing IDs or reviewer material. From repository root, with Python 3.10+ and Graphviz on PATH, run:
+The public [ledger](evidence.json) gives per-call counts, scoped planner values and source checksums without original prompts, logs, billing IDs or reviewer material. From repository root, with Python 3.10+, run:
 
 ~~~text
 python -B research/world-model-evaluation/verify.py
 python -B -m unittest discover -s research/world-model-evaluation
-python -B research/world-model-evaluation/render.py
 ~~~
 
-The Windows Graphviz 12.2.1 build faulted on SVG export. The checked-in files use the pinned Graphviz WASM renderer. Rendering and tables require no credentials or model calls. Use an isolated installation and view Figure 1 at full SVG width.
+Use the pinned WASM renderer (verified on Windows 11 with Python 3.11.13 and Node.js 22.18.0). Reuse an existing install with the exact package versions or install them in the isolated prefix below. The renderer requires that prefix. Graphviz WASM generates the SVG and resvg rasterizes it at 2.5× for PNG. Native Graphviz 12.2.1 previously crashed and this workflow has no native fallback. Historical PR #2 and local blog scripts may retain native options. Use this package’s renderer for the figures here. View Figure A at full SVG width for the complete guard text.
 
 ~~~text
 npm install --prefix ../avalon-graphviz-tools --no-audit --no-fund @viz-js/viz@3.32.0 @resvg/resvg-js@2.6.2

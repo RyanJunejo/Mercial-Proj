@@ -1,0 +1,235 @@
+{
+  "reference": {
+    "initial": "start",
+    "states": [
+      {
+        "id": "start",
+        "depth": 0,
+        "phase": "ballot",
+        "quest": 1,
+        "leader": "P7",
+        "successes": 0,
+        "failures": 0,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "reject",
+        "depth": 1,
+        "phase": "proposal",
+        "quest": 1,
+        "leader": "P8",
+        "successes": 0,
+        "failures": 0,
+        "rejections": 1,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "cards",
+        "depth": 1,
+        "phase": "cards",
+        "quest": 1,
+        "leader": "P8",
+        "successes": 0,
+        "failures": 0,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "cards_success",
+        "depth": 2,
+        "phase": "claims",
+        "quest": 1,
+        "leader": "P8",
+        "successes": 1,
+        "failures": 0,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "cards_fail",
+        "depth": 2,
+        "phase": "claims",
+        "quest": 1,
+        "leader": "P8",
+        "successes": 0,
+        "failures": 1,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      }
+    ],
+    "transitions": [
+      {
+        "source": "start",
+        "target": "reject",
+        "action": "vote",
+        "outcome": "rejected",
+        "guard": "Approves < 6",
+        "effect": "Reveal named ballots; rotate leader; stop at proposal"
+      },
+      {
+        "source": "start",
+        "target": "cards",
+        "action": "vote",
+        "outcome": "approved",
+        "guard": "Approves >= 6",
+        "effect": "Reveal named ballots; rotate leader"
+      },
+      {
+        "source": "cards",
+        "target": "cards_success",
+        "action": "resolve",
+        "outcome": "success",
+        "guard": "Fail count in [0]",
+        "effect": "Publish exact tally without card attribution; then claims"
+      },
+      {
+        "source": "cards",
+        "target": "cards_fail",
+        "action": "resolve",
+        "outcome": "fail",
+        "guard": "Fail count in [1, 2]",
+        "effect": "Publish exact tally without card attribution; then claims"
+      }
+    ]
+  },
+  "sonnet": {
+    "initial": "s0",
+    "states": [
+      {
+        "id": "s0",
+        "depth": 0,
+        "phase": "ballot",
+        "quest": 1,
+        "leader": "P7",
+        "successes": 0,
+        "failures": 0,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "s1",
+        "depth": 1,
+        "phase": "proposal",
+        "quest": 1,
+        "leader": "P8",
+        "successes": 0,
+        "failures": 0,
+        "rejections": 1,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "s2",
+        "depth": 1,
+        "phase": "cards",
+        "quest": 1,
+        "leader": "P8",
+        "successes": 0,
+        "failures": 0,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "s3",
+        "depth": 2,
+        "phase": "claims",
+        "quest": 1,
+        "leader": "P8",
+        "successes": 1,
+        "failures": 0,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "s4",
+        "depth": 2,
+        "phase": "claims",
+        "quest": 1,
+        "leader": "P8",
+        "successes": 0,
+        "failures": 1,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      }
+    ],
+    "transitions": [
+      {
+        "source": "s0",
+        "target": "s1",
+        "action": "joint_vote",
+        "outcome": "rejected",
+        "guard": "At most 5 of 10 sealed ballots are Approve; revealed jointly by seat; rejections 0 -> 1, which is below 5",
+        "effect": "Rejections becomes 1; leader rotates clockwise from P7 to P8; stop at the next proposal without assuming the next Team"
+      },
+      {
+        "source": "s0",
+        "target": "s2",
+        "action": "joint_vote",
+        "outcome": "approved",
+        "guard": "At least 6 of 10 sealed ballots are Approve; revealed jointly by seat; Team P7, P1, P2 goes on the Quest",
+        "effect": "Rejections stays 0; leader rotates clockwise from P7 to P8; Team P7, P1, P2 enters card play"
+      },
+      {
+        "source": "s2",
+        "target": "s3",
+        "action": "resolve_cards",
+        "outcome": "success",
+        "guard": "Exactly 0 Fail cards among the 3 cards, so 3 Success cards; P1 is Good and plays Success; Quest 1 fails only at 1 or more Fails",
+        "effect": "Successes becomes 1; publish the exact public count 3 Success, 0 Fail with no player attribution; only each seat's own card is privately visible; enter claims"
+      },
+      {
+        "source": "s2",
+        "target": "s4",
+        "action": "resolve_cards",
+        "outcome": "fail",
+        "guard": "1 or 2 Fail cards among the 3 cards, so 2 or 1 Success cards; the Fail cards can only come from P7 or P2 because P1 plays Success; Quest 1 fails at 1 or more Fails",
+        "effect": "Failures becomes 1; publish the exact public count, either 2 Success and 1 Fail or 1 Success and 2 Fail, with no player attribution; enter claims"
+      }
+    ]
+  },
+  "mini": {
+    "initial": "ballot",
+    "states": [
+      {
+        "id": "S0",
+        "depth": 0,
+        "phase": "ballot",
+        "quest": 1,
+        "leader": "P7",
+        "successes": 0,
+        "failures": 0,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      }
+    ],
+    "transitions": [
+      {
+        "source": "S0",
+        "target": "S1",
+        "action": "vote",
+        "outcome": "approved",
+        "guard": "exactly 6 or more Approve votes",
+        "effect": "advance to cards phase"
+      },
+      {
+        "source": "S0",
+        "target": "S2",
+        "action": "vote",
+        "outcome": "rejected",
+        "guard": "fewer than 6 Approve votes",
+        "effect": "increment rejections count, next leader P8, next proposal"
+      }
+    ]
+  }
+}

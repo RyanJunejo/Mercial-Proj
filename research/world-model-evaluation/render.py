@@ -7,6 +7,7 @@ from html import escape
 import json
 from pathlib import Path
 from statistics import mean
+from fsm_figures import write_comparisons, validate_layout
 import subprocess
 
 HERE = Path(__file__).resolve().parent
@@ -133,16 +134,7 @@ def html_table(labels, rows):
 
 def make_graphs(data):
     rows = data["development"]
-    graph("02-d01-local-equivalence",r'''rankdir=LR;
-    subgraph cluster_reference { label="Reference"; r0 [label="Ballot"]; r1 [label="Cards"]; r2 [label="Next proposal"]; r3 [label="Claims ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· +1 Success"]; r4 [label="Claims ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· +1 Fail"];
-      r0 -> r1 [label="vote ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€šÃ‚Â¥6 Approves"]; r0 -> r2 [label="vote ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€šÃ‚Â¤5 Approves"]; r1 -> r3 [label="resolve ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· 0 Fails"]; r1 -> r4 [label="resolve ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· 1ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ2 Fails"]; }
-    subgraph cluster_candidate { label="D01 Sonnet calibration example"; c0 [label="Ballot"]; c1 [label="Cards"]; c2 [label="Next proposal"]; c3 [label="Claims ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· +1 Success"]; c4 [label="Claims ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· +1 Fail"];
-      c0 -> c1 [label="joint_vote ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€šÃ‚Â¥6 Approves"]; c0 -> c2 [label="joint_vote ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€šÃ‚Â¤5 Approves"]; c1 -> c3 [label="resolve_cards ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· 0 Fails"]; c1 -> c4 [label="resolve_cards ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· 1ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ2 Fails"]; }
-    r0 -> c0 [style=invis,weight=0];''')
-    graph("03-d01-undefined-endpoints",r'''rankdir=LR;
-      n [label="S0 ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· declared ballot state"]; a [label="S1 ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· undeclared", style=dashed,color="#a54216"];
-      b [label="S2 ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· undeclared", style=dashed,color="#a54216"];
-      n -> a [label="vote ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· approved",color="#a54216"]; n -> b [label="vote ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· rejected",color="#a54216"];''')
+    write_comparisons(HERE/"figures")
     fill = []
     for c in CUTS:
         cells = [summarize([x for x in rows if x["checkpoint"]==c and x["model"]==m]) for m in MODELS]
@@ -171,18 +163,17 @@ def make_graphs(data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--wasm-modules",type=Path)
+    parser.add_argument("--wasm-modules",type=Path,required=True)
     options = parser.parse_args()
     data = json.loads((HERE/"evidence.json").read_text(encoding="utf-8"))
     make_tables(data)
     make_graphs(data)
     for source in sorted((HERE/"figures").glob("*.dot")):
-        if options.wasm_modules:
-            subprocess.run(["node",str(HERE/"render_wasm.cjs"),str(options.wasm_modules.resolve()),str(source)],
-                           stdout=subprocess.DEVNULL,check=True)
-            continue
-        for ext in ("svg","png"):
-            subprocess.run(["dot","-Gdpi=144","-T"+ext,str(source),"-o",str(source.with_suffix("."+ext))],check=True)
+        layout = json.loads(subprocess.check_output(
+            ["node",str(HERE/"render_wasm.cjs"),str(options.wasm_modules.resolve()),str(source)]))
+        model = {"02-d01-local-equivalence":"sonnet","03-d01-undefined-endpoints":"mini"}.get(source.stem)
+        if model:
+            validate_layout(layout,model)
     files = sorted(p for p in HERE.rglob("*") if p.is_file() and p.name!="SHA256SUMS" and "__pycache__" not in p.parts)
     for path in files:
         if path.suffix != ".png":

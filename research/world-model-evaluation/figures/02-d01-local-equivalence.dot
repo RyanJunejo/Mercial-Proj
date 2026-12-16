@@ -1,9 +1,28 @@
-digraph G { graph [bgcolor="white", pad=.20, nodesep=.38, ranksep=.5];
-node [shape=box, style="rounded,filled", fillcolor="#e8f1f9", color="#235789", fontname="Arial", fontsize=13, margin=".18,.12"]; edge [color="#36566b", fontname="Arial", fontsize=12];
-rankdir=LR;
-    subgraph cluster_reference { label="Reference"; r0 [label="Ballot"]; r1 [label="Cards"]; r2 [label="Next proposal"]; r3 [label="Claims ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· +1 Success"]; r4 [label="Claims ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· +1 Fail"];
-      r0 -> r1 [label="vote ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€šÃ‚Â¥6 Approves"]; r0 -> r2 [label="vote ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€šÃ‚Â¤5 Approves"]; r1 -> r3 [label="resolve ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· 0 Fails"]; r1 -> r4 [label="resolve ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· 1ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ2 Fails"]; }
-    subgraph cluster_candidate { label="D01 Sonnet calibration example"; c0 [label="Ballot"]; c1 [label="Cards"]; c2 [label="Next proposal"]; c3 [label="Claims ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· +1 Success"]; c4 [label="Claims ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· +1 Fail"];
-      c0 -> c1 [label="joint_vote ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€šÃ‚Â¥6 Approves"]; c0 -> c2 [label="joint_vote ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€šÃ‚Â¤5 Approves"]; c1 -> c3 [label="resolve_cards ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· 0 Fails"]; c1 -> c4 [label="resolve_cards ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· 1ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ2 Fails"]; }
-    r0 -> c0 [style=invis,weight=0];
+digraph G {
+graph [newrank=true, labelloc=b, label="Blue: reference    |    Teal: different action labels; local equivalence is preliminary", fontname="Arial", fontsize=13, pad=.20, ranksep=.9, nodesep=.35, bgcolor="white"];
+node [shape=box, style="rounded,filled", fillcolor="#eef5fa", color="#235789", fontname="Arial", fontsize=13, width=1.9, margin=".15,.1"];
+edge [fontname="Arial", fontsize=12, arrowsize=.77];
+subgraph cluster_reference { label="Rules reference"; labelloc=t; color="#ccd9e3";
+reference_start [label="start | Ballot\nQ1 / depth 0 / leader P7\n0 Success / 0 Fail / 0 rejected", penwidth=2.4];
+reference_reject [label="reject | Proposal\nQ1 / depth 1 / leader P8\n0 Success / 0 Fail / 1 rejected"];
+reference_cards [label="cards | Cards\nQ1 / depth 1 / leader P8\n0 Success / 0 Fail / 0 rejected"];
+reference_cards_success [label="cards_success | Claims\nQ1 / depth 2 / leader P8\n1 Success / 0 Fail / 0 rejected"];
+reference_cards_fail [label="cards_fail | Claims\nQ1 / depth 2 / leader P8\n0 Success / 1 Fail / 0 rejected"];
+reference_start -> reference_reject [label="vote / rejected\nFewer than 6 Approves", tooltip="Guard: Approves < 6\nEffect: Reveal named ballots; rotate leader; stop at proposal",color="#235789", fontcolor="#235789", style=solid];
+reference_start -> reference_cards [label="vote / approved\nAt least 6 Approves", tooltip="Guard: Approves >= 6\nEffect: Reveal named ballots; rotate leader",color="#235789", fontcolor="#235789", style=solid];
+reference_cards -> reference_cards_success [label="resolve / success\n0 Fail cards", tooltip="Guard: Fail count in [0]\nEffect: Publish exact tally without card attribution; then claims",color="#235789", fontcolor="#235789", style=solid];
+reference_cards -> reference_cards_fail [label="resolve / fail\n1 or 2 Fail cards", tooltip="Guard: Fail count in [1, 2]\nEffect: Publish exact tally without card attribution; then claims",color="#235789", fontcolor="#235789", style=solid];
+}
+subgraph cluster_sonnet { label="D01 Sonnet submission"; labelloc=t; color="#ccd9e3";
+sonnet_s0 [label="s0 | Ballot\nQ1 / depth 0 / leader P7\n0 Success / 0 Fail / 0 rejected", penwidth=2.4];
+sonnet_s1 [label="s1 | Proposal\nQ1 / depth 1 / leader P8\n0 Success / 0 Fail / 1 rejected"];
+sonnet_s2 [label="s2 | Cards\nQ1 / depth 1 / leader P8\n0 Success / 0 Fail / 0 rejected"];
+sonnet_s3 [label="s3 | Claims\nQ1 / depth 2 / leader P8\n1 Success / 0 Fail / 0 rejected"];
+sonnet_s4 [label="s4 | Claims\nQ1 / depth 2 / leader P8\n0 Success / 1 Fail / 0 rejected"];
+sonnet_s0 -> sonnet_s1 [label="joint_vote / rejected\nFewer than 6 Approves", tooltip="Guard: At most 5 of 10 sealed ballots are Approve; revealed jointly by seat; rejections 0 -> 1, which is below 5\nEffect: Rejections becomes 1; leader rotates clockwise from P7 to P8; stop at the next proposal without assuming the next Team",color="#24746a", fontcolor="#24746a", style=solid];
+sonnet_s0 -> sonnet_s2 [label="joint_vote / approved\nAt least 6 Approves", tooltip="Guard: At least 6 of 10 sealed ballots are Approve; revealed jointly by seat; Team P7, P1, P2 goes on the Quest\nEffect: Rejections stays 0; leader rotates clockwise from P7 to P8; Team P7, P1, P2 enters card play",color="#24746a", fontcolor="#24746a", style=solid];
+sonnet_s2 -> sonnet_s3 [label="resolve_cards / success\n0 Fail cards", tooltip="Guard: Exactly 0 Fail cards among the 3 cards, so 3 Success cards; P1 is Good and plays Success; Quest 1 fails only at 1 or more Fails\nEffect: Successes becomes 1; publish the exact public count 3 Success, 0 Fail with no player attribution; only each seat's own card is privately visible; enter claims",color="#24746a", fontcolor="#24746a", style=solid];
+sonnet_s2 -> sonnet_s4 [label="resolve_cards / fail\n1 or 2 Fail cards", tooltip="Guard: 1 or 2 Fail cards among the 3 cards, so 2 or 1 Success cards; the Fail cards can only come from P7 or P2 because P1 plays Success; Quest 1 fails at 1 or more Fails\nEffect: Failures becomes 1; publish the exact public count, either 2 Success and 1 Fail or 1 Success and 2 Fail, with no player attribution; enter claims",color="#24746a", fontcolor="#24746a", style=solid];
+}
+{rank=same; reference_start; sonnet_s0;}
 }

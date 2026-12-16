@@ -1,0 +1,7 @@
+digraph G { graph [bgcolor="white", pad=.20, nodesep=.38, ranksep=.5];
+node [shape=box, style="rounded,filled", fillcolor="#e8f1f9", color="#235789", fontname="Arial", fontsize=13, margin=".18,.12"]; edge [color="#36566b", fontname="Arial", fontsize=12];
+rankdir=LR;
+      n [label="S0 ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· declared ballot state"]; a [label="S1 ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· undeclared", style=dashed,color="#a54216"];
+      b [label="S2 ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· undeclared", style=dashed,color="#a54216"];
+      n -> a [label="vote ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· approved",color="#a54216"]; n -> b [label="vote ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· rejected",color="#a54216"];
+}

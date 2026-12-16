@@ -1,0 +1,32 @@
+{
+  "checkpoint": "D03",
+  "slot": 56,
+  "review_status": "preliminary, independent review pending",
+  "explanation": "At legal tallies of zero or one Fail, the success and failure clauses can both apply. No conflict-resolution rule was specified, so the fixed planner abstains.",
+  "transitions": [
+    {
+      "source": "n1",
+      "target": "n3",
+      "action": "play",
+      "outcome": "success",
+      "guard": "P1 plays Success; total fails < 2",
+      "effect": "successes=successes+1"
+    },
+    {
+      "source": "n1",
+      "target": "n3",
+      "action": "play",
+      "outcome": "fail",
+      "guard": "P5,P7,P8,P9,P10 choose fail cards such that fails <= 1",
+      "effect": "failures=failures+1"
+    },
+    {
+      "source": "n1",
+      "target": "n3",
+      "action": "play",
+      "outcome": "fail",
+      "guard": "P5,P7,P8,P9,P10 choose fail cards such that fails = 2",
+      "effect": "failures=failures+2"
+    }
+  ]
+}

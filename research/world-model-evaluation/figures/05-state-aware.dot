@@ -1,0 +1,4 @@
+digraph G { graph [bgcolor="white", pad=.20, nodesep=.38, ranksep=.5];
+node [shape=box, style="rounded,filled", fillcolor="#e8f1f9", color="#235789", fontname="Arial", fontsize=13, margin=".18,.12"]; edge [color="#36566b", fontname="Arial", fontsize=12];
+node [shape=plain]; table [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8"><TR><TD BGCOLOR="#dbeaf7"><B>Model</B></TD><TD BGCOLOR="#dbeaf7"><B>Full / scorable</B></TD><TD BGCOLOR="#dbeaf7"><B>Unscorable / all</B></TD></TR><TR><TD ALIGN="LEFT">GPT-4.1 Mini</TD><TD ALIGN="LEFT">0/21</TD><TD ALIGN="LEFT">9/30</TD></TR><TR><TD ALIGN="LEFT">Claude Sonnet 5.5</TD><TD ALIGN="LEFT">5/30</TD><TD ALIGN="LEFT">0/30</TD></TR><TR><TD ALIGN="LEFT">Claude Opus 5.5</TD><TD ALIGN="LEFT">1/30</TD><TD ALIGN="LEFT">0/30</TD></TR></TABLE>>];
+}

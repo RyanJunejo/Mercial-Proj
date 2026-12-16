@@ -1,0 +1,9 @@
+digraph G { graph [bgcolor="white", pad=.20, nodesep=.38, ranksep=.5];
+node [shape=box, style="rounded,filled", fillcolor="#e8f1f9", color="#235789", fontname="Arial", fontsize=13, margin=".18,.12"]; edge [color="#36566b", fontname="Arial", fontsize=12];
+rankdir=LR;
+    subgraph cluster_reference { label="Reference"; r0 [label="Ballot"]; r1 [label="Cards"]; r2 [label="Next proposal"]; r3 [label="Claims ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· +1 Success"]; r4 [label="Claims ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· +1 Fail"];
+      r0 -> r1 [label="vote ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€šÃ‚Â¥6 Approves"]; r0 -> r2 [label="vote ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€šÃ‚Â¤5 Approves"]; r1 -> r3 [label="resolve ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· 0 Fails"]; r1 -> r4 [label="resolve ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· 1ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ2 Fails"]; }
+    subgraph cluster_candidate { label="D01 Sonnet calibration example"; c0 [label="Ballot"]; c1 [label="Cards"]; c2 [label="Next proposal"]; c3 [label="Claims ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· +1 Success"]; c4 [label="Claims ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· +1 Fail"];
+      c0 -> c1 [label="joint_vote ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€šÃ‚Â¥6 Approves"]; c0 -> c2 [label="joint_vote ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€šÃ‚Â¤5 Approves"]; c1 -> c3 [label="resolve_cards ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· 0 Fails"]; c1 -> c4 [label="resolve_cards ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· 1ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ2 Fails"]; }
+    r0 -> c0 [style=invis,weight=0];
+}

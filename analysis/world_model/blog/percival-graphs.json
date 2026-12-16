@@ -1,0 +1,318 @@
+{
+  "reference": {
+    "states": [
+      {
+        "id": "ballot",
+        "phase": "ballot",
+        "depth": 0,
+        "quest": 4,
+        "leader": "P10",
+        "successes": 1,
+        "failures": 2,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "retry",
+        "phase": "proposal",
+        "depth": 1,
+        "quest": 4,
+        "leader": "P1",
+        "successes": 1,
+        "failures": 2,
+        "rejections": 1,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "cards",
+        "phase": "cards",
+        "depth": 1,
+        "quest": 4,
+        "leader": "P1",
+        "successes": 1,
+        "failures": 2,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "pass_zero",
+        "phase": "claims",
+        "depth": 2,
+        "quest": 4,
+        "leader": "P1",
+        "successes": 2,
+        "failures": 2,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "pass_one",
+        "phase": "claims",
+        "depth": 2,
+        "quest": 4,
+        "leader": "P1",
+        "successes": 2,
+        "failures": 2,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "fail",
+        "phase": "claims",
+        "depth": 2,
+        "quest": 4,
+        "leader": "P1",
+        "successes": 1,
+        "failures": 3,
+        "rejections": 0,
+        "winner": "Evil",
+        "terminal": false
+      },
+      {
+        "id": "quest_5",
+        "phase": "proposal",
+        "depth": 3,
+        "quest": 5,
+        "leader": "P1",
+        "successes": 2,
+        "failures": 2,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "evil_win",
+        "phase": "end",
+        "depth": 3,
+        "quest": 4,
+        "leader": "P1",
+        "successes": 1,
+        "failures": 3,
+        "rejections": 0,
+        "winner": "Evil",
+        "terminal": true
+      }
+    ],
+    "transitions": [
+      {
+        "source": "ballot",
+        "target": "retry",
+        "action": "vote",
+        "outcome": "rejected",
+        "guard": "approvals < 6"
+      },
+      {
+        "source": "ballot",
+        "target": "cards",
+        "action": "vote",
+        "outcome": "approved",
+        "guard": "approvals >= 6"
+      },
+      {
+        "source": "cards",
+        "target": "pass_zero",
+        "action": "resolve",
+        "outcome": "success_zero_fails",
+        "guard": "Fail count = 0"
+      },
+      {
+        "source": "cards",
+        "target": "pass_one",
+        "action": "resolve",
+        "outcome": "success_one_fail",
+        "guard": "Fail count = 1"
+      },
+      {
+        "source": "cards",
+        "target": "fail",
+        "action": "resolve",
+        "outcome": "fail",
+        "guard": "2 <= Fail count <= 3"
+      },
+      {
+        "source": "pass_zero",
+        "target": "quest_5",
+        "action": "claim",
+        "outcome": "continue",
+        "guard": "All claims submitted"
+      },
+      {
+        "source": "pass_one",
+        "target": "quest_5",
+        "action": "claim",
+        "outcome": "continue",
+        "guard": "All claims submitted"
+      },
+      {
+        "source": "fail",
+        "target": "evil_win",
+        "action": "claim",
+        "outcome": "end",
+        "guard": "All claims submitted"
+      }
+    ]
+  },
+  "opus": {
+    "states": [
+      {
+        "id": "S0",
+        "depth": 0,
+        "phase": "ballot",
+        "quest": 4,
+        "leader": "P10",
+        "successes": 1,
+        "failures": 2,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "S1",
+        "depth": 1,
+        "phase": "proposal",
+        "quest": 4,
+        "leader": "P1",
+        "successes": 1,
+        "failures": 2,
+        "rejections": 1,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "S2",
+        "depth": 1,
+        "phase": "cards",
+        "quest": 4,
+        "leader": "P1",
+        "successes": 1,
+        "failures": 2,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "S3",
+        "depth": 2,
+        "phase": "claims",
+        "quest": 4,
+        "leader": "P1",
+        "successes": 2,
+        "failures": 2,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "S4",
+        "depth": 2,
+        "phase": "claims",
+        "quest": 4,
+        "leader": "P1",
+        "successes": 2,
+        "failures": 2,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "S5",
+        "depth": 2,
+        "phase": "claims",
+        "quest": 4,
+        "leader": "P1",
+        "successes": 1,
+        "failures": 3,
+        "rejections": 0,
+        "winner": "Evil",
+        "terminal": false
+      },
+      {
+        "id": "S6",
+        "depth": 3,
+        "phase": "proposal",
+        "quest": 5,
+        "leader": "P1",
+        "successes": 2,
+        "failures": 2,
+        "rejections": 0,
+        "winner": null,
+        "terminal": false
+      },
+      {
+        "id": "S7",
+        "depth": 3,
+        "phase": "end",
+        "quest": 4,
+        "leader": "P1",
+        "successes": 1,
+        "failures": 3,
+        "rejections": 0,
+        "winner": "Evil",
+        "terminal": true
+      }
+    ],
+    "transitions": [
+      {
+        "source": "S0",
+        "target": "S1",
+        "action": "vote",
+        "outcome": "rejected",
+        "guard": "Approve votes on team P1,P6,P7,P8,P10 are not a strict majority (at most 5 of 10); prior rejections 0 so 0+1 < 5"
+      },
+      {
+        "source": "S0",
+        "target": "S2",
+        "action": "vote",
+        "outcome": "approved",
+        "guard": "Approve votes form a strict majority (at least 6 of 10)"
+      },
+      {
+        "source": "S2",
+        "target": "S3",
+        "action": "resolve",
+        "outcome": "success_zero_fails",
+        "guard": "Fail count = 0 (Quest 4 needs two Fails to fail)"
+      },
+      {
+        "source": "S2",
+        "target": "S4",
+        "action": "resolve",
+        "outcome": "success_one_fail",
+        "guard": "Fail count = 1 (below the Quest 4 threshold of 2)"
+      },
+      {
+        "source": "S2",
+        "target": "S5",
+        "action": "resolve",
+        "outcome": "fail",
+        "guard": "Fail count >= 2 (counts 2..5 grouped, all cause Quest Failure)"
+      },
+      {
+        "source": "S3",
+        "target": "S6",
+        "action": "claim",
+        "outcome": "continue",
+        "guard": "Claims batch made in table order starting from proposer P10 (P10,P1,P6,P7,P8); successes 2 < 3 and failures 2 < 3"
+      },
+      {
+        "source": "S4",
+        "target": "S6",
+        "action": "claim",
+        "outcome": "continue",
+        "guard": "Claims batch made in table order from proposer P10; successes 2 < 3 and failures 2 < 3"
+      },
+      {
+        "source": "S5",
+        "target": "S7",
+        "action": "claim",
+        "outcome": "end",
+        "guard": "Claims batch made in table order from proposer P10; failures = 3"
+      }
+    ]
+  }
+}

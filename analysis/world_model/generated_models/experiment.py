@@ -3,7 +3,7 @@
 import argparse
 import hashlib
 import json
-import re
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -121,12 +121,24 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 def credential():
-    # Runtime-only mapping of OPEN_ROUTER_API to the Bearer credential.
-    contents = (ROOT / ".env").read_text(encoding="utf-8-sig")
-    match = re.search(r"^\s*(?:export\s+)?OPEN_ROUTER_API\s*=\s*[\"']?(sk-or-[A-Za-z0-9_-]+)", contents, re.M)
-    if not match:
-        raise SystemExit("Missing OPEN_ROUTER_API in local .env")
-    return match[1]
+    name = "OPENROUTER_API_KEY"
+    key = os.environ.get(name, "").strip()
+    if key:
+        return key
+
+    # Match the shared credential file written by npm run setup.
+    saved_keys = Path.home() / ".config" / "mercial" / "keys.env"
+    try:
+        lines = saved_keys.read_text(encoding="utf-8-sig").splitlines()
+    except FileNotFoundError:
+        lines = []
+    except (OSError, UnicodeError):
+        raise SystemExit("Could not read Mercial's saved API keys.") from None
+    for line in lines:
+        variable, separator, value = line.lstrip().partition("=")
+        if separator and variable == name and value.strip():
+            return value.strip()
+    raise SystemExit(f"Missing {name}. Set it in the environment or run npm run setup.")
 
 
 def openrouter(path, payload=None):

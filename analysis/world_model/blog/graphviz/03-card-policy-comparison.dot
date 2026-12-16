@@ -1,0 +1,19 @@
+digraph Avalon {
+  graph [fontname="Arial", bgcolor="white", pad=".25", nodesep=".35", ranksep=".5"];
+  node [shape=box, fontname="Arial", fontsize=11, style="rounded,filled",
+        fillcolor="#EDF5F8", color="#205A78", fontcolor="#182B36", margin=".15,.09"];
+  edge [fontname="Arial", fontsize=10, color="#526A76", fontcolor="#182B36", arrowsize=".7"];
+
+  graph [labelloc=t, labeljust=l, fontsize=18, label="Quest 4 threshold change under two card policies"];
+  shared [label=<<FONT COLOR="#182B36"><B>Shared pivotal fixture</B><BR/>58 equally weighted compatible Evil sets. Five other Approves; rejection<BR/>payoff 3/20. Only the Quest 4 Fail threshold changes within each policy.</FONT>>];
+  archived [label=<<FONT COLOR="#182B36"><B>Archived deterministic policy</B><BR/>Up to two Evil Team members play Fail. Good<BR/>always plays Success.</FONT>>];
+  independent [label=<<FONT COLOR="#182B36"><B>Independent Fail probability 1/2</B><BR/>Each Evil Team member independently plays Fail<BR/>with probability 1/2. Good always plays Success.</FONT>>];
+  flip [label=<<FONT COLOR="#9B3037"><B>Approve to Reject</B><BR/>Approve value: 8/29 with two Fails required, 0<BR/>with one required. Reference regret 73/580.</FONT>>, color="#9B3037", fillcolor="#FCF1F0"];
+  same [label=<<FONT COLOR="#182B36"><B>Approve in both models</B><BR/>Approve value: 91/116 with two Fails required,<BR/>35/116 with one required. Reference regret 0.</FONT>>];
+  shared -> archived;
+  shared -> independent;
+  {rank=same; archived; independent;}
+  archived -> flip;
+  independent -> same;
+  {rank=same; flip; same;}
+}

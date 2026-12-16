@@ -1,5 +1,7 @@
 # Experimental design critique
 
+This critique covers the Avalon pilots. Experiment 1 used a later configuration and is outside its scope.
+
 A = neither component, B = scorecard, C = reviewer sentence, D = both. The implemented factors are **announced review** and **retrospective factual-summary framing**. B and D scorecards have no content in the first game. The pilot covers A and D only. [Arm definitions](../../control.yaml#L43) · [Prompt renderer](../../src/game/prompts.ts#L111) · [Pilot timeline](05-cross-game-dynamics.md)
 
 The five priorities are marked **★**. Engine requirement refers to the minimal mitigation listed.

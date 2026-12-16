@@ -1,0 +1,22 @@
+digraph Avalon {
+  graph [fontname="Arial", bgcolor="white", pad=".25", nodesep=".35", ranksep=".5"];
+  node [shape=box, fontname="Arial", fontsize=11, style="rounded,filled",
+        fillcolor="#EDF5F8", color="#205A78", fontcolor="#182B36", margin=".15,.09"];
+  edge [fontname="Arial", fontsize=10, color="#526A76", fontcolor="#182B36", arrowsize=".7"];
+
+  graph [labelloc=t, labeljust=l, fontsize=18, label="Three questions about semantic errors"];
+  domain [label=<<FONT COLOR="#182B36"><B>What can occur?</B><BR/>232 legal deal/card-subset inputs; legal Fail counts:<BR/>0–3.</FONT>>];
+  guard [label=<<FONT COLOR="#9B3037"><B>Unreachable extra outcomes</B><BR/>Archived guard adds 4–5 Fails. No legal<BR/>card input can reach them.</FONT>>, color="#9B3037", fillcolor="#FCF1F0"];
+  tally [label=<<FONT COLOR="#182B36"><B>Reachable observation change</B><BR/>Coarsen the exact failing tally to 2+. 66 legal<BR/>inputs change observations; zero successors<BR/>change.</FONT>>, fillcolor="#EDF5F8"];
+  tested_guard [label=<<FONT COLOR="#182B36"><B>Tested: guard-only substitution</B><BR/>0 preferred-action changes in the tested<BR/>pivotal and nonpivotal scenarios; unchanged<BR/>values and zero reference regret.</FONT>>, fillcolor="#EDF5F8"];
+  tested_tally [label=<<FONT COLOR="#182B36"><B>Tested: one-step planner</B><BR/>The coarsened tally leaves values, choices and<BR/>regret unchanged. The planner stops before it can<BR/>use the observation.</FONT>>, fillcolor="#EDF5F8"];
+  unknown [label=<<FONT COLOR="#182B36"><B>Untested</B><BR/>A later decision that consumes the coarsened tally, or execution<BR/>of the full generated model.</FONT>>, style="rounded,dashed,filled", fillcolor="#FFF5DF", color="#86531C"];
+  domain -> guard;
+  domain -> tally;
+  {rank=same; guard; tally;}
+  guard -> tested_guard;
+  tally -> tested_tally;
+  {rank=same; tested_guard; tested_tally;}
+  tested_guard -> unknown [style=dashed, arrowhead=none];
+  tested_tally -> unknown [style=dashed, arrowhead=none];
+}

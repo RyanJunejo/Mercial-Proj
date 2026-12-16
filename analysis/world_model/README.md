@@ -12,10 +12,10 @@ A separate rules-based graph has six states and five edges. The evaluator checks
 |---|---|---|---:|---:|---:|
 | Claude Opus 5.5 | Valid | Pass | 80% | 80% | $0.045332 |
 | GPT-4.1 Mini | Valid | Fail | 20% | 20% | $0.0015344 |
-| DeepSeek V4.1 Flash, attempt 1 | No JSON | Not evaluable | — | — | $0.0048831 |
-| DeepSeek V4.1 Flash, attempt 2 | No JSON | Not evaluable | — | — | $0.0037554 |
+| DeepSeek V4.1 Flash, attempt 1 | No JSON | Not evaluable | n/a | n/a | $0.0048831 |
+| DeepSeek V4.1 Flash, attempt 2 | No JSON | Not evaluable | n/a | n/a | $0.0037554 |
 
-**Figure 1.** Opus matched four of five exact transition signatures. Mini matched one of five. The two DeepSeek requests exhausted their completion budgets without returning usable JSON, so they have no structural score. This tells us about submission under those settings. It does not tell us whether DeepSeek understood Avalon.
+**Figure 1.** Opus matched four of five exact transition signatures. Mini matched one of five. The two DeepSeek requests exhausted their completion budgets without returning usable JSON, so they have no structural score. These attempts measure submission under the pilot settings. DeepSeek’s world-model performance on Experiment 1 remains unmeasured.
 
 ![Horizontal bars show 80% precision and recall for Opus, 20% for Mini, and no score for DeepSeek](generated_models/results/01-model-comparison.png)
 
@@ -56,3 +56,5 @@ python -B analysis/world_model/generated_models/render_report.py
 ```
 
 The earlier [within-game replay](04-transition-analysis.md) shows how the public action path and the seat’s delivered information fit together.
+
+See the [blog evidence and offline reproduction](blog/README.md) for the ten-player repeat study.

@@ -2,8 +2,8 @@ digraph G { graph [bgcolor="white", pad=.20, nodesep=.38, ranksep=.5];
 node [shape=box, style="rounded,filled", fillcolor="#e8f1f9", color="#235789", fontname="Arial", fontsize=13, margin=".18,.12"]; edge [color="#36566b", fontname="Arial", fontsize=12];
 
       start [label="Archived Percival checkpoint\n232 legal deal/card inputs"];
-      guard [label="Observed guard admits 4ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ5 Fails\nUnreachable on legal inputs", fillcolor="#fae9db", color="#a54216"];
-      tally [label="Coarsen a public Fail tally to 2+\n66 reachable observations change"];
+      guard [label="Observed guard admits 4-5 Fails\nUnreachable on legal inputs", fillcolor="#fae9db", color="#a54216"];
+      tally [label="Tally-only intervention: coarsen to 2+\n66 reachable observations change"];
       planner [label="Isolated guard: no change in vote or regret"];
       limit [label="Next claim lacks a planner objective"];
       start -> guard; start -> tally; guard -> planner; tally -> limit;

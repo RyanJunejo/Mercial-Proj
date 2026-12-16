@@ -14,7 +14,7 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def extract(approved_blog):
+def extract(approved_blog, *, check=False):
     dev = HERE.parent/"multicheckpoint-development-v1"
     sys.path.insert(0, str(dev))
     from continue_remaining import assemble, OUT, PILOT, SKIP
@@ -94,10 +94,20 @@ def extract(approved_blog):
             "approved repeat excerpts":approved_blog/"opus-repeats.json",
         }.items()},
     }
-    (HERE/"evidence.json").write_text(json.dumps(result,indent=2,default=str)+"\n",encoding="utf-8")
+    path = HERE/"evidence.json"
+    serialized = json.dumps(result,indent=2,default=str)+"\n"
+    if check:
+        if json.loads(serialized) != read(path):
+            raise SystemExit("Evidence ledger differs from the archive recomputation")
+        print("Verified public ledger against the archived inputs without writing files.")
+    else:
+        path.write_text(serialized,encoding="utf-8")
+
 
 
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--approved-blog",type=Path,required=True)
-    extract(cli.parse_args().approved_blog.resolve())
+    cli.add_argument("--check",action="store_true",help="Compare against published ledger without writing")
+    args = cli.parse_args()
+    extract(args.approved_blog.resolve(),check=args.check)

@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 from decimal import Decimal
+from fractions import Fraction
 import hashlib
 from html import escape
 import json
@@ -34,6 +35,14 @@ def summarize(rows):
     return mean(p), len(p), mean(r), len(r), full, len(scorable), len(rows)-len(scorable)
 
 
+def exploratory_retry(q5):
+    exact = Fraction(q5["exact"]["values"]["Approve"])
+    coarse = Fraction(q5["candidate"]["values"]["Approve"])
+    retry = (exact + coarse) / 2
+    assert exact > retry > coarse
+    return retry, exact - retry
+
+
 def make_tables(data):
     rows = data["development"]
     earlier = data["earlier"]
@@ -46,6 +55,7 @@ def make_tables(data):
     groups["All"] = rows
     rc = data["repeats"]["counts"]
     threshold = earlier["threshold"]
+    retry, regret = exploratory_retry(earlier["quest5"]["primary"]["Q5-01"])
     flags = Counter()
     for row in rows:
         flags.update(row["mechanical_flags"])
@@ -54,16 +64,16 @@ def make_tables(data):
         "## A. Experimental inventory",
         table(["Study","Units","Result","Source"],[
             ("Original five-player comparison","Two JSON submissions and two incomplete DeepSeek attempts","Mini 20%; Opus 80% exact projected precision and recall","Main branch world-model README"),
-            ("Archived ten-player Opus","One model submission","8/8 state-aware edges; 4ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ5 Fails admitted outside support","PR #2 graph excerpts"),
+            ("Archived ten-player Opus","One model submission","8/8 state-aware edges; 4-5 Fails admitted outside support","PR #2 graph excerpts"),
             ("Opus repeats",f"{data['repeats']['n']} submissions on one cut",f"{rc['full_state_match']}/10 full; {rc['impossible']}/10 explicit impossible counts; {rc['both']}/10 both; {rc['coarsening']}/10 preliminary coarsening labels; all parser abstentions","PR #2 repeat excerpts"),
             ("Matched Percival generations","10 attempts per model, one shared cut",
              "; ".join(f"{m} {v['structured']}/10 schema-valid, {v['projected_full']}/10 full projected, "
-                       f"{v['state_full']}/{v['state_scorable']} full state-aware" if v['state_scorable'] else
+                       f"{v['state_full']}/{v['state_scorable']} full state-aware exact edge agreement" if v['state_scorable'] else
                        f"{m} {v['structured']}/10 schema-valid, {v['projected_full']}/10 full projected, all state-aware unscorable"
                        for m,v in data["matched"].items()),"Archived matched-results.json"),
             ("Synthetic Quest 4","One state plus vote and policy sensitivity","See H","PR #2 offline oracle and planner"),
             ("Quest 5 observation loss","Five locked cuts plus P5/P8 feasibility pilot","See I","PR #2 anonymous histograms; local pilot"),
-            ("D01ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œD06","90 generations","See BÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œG","Recomputed from frozen development archives"),
+            ("D01-D06","90 generations","See B-G","Recomputed from frozen development archives"),
             ("Natural held-out validation","Zero executed","No held-out accuracy available","Separate sealed protocol"),
         ]),
         "## B. Completion",
@@ -78,9 +88,10 @@ def make_tables(data):
         "C and D report unweighted means of per-output ratios from [the ledger](evidence.json). "
         "Precision excludes empty generated projections. Recall includes all outputs with a defined reference denominator. "
         "Repeated generations share a checkpoint and the checkpoint sample was purposive.",
-        "## E. State-aware exact agreement",
-        table(["Group","Full / scorable","Unscorable / all"],[(k,f"{f}/{n}",f"{u}/{len(v)}")
+        "## E. Full state-aware exact edge agreement",
+        table(["Group","Full / scorable","Full / all","Unscorable / all"],[(k,f"{f}/{n}",f"{f}/{len(v)}",f"{u}/{len(v)}")
               for k,v in {**groups,**by_cut}.items() for *_,f,n,u in [summarize(v)]]),
+        "Full edge-multiset agreement does not check initial pointers, reachability, or complete graph correctness.",
         "## F. Mechanical diagnostics",
         table(["Flag","Occurrences","Outputs flagged / 90"],
               [(k,v,f"{sum(k in x['mechanical_flags'] for x in rows)}/90") for k,v in sorted(flags.items())]),
@@ -88,28 +99,31 @@ def make_tables(data):
         "## G. Observed guards, isolated checks",
         table(["Call","Checkpoint","Impossible counts","Reachable change","Primary votes","Primary regret","Sensitivity flips / settings"],
               [(g["slot"],g["checkpoint"],", ".join(map(str,g["impossible_asserted_counts"])),
-                g["reachable_membership_changed"],g["primary"]["reference_vote"]+" ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ "+g["primary"]["candidate_vote"],
+                g["reachable_membership_changed"],g["primary"]["reference_vote"]+" to "+g["primary"]["candidate_vote"],
                 g["primary"]["regret"],f"{g['grid_vote_flips']}/{g['grid_pairs']}") for g in data["guards"]]),
-        "The fixed planner also showed zero regret across those settings. The overlapping success/failure guard in call 56 is outside this deterministic splice.",
+        "All seven selected failure predicates agreed with the reference on every input in the respective legal card generator. The fixed planner gave zero regret for those isolated substitutions across the settings in the frozen local manifest. At call 56 both success and failure are reachable at zero Fails. The planner abstained because the graph supplies no conflict-resolution rule.",
         "## H. Synthetic Quest 4 threshold intervention",
         table(["Fixture","Reference Approve / Reject","Mutant Approve / Reject","Vote","Reference regret"],
               [(k," / ".join(v["reference_values"].values())," / ".join(v["candidate_values"].values()),
-                v["reference_action"]+" ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ "+v["candidate_action"],v["reference_regret"]) for k,v in threshold.items()]),
+                v["reference_action"]+" to "+v["candidate_action"],v["reference_regret"]) for k,v in threshold.items()]),
         f"Independent-card policy grid: {sum(x['reference_vote']!=x['mutant_vote'] for x in earlier['grid'])}/{len(earlier['grid'])} flips. "
         "These cells reuse the same state. The archived pivotal comparison used deterministic cap-two Evil play.",
         "## I. Quest 5 information ablation",
         table(["Cut","Compatible worlds","Approve value","Reject value","Vote","Regret"],
-              [(k,f"{v['exact']['world_count']} ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ {v['candidate']['world_count']}",
-                f"{v['exact']['values']['Approve']} ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ {v['candidate']['values']['Approve']}",
-                f"{v['exact']['values']['Reject']} ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ {v['candidate']['values']['Reject']}",
-                v['exact']['vote']+" ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ "+v['candidate']['vote'],v['reference_regret'])
+              [(k,f"{v['exact']['world_count']} to {v['candidate']['world_count']}",
+                f"{v['exact']['values']['Approve']} to {v['candidate']['values']['Approve']}",
+                f"{v['exact']['values']['Reject']} to {v['candidate']['values']['Reject']}",
+                v['exact']['vote']+" to "+v['candidate']['vote'],v['reference_regret'])
                for k,v in earlier["quest5"]["primary"].items()]),
         "The 20 locked sensitivity pairs in the histogram fixture preserved the selected vote and zero regret. "
-        "Earlier separate feasibility pilot: P5 support 61 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 66 with Approve preserved and zero regret; P8 control 34 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 34. "
+        "Earlier separate feasibility pilot: P5 support 61 to 66 with Approve preserved and zero regret; P8 control 34 to 34. "
         "Only the later five-cut arithmetic is reproduced by the anonymous histogram fixture.",
+        (f"**Exploratory Q5-01 counterexample (outside the locked analysis).** With five other Approves, independent half-Fail play and retry {retry}, "
+         f"the same ablation changes Approve to Reject with reference regret {regret}. "
+         "The retry midpoint was chosen after inspection to demonstrate policy dependence."),
         "## J. Limits and validation",
         table(["Evidence","Current limit","Needed"],
-              [("D01ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œD06","Six purposive cuts, five draws per model per cut","New checkpoint sampling frame"),
+              [("D01-D06","Six purposive cuts, five draws per model per cut","New checkpoint sampling frame"),
                ("Semantic flags","Single-review interpretation and mechanical evidence","Two independent readers and adjudication"),
                ("Decision effects","Isolated guard substitutions and synthetic perturbations","Typed executable full-graph semantics and additional decision objectives"),
                ("Natural validation","Unexecuted","Independent sign-off and separate approval"),
@@ -139,15 +153,16 @@ def make_graphs(data):
     for c in CUTS:
         cells = [summarize([x for x in rows if x["checkpoint"]==c and x["model"]==m]) for m in MODELS]
         fill.append([c,*(f"P {p:.0%} ({pn}) | R {r:.0%} ({rn})" for p,pn,r,rn,*_ in cells)])
-    graph("04-projected-recall",html_table(["Exact projected P / R",*MODELS.values()],fill))
-    graph("05-state-aware",html_table(["Model","Full / scorable","Unscorable / all"],
-          [(MODELS[m],f"{f}/{n}",f"{u}/30") for m in MODELS for *_,f,n,u in
-           [summarize([x for x in rows if x["model"]==m])]]))
+    graph("04-projected-recall",html_table(["Exact projected P / R (macro means)",*MODELS.values()],fill))
+    graph("05-state-aware",html_table(["Exact edge agreement","Full / scorable","Full / all","Unscorable / all"],
+          [(label,f"{f}/{n}",f"{f}/{len(group)}",f"{u}/{len(group)}")
+           for label,group in [(MODELS[m],[x for x in rows if x["model"]==m]) for m in MODELS]+[("All",rows)]
+           for *_,f,n,u in [summarize(group)]]))
     earlier = data["earlier"]
     graph("06-reachability",f'''
       start [label="Archived Percival checkpoint\\n{earlier['legal_deal_card_inputs']} legal deal/card inputs"];
-      guard [label="Observed guard admits 4ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ5 Fails\\nUnreachable on legal inputs", fillcolor="#fae9db", color="#a54216"];
-      tally [label="Coarsen a public Fail tally to 2+\\n{earlier['coarsened_observations']} reachable observations change"];
+      guard [label="Observed guard admits 4-5 Fails\\nUnreachable on legal inputs", fillcolor="#fae9db", color="#a54216"];
+      tally [label="Tally-only intervention: coarsen to 2+\\n{earlier['coarsened_observations']} reachable observations change"];
       planner [label="Isolated guard: no change in vote or regret"];
       limit [label="Next claim lacks a planner objective"];
       start -> guard; start -> tally; guard -> planner; tally -> limit;''')
@@ -156,9 +171,10 @@ def make_graphs(data):
     graph("07-synthetic-threshold",html_table(["Quest 4 card policy","Two-Fail reference","One-Fail mutant","Reference regret"],[
         ("Deterministic cap-two",piv["reference_action"],piv["candidate_action"],piv["reference_regret"]),
         ("Independent Fail probability 1/2",half["reference_vote"],half["mutant_vote"],half["reference_regret"])]))
-    graph("08-quest5",html_table(["Cut","Exact worlds","Success-only worlds","Vote","Regret"],
-          [(k,v["exact"]["world_count"],v["candidate"]["world_count"],v["exact"]["vote"]+" ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ "+v["candidate"]["vote"],
-            v["reference_regret"]) for k,v in earlier["quest5"]["primary"].items()]))
+    graph("08-quest5",html_table(["Cut","Exact worlds","Success-only worlds","Vote","Regret","Action values"],
+          [(k,v["exact"]["world_count"],v["candidate"]["world_count"],v["exact"]["vote"]+" to "+v["candidate"]["vote"],
+            v["reference_regret"],"Changed" if v["exact"]["values"] != v["candidate"]["values"] else "Same")
+           for k,v in earlier["quest5"]["primary"].items()]))
 
 
 def main():

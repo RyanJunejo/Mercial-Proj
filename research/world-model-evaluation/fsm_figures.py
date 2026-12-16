@@ -44,7 +44,7 @@ def panel(key, title):
 
 def write_comparisons(figures):
     for model,name in [("sonnet","02-d01-local-equivalence"),("mini","03-d01-undefined-endpoints")]:
-        subtitle = ("Teal: different action labels; local equivalence is preliminary" if model=="sonnet"
+        subtitle = ("Teal: candidate edges with different action labels" if model=="sonnet"
                     else "Orange dashes: undefined targets, drawn as placeholders")
         parts = [
             'digraph G {',
@@ -54,7 +54,7 @@ def write_comparisons(figures):
             'fontname="Arial", fontsize=13, width=1.9, margin=".15,.1"];',
             'edge [fontname="Arial", fontsize=12, arrowsize=.77];',
             panel("reference","Rules reference"),
-            panel(model, f'D01 {model.title()} submission'
+            panel(model, f'D01 {model.title()} submission (call {13 if model=="sonnet" else 12})'
                   + (" (initial pointer ballot is undefined)" if model=="mini" else "")),
             "{rank=same; reference_start; " + ("mini_S0" if model=="mini" else "sonnet_s0") + ";}",
             '}',

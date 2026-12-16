@@ -5,12 +5,12 @@
 | Study | Units | Result | Source |
 | --- | --- | --- | --- |
 | Original five-player comparison | Two JSON submissions and two incomplete DeepSeek attempts | Mini 20%; Opus 80% exact projected precision and recall | Main branch world-model README |
-| Archived ten-player Opus | One model submission | 8/8 state-aware edges; 4ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ5 Fails admitted outside support | PR #2 graph excerpts |
+| Archived ten-player Opus | One model submission | 8/8 state-aware edges; 4-5 Fails admitted outside support | PR #2 graph excerpts |
 | Opus repeats | 10 submissions on one cut | 9/10 full; 8/10 explicit impossible counts; 7/10 both; 9/10 preliminary coarsening labels; all parser abstentions | PR #2 repeat excerpts |
-| Matched Percival generations | 10 attempts per model, one shared cut | mini 10/10 schema-valid, 0/10 full projected, all state-aware unscorable; sonnet 10/10 schema-valid, 10/10 full projected, 9/10 full state-aware; opus 10/10 schema-valid, 10/10 full projected, 10/10 full state-aware | Archived matched-results.json |
+| Matched Percival generations | 10 attempts per model, one shared cut | mini 10/10 schema-valid, 0/10 full projected, all state-aware unscorable; sonnet 10/10 schema-valid, 10/10 full projected, 9/10 full state-aware exact edge agreement; opus 10/10 schema-valid, 10/10 full projected, 10/10 full state-aware exact edge agreement | Archived matched-results.json |
 | Synthetic Quest 4 | One state plus vote and policy sensitivity | See H | PR #2 offline oracle and planner |
 | Quest 5 observation loss | Five locked cuts plus P5/P8 feasibility pilot | See I | PR #2 anonymous histograms; local pilot |
-| D01ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œD06 | 90 generations | See BÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œG | Recomputed from frozen development archives |
+| D01-D06 | 90 generations | See B-G | Recomputed from frozen development archives |
 | Natural held-out validation | Zero executed | No held-out accuracy available | Separate sealed protocol |
 
 ## B. Completion
@@ -48,20 +48,22 @@ Schema-valid: 90/90. Additional spend: $2.1139024; the three D01 pilot calls are
 
 C and D report unweighted means of per-output ratios from [the ledger](evidence.json). Precision excludes empty generated projections. Recall includes all outputs with a defined reference denominator. Repeated generations share a checkpoint and the checkpoint sample was purposive.
 
-## E. State-aware exact agreement
+## E. Full state-aware exact edge agreement
 
-| Group | Full / scorable | Unscorable / all |
-| --- | --- | --- |
-| GPT-4.1 Mini | 0/21 | 9/30 |
-| Claude Sonnet 5.5 | 5/30 | 0/30 |
-| Claude Opus 5.5 | 1/30 | 0/30 |
-| All | 6/81 | 9/90 |
-| D01 | 2/12 | 3/15 |
-| D02 | 3/15 | 0/15 |
-| D03 | 0/15 | 0/15 |
-| D04 | 1/10 | 5/15 |
-| D05 | 0/14 | 1/15 |
-| D06 | 0/15 | 0/15 |
+| Group | Full / scorable | Full / all | Unscorable / all |
+| --- | --- | --- | --- |
+| GPT-4.1 Mini | 0/21 | 0/30 | 9/30 |
+| Claude Sonnet 5.5 | 5/30 | 5/30 | 0/30 |
+| Claude Opus 5.5 | 1/30 | 1/30 | 0/30 |
+| All | 6/81 | 6/90 | 9/90 |
+| D01 | 2/12 | 2/15 | 3/15 |
+| D02 | 3/15 | 3/15 | 0/15 |
+| D03 | 0/15 | 0/15 | 0/15 |
+| D04 | 1/10 | 1/15 | 5/15 |
+| D05 | 0/14 | 0/15 | 1/15 |
+| D06 | 0/15 | 0/15 | 0/15 |
+
+Full edge-multiset agreement does not check initial pointers, reachability, or complete graph correctness.
 
 ## F. Mechanical diagnostics
 
@@ -79,22 +81,22 @@ Counts reflect frozen checker flags. An output can trigger multiple flags or fla
 
 | Call | Checkpoint | Impossible counts | Reachable change | Primary votes | Primary regret | Sensitivity flips / settings |
 | --- | --- | --- | --- | --- | --- | --- |
-| 3 | D03 | 3, 4 | False | Approve ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ Approve | 0 | 0/48 |
-| 6 | D03 | 3, 4 | False | Approve ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ Approve | 0 | 0/48 |
-| 10 | D02 | 2 | False | Approve ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ Approve | 0 | 0/48 |
-| 20 | D03 | 3, 4 | False | Approve ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ Approve | 0 | 0/48 |
-| 46 | D03 | 3, 4 | False | Approve ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ Approve | 0 | 0/48 |
-| 49 | D03 | 3, 4 | False | Approve ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ Approve | 0 | 0/48 |
-| 90 | D03 | 3, 4 | False | Approve ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ Approve | 0 | 0/48 |
+| 3 | D03 | 3, 4 | False | Approve to Approve | 0 | 0/48 |
+| 6 | D03 | 3, 4 | False | Approve to Approve | 0 | 0/48 |
+| 10 | D02 | 2 | False | Approve to Approve | 0 | 0/48 |
+| 20 | D03 | 3, 4 | False | Approve to Approve | 0 | 0/48 |
+| 46 | D03 | 3, 4 | False | Approve to Approve | 0 | 0/48 |
+| 49 | D03 | 3, 4 | False | Approve to Approve | 0 | 0/48 |
+| 90 | D03 | 3, 4 | False | Approve to Approve | 0 | 0/48 |
 
-The fixed planner also showed zero regret across those settings. The overlapping success/failure guard in call 56 is outside this deterministic splice.
+All seven selected failure predicates agreed with the reference on every input in the respective legal card generator. The fixed planner gave zero regret for those isolated substitutions across the settings in the frozen local manifest. At call 56 both success and failure are reachable at zero Fails. The planner abstained because the graph supplies no conflict-resolution rule.
 
 ## H. Synthetic Quest 4 threshold intervention
 
 | Fixture | Reference Approve / Reject | Mutant Approve / Reject | Vote | Reference regret |
 | --- | --- | --- | --- | --- |
-| pivotal | 8/29 / 3/20 | 0 / 3/20 | Approve ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ Reject | 73/580 |
-| nonpivotal | 8/29 / 8/29 | 0 / 0 | Reject ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ Reject | 0 |
+| pivotal | 8/29 / 3/20 | 0 / 3/20 | Approve to Reject | 73/580 |
+| nonpivotal | 8/29 / 8/29 | 0 / 0 | Reject to Reject | 0 |
 
 Independent-card policy grid: 3/12 flips. These cells reuse the same state. The archived pivotal comparison used deterministic cap-two Evil play.
 
@@ -102,19 +104,21 @@ Independent-card policy grid: 3/12 flips. These cells reuse the same state. The 
 
 | Cut | Compatible worlds | Approve value | Reject value | Vote | Regret |
 | --- | --- | --- | --- | --- | --- |
-| Q5-01 | 45 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 46 | 61/180 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 31/92 | 11/45 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 28/115 | Approve ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ Approve | 0 |
-| Q5-02 | 30 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 30 | 47/120 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 47/120 | 13/48 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 13/48 | Approve ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ Approve | 0 |
-| Q5-03 | 101 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 101 | 397/1616 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 397/1616 | 3197/16160 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 3197/16160 | Approve ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ Approve | 0 |
-| Q5-04 | 106 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 106 | 567/1696 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 567/1696 | 4107/16960 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 4107/16960 | Approve ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ Approve | 0 |
-| Q5-05 | 106 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 106 | 587/1696 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 587/1696 | 4207/16960 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 4207/16960 | Approve ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ Approve | 0 |
+| Q5-01 | 45 to 46 | 61/180 to 31/92 | 11/45 to 28/115 | Approve to Approve | 0 |
+| Q5-02 | 30 to 30 | 47/120 to 47/120 | 13/48 to 13/48 | Approve to Approve | 0 |
+| Q5-03 | 101 to 101 | 397/1616 to 397/1616 | 3197/16160 to 3197/16160 | Approve to Approve | 0 |
+| Q5-04 | 106 to 106 | 567/1696 to 567/1696 | 4107/16960 to 4107/16960 | Approve to Approve | 0 |
+| Q5-05 | 106 to 106 | 587/1696 to 587/1696 | 4207/16960 to 4207/16960 | Approve to Approve | 0 |
 
-The 20 locked sensitivity pairs in the histogram fixture preserved the selected vote and zero regret. Earlier separate feasibility pilot: P5 support 61 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 66 with Approve preserved and zero regret; P8 control 34 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 34. Only the later five-cut arithmetic is reproduced by the anonymous histogram fixture.
+The 20 locked sensitivity pairs in the histogram fixture preserved the selected vote and zero regret. Earlier separate feasibility pilot: P5 support 61 to 66 with Approve preserved and zero regret; P8 control 34 to 34. Only the later five-cut arithmetic is reproduced by the anonymous histogram fixture.
+
+**Exploratory Q5-01 counterexample (outside the locked analysis).** With five other Approves, independent half-Fail play and retry 1399/4140, the same ablation changes Approve to Reject with reference regret 1/1035. The retry midpoint was chosen after inspection to demonstrate policy dependence.
 
 ## J. Limits and validation
 
 | Evidence | Current limit | Needed |
 | --- | --- | --- |
-| D01ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œD06 | Six purposive cuts, five draws per model per cut | New checkpoint sampling frame |
+| D01-D06 | Six purposive cuts, five draws per model per cut | New checkpoint sampling frame |
 | Semantic flags | Single-review interpretation and mechanical evidence | Two independent readers and adjudication |
 | Decision effects | Isolated guard substitutions and synthetic perturbations | Typed executable full-graph semantics and additional decision objectives |
 | Natural validation | Unexecuted | Independent sign-off and separate approval |

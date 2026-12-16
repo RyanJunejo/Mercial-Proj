@@ -13,7 +13,7 @@ reference_start -> reference_cards [label="vote / approved\nAt least 6 Approves"
 reference_cards -> reference_cards_success [label="resolve / success\n0 Fail cards", tooltip="Guard: Fail count in [0]\nEffect: Publish exact tally without card attribution; then claims",color="#235789", fontcolor="#235789", style=solid];
 reference_cards -> reference_cards_fail [label="resolve / fail\n1 or 2 Fail cards", tooltip="Guard: Fail count in [1, 2]\nEffect: Publish exact tally without card attribution; then claims",color="#235789", fontcolor="#235789", style=solid];
 }
-subgraph cluster_mini { label="D01 Mini submission (initial pointer ballot is undefined)"; labelloc=t; color="#ccd9e3";
+subgraph cluster_mini { label="D01 Mini submission (call 12) (initial pointer ballot is undefined)"; labelloc=t; color="#ccd9e3";
 mini_S0 [label="S0 | Ballot\nQ1 / depth 0 / leader P7\n0 Success / 0 Fail / 0 rejected"];
 mini_S1 [label="S1 (undefined endpoint)",shape=box, style="dashed,rounded", color="#a44217"];
 mini_S2 [label="S2 (undefined endpoint)",shape=box, style="dashed,rounded", color="#a44217"];

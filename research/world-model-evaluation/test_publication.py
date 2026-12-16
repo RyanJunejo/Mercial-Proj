@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import re
 import unittest
-from render import summarize
+from render import exploratory_retry, summarize
 
 HERE = Path(__file__).resolve().parent
 
@@ -29,3 +29,18 @@ class PublicationTests(unittest.TestCase):
             for link in re.findall(r"\]\(([^)]+)\)",doc.read_text(encoding="utf-8-sig")):
                 if not link.startswith("https://"):
                     self.assertTrue((HERE/link).is_file(),link)
+
+    def test_publication_labels_and_retry_control(self):
+        data = json.loads((HERE/"evidence.json").read_text(encoding="utf-8"))
+        self.assertEqual(tuple(map(str,exploratory_retry(data["earlier"]["quest5"]["primary"]["Q5-01"]))),
+                         ("1399/4140","1/1035"))
+        for path in [HERE/"TABLES.md", *sorted((HERE/"figures").glob("*.dot")),
+                     *sorted((HERE/"figures").glob("*.svg"))]:
+            with self.subTest(path=path.name):
+                text = path.read_text(encoding="utf-8")
+                self.assertFalse(any(chr(code) in text for code in (195,194,65533)))
+                self.assertNotIn(chr(226)+chr(8364),text)
+        readme = (HERE/"README.md").read_text(encoding="utf-8")
+        for name in ("01-archived-opus","02-d01-local-equivalence",
+                     "03-d01-undefined-endpoints","06-reachability"):
+            self.assertRegex(readme,rf"!\[[^]]+\]\(figures/{name}\.svg\)")

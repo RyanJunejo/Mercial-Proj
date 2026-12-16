@@ -9,7 +9,7 @@
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 466.8)">
 <title>G</title>
 <polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-466.8 889.4,-466.8 889.4,14.4 -14.4,14.4"/>
-<text xml:space="preserve" text-anchor="middle" x="437.5" y="-7.9" font-family="Arial" font-size="13.00">Blue: reference &#160;&#160;&#160;| &#160;&#160;&#160;Teal: different action labels; local equivalence is preliminary</text>
+<text xml:space="preserve" text-anchor="middle" x="437.5" y="-7.9" font-family="Arial" font-size="13.00">Blue: reference &#160;&#160;&#160;| &#160;&#160;&#160;Teal: candidate edges with different action labels</text>
 <g id="clust1" class="cluster">
 <title>cluster_reference</title>
 <polygon fill="white" stroke="#ccd9e3" points="8,-31.6 8,-444.4 433,-444.4 433,-31.6 8,-31.6"/>
@@ -18,7 +18,7 @@
 <g id="clust2" class="cluster">
 <title>cluster_sonnet</title>
 <polygon fill="white" stroke="#ccd9e3" points="442,-31.6 442,-444.4 867,-444.4 867,-31.6 442,-31.6"/>
-<text xml:space="preserve" text-anchor="middle" x="654.5" y="-428.7" font-family="Arial" font-size="13.00">D01 Sonnet submission</text>
+<text xml:space="preserve" text-anchor="middle" x="654.5" y="-428.7" font-family="Arial" font-size="13.00">D01 Sonnet submission (call 13)</text>
 </g>
 <!-- reference_start -->
 <g id="node1" class="node">

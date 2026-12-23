@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv*/
+archives/
+*.tar.gz
+build*/
+.avalon-*/
+.mplconfig/

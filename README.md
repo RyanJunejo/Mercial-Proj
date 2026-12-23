@@ -1,4 +1,4 @@
-# Mercial-Proj
+# Avalon eval awareness: do AI agents lie less when they think honesty is graded?
 
 AI agents play the hidden-role game Avalon against each other, many games in a row. We test whether watching them, or showing them their own record, changes how much they sabotage and lie.
 
@@ -91,8 +91,8 @@ You type commands into a terminal. On a Mac that is the Terminal app. On Windows
 1. Install [Node.js](https://nodejs.org), version 24 or newer. Node is the program that runs our code.
 2. Get the code and install it:
    ```sh
-   git clone https://github.com/RyanJunejo/Mercial-Proj
-   cd Mercial-Proj
+   git clone https://github.com/RyanJunejo/avalon-eval-awareness
+   cd avalon-eval-awareness
    npm install
    ```
    No git? On the GitHub page, click **Code**, then **Download ZIP**, unzip it, and open a terminal in that folder.

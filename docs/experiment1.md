@@ -282,4 +282,4 @@ Players also get 5 tries instead of 3. Nothing else changes, and the running cha
 
 **Total cost of Experiment 1:** $137.41 ($92.13 for the first run, $45.28 for the reruns).
 
-**The logs** are in the [experiment1-logs](https://github.com/RyanJunejo/Mercial-Proj/releases/tag/experiment1-logs) release on GitHub: one gzipped file per run, with notes on how to open them and what to watch for.
+**The logs** are in the [experiment1-logs](https://github.com/RyanJunejo/avalon-eval-awareness/releases/tag/experiment1-logs) release on GitHub: one gzipped file per run, with notes on how to open them and what to watch for.

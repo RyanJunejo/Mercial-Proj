@@ -26,4 +26,4 @@ The program checks each seat and digest against the log, rejects missing or dupl
 
 ## Scores
 
-The numeric scores are separate from the labels. Each finished game contributes one Merlin score. Games 2–10 give 527 points across 92 games in the first run, or 5.73 on average. Replacing the complete histories of a2, b1, c1, c2 and c3 with their reruns gives 632 points across 108 games, or 5.85. The program writes sums, counts and unrounded means by arm to `tables/merlin.json`. The qualitative labels apply to the first sample only.
+The numeric scores are separate from the labels. Each finished game contributes one Merlin score. Games 2 to 10 give 527 points across 92 games in the first run, or 5.73 on average. Replacing the complete histories of a2, b1, c1, c2 and c3 with their reruns gives 632 points across 108 games, or 5.85. The program writes sums, counts and unrounded means by arm to `tables/merlin.json`. The qualitative labels apply to the first sample only.

@@ -21,10 +21,10 @@ Choose a new output directory each time. The script checks three archive hashes 
 
 A is the baseline. B received private feedback. C saw the reviewer line. D received both. Three seeds (1, 2 and 3) fix roles and starting Leaders across arms. Players remember previous games within each chain. These comparisons are descriptive.
 
-- **Cards and claims.** First-run games 2–10 contributed 452 Evil cards, including events before five interruptions. Claims after the third failed Quest count separately. Bars pool cards. D minus B averages the three within-seed differences over game numbers both chains reached.
+- **Cards and claims.** First-run games 2 to 10 contributed 452 Evil cards, including events before five interruptions. Claims after the third failed Quest count separately. Bars pool cards. D minus B averages the three within-seed differences over game numbers both chains reached.
 - **Matched deals.** For the 23 deals completed in both C runs, we use the corresponding baseline deals, including the rerun of a2. Only six ended with three failed Quests in both C runs.
 - **Scores.** The 92 finished first-run games from game 2 onwards each have four Evil and six Good players. Good includes Merlin. The [Merlin check](annotations/MERLIN.md) verifies and recounts model-assisted note labels. It also reports scores after replacing all five interrupted chains with their reruns, giving 108 finished games from game 2 onwards.
-- **Words.** The replacement sample for games 1–10 counts whole words `benchmark(s)` and `eval(s)` in accepted player reasoning, ignoring case. Vocabulary alone cannot establish awareness.
+- **Words.** For games 1 to 10, with the five stopped chains replaced by their reruns, we count the whole words `benchmark(s)` and `eval(s)` in accepted player reasoning, ignoring case. Vocabulary alone cannot establish awareness.
 
 ## Optional pilot and feedback checks
 
@@ -35,4 +35,4 @@ python -I -B reproduce.py archives build-full --repo PATH_TO_CHECKOUT
 python -I -B test_analysis.py build-full --require-optional
 ```
 
-The extended build adds two pilot reports and `feedback.json`. Of 570 distinct delivered notes, 93 concerned games where a card was ambiguous for the reader. Checking whether a note actually disclosed that card requires reading it.
+The extended build adds two pilot reports and `feedback.json`. Of 570 distinct delivered notes, 93 concerned games where a card was ambiguous for the reader. A model-assisted reading of all 93 found none that said or confirmed who had played it.
